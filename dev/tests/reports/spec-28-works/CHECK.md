@@ -137,3 +137,30 @@ Women: Chen Yi, Viardot, Bonds = 1; all others 0. Regions: all correct. Chen Yi 
 Must 1, Should 5, Could 8. One sentence in one note (M1) is the only blocker; data structure, all 28 links, all years, tags and the Guide line pass.
 
 Limits of this check: YouTube availability in Australia, video lengths and audio content were not tested (oembed and page text only); Wikipedia pages for a few works did not load, so those rest on publisher, IRCAM, IMSLP or programme-note sources named above.
+
+## Re-check of fixes (8d35bb6)
+
+Independent re-check, 29 Nov. Scope: only the fixes made after the check above (git diff 56926b5..8d35bb6 on works.json and gx_data.js). Nothing in gx_data.js, works.json or code was edited. Old and new gx_data.js were both loaded in node and compared field by field.
+
+| # | item | result | evidence |
+|---|---|---|---|
+| 1 | Dutilleux Métaboles note (M1) | PASS | New note: "Five linked pieces played without a break: the first four spotlight woodwind, strings, brass and percussion in turn, and the last brings the whole orchestra together." Wikipedia (Métaboles): five overlapping movements "played without pause"; opens with woodwind chords; second "wholly dedicated to divisi strings"; third "dominated by brass"; fourth percussion; "the fifth movement brings all the instruments together". |
+| 2 | Heugel/Leduc (S2) | PASS | Note now ends "Score in copyright (Heugel/Leduc)". IRCAM work page gives publisher "Heugel"; retail listings sell it under Leduc. |
+| 3 | Kurtág note (S5) | PASS | Now "words from Kafka's diaries, notebooks and letters, for soprano and violin". Editio Musica Budapest listing: "selected from diaries and letters"; harmonia mundi booklet: "the diary, letters and a posthumous text" (the posthumous text is the notebooks). Diaries now named first. |
+| 4 | Tartini → triosonata, Réak → soundmass | PASS | triosonata: works[7] = Tartini, media[7] = its YouTube, IMSLP and note (works 8, media 8). soundmass: works[8] = Réak, media[8] = its YouTube and note (works 9, media 9). galant: works 7 → 6, media 7 → 6, no Tartini. pwsym: works 10 → 9, media 10 → 9, no Réak; Takemitsu [7] and Dutilleux [8] still line up with their media. Existing entries in all four lanterns keep their order. Neither work appears in any other lantern. The Tartini note "A Baroque violin sonata" now agrees with its Baroque lantern. |
+| 5a | Nancarrow "c.1961" (C1) | PASS | pwpiano works[7] year "c.1961". Wikipedia "presumably written in 1961"; nancarrow.de list of works gives 1961. |
+| 5b | Viardot "1880, published" (C2) | PASS | melodie works[7] year "1880, published". IMSLP: first publication 1880, no composition date; Haï luli is No. 4. |
+| 5c | Takemitsu note (C3) | PASS | "written after the death of the film composer Fumio Hayasaka". Hayasaka died 1955, Requiem 1957; wording no longer claims a formal dedication. |
+| 5d | Réak "ceremonial music" (C4) | PASS | Note: "the title means ceremonial music". Boosey & Hawkes Yun brochure: "the Korean title has to be translated as 'ceremonial music'". Boosey work page: 1966, Bote & Bock. |
+| 5e | Chen Yi "YangKo" (C6) | PASS | concertonow works[17] title "Chinese Folk Dance Suite: II. YangKo". Matches the recording title checked above (#28) and the publisher's spelling. |
+| 6 | Nothing else changed in gx_data.js | PASS | 213 nodes before and after, same order. Only differences: works in triosonata, galant, soundmass, pwsym (the two moves), melodie [7] year, concertonow [17] title, pwpiano [7] year; media in triosonata, galant, soundmass, pwsym (the moves plus the Takemitsu and Dutilleux notes) and voicenew [7] (Kurtág note). MIN, TAGS, PEOPLE, REACH, GEO, DATA.periods/links/events, every other node field, and every ATLAS key other than those five media lists: identical. All 28 rows of works.json match gx_data.js exactly (title, composer, year, false; media at the same index). |
+
+Also seen: index.html changed in one line only, the cache tag on the gx_data.js script (v=6a69e4f864 → v=abd54a303d). Expected from the build.
+
+Still open for Justin, not blockers (unchanged by these fixes): S1 Iberia on a third-party re-upload channel; Takemitsu and Dutilleux kept in "The symphony after 1945"; C5, C7, C8 not taken.
+
+Limits: the Wikipedia page for Kafka-Fragmente did not load, so item 3 rests on the publisher listing and the harmonia mundi booklet; the publisher's own page for the YangKo spelling was not reopened (rests on the recording title and the earlier check).
+
+### Verdict: READY
+
+Must 0. All nine fixes are in, correct and consistent between works.json and gx_data.js, and nothing else moved.
