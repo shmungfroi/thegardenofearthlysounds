@@ -15,7 +15,9 @@ Owner: Justin Ossher (music teacher, Sydney). Live: https://shmungfroi.github.io
 
 ## Build and test
 - `./build.sh` must print `0 name clashes`. Patches in `dev/patches/` are idempotent; the Nursery runs `nursery.py` after `phone_zoom.py`.
-- `sh dev/run_tests.sh` (~9 min, foreground, long timeout): 14 suites print `errors []`; `nowtest` prints `[]` unlabelled (pass); `livetest` is stale (`__map is not defined`).
+- `sh dev/run_tests.sh` (~9 min, foreground, long timeout): prints PASS/FAIL for each of 15 suites and a summary with the commit; exits non-zero if any fails. `sh dev/run_tests.sh cardtest nurserytest` runs only those. Paths come from `dev/tests/_env.py` (no machine paths). Logs in /tmp/garden-test-logs. `livetest` is retired (old painted Garden).
+- `nurserytest` compares the page against the pre-Nursery code rebuilt with today's data; a later non-Nursery patch that changes the map must be added to its replay list.
+- Release identity: bump `VERSION` (YYYY.MM.DD) on each push to main; the Guide footer shows it with the build hash.
 - Run the full suite once before a push, not after every small fix.
 - Checks scale with risk: new features get a full independent check (an agent that did not build it). Small fixes get a focused check of the diff only.
 

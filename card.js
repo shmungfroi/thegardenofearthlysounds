@@ -415,7 +415,7 @@ function render(panel, id, ctx) {
       ids = ids.filter(z => kind === 'e' ? E[z] : N[z]); if (!ids.length) return; const g = h('div', 'conn-g', sec); h('small', '', g, label); const ul = h('ul', '', g);
       ids.forEach(z => { const li = h('li', '', ul); if (kind === 'n') nav(li, z, N[z].t);
         if (kind === 'n' && ((label === 'Borrowed from' && N[z].y > N[id].y) || (label === 'Influenced' && N[id].y > N[z].y))) h('span', 'late', li, ' · later');      /* a younger form shaping an older one */
-        if (kind === 'n') {} else if (ctx.event) { const eb = h('button', 'lk-b ev-b', li, `◆ ${E[z].t}`); eb.type = 'button'; eb.addEventListener('click', () => ctx.event(z)); li.append(` (${E[z].d})`); } else h('b', 'ev', li, `${E[z].t} (${E[z].d})`);
+        if (kind === 'n') { /* name already placed above */ } else if (ctx.event) { const eb = h('button', 'lk-b ev-b', li, `◆ ${E[z].t}`); eb.type = 'button'; eb.addEventListener('click', () => ctx.event(z)); li.append(` (${E[z].d})`); } else h('b', 'ev', li, `${E[z].t} (${E[z].d})`);
         const why = kind === 'e' ? (E[z].why || '') : (WHY[z + '>' + id] || WHY[id + '>' + z] || ''); if (why) h('span', 'why', li, why); }); }); }
 
   // G9 Sources

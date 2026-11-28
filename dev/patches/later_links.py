@@ -55,5 +55,5 @@ edit('card.js', [
     ("      ids.forEach(z => { const li = h('li', '', ul); if (kind === 'n') nav(li, z, N[z].t); else",
      "      ids.forEach(z => { const li = h('li', '', ul); if (kind === 'n') nav(li, z, N[z].t);\n"
      "        if (kind === 'n' && ((label === 'Borrowed from' && N[z].y > N[id].y) || (label === 'Influenced' && N[id].y > N[z].y))) h('span', 'late', li, ' · later');      /* a younger form shaping an older one */\n"
-     "        if (kind === 'n') {} else"),
+     "        if (kind === 'n') { /* name already placed above */ } else"),
 ], "h('span', 'late', li")
