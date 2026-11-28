@@ -1,0 +1,282 @@
+[
+ {
+  "n": 1,
+  "lantern": "symconcerto",
+  "title": "Piano Concerto No. 2 in C minor, Op. 18",
+  "composer": "Sergei Rachmaninoff",
+  "year": "1901",
+  "youtube": "https://www.youtube.com/watch?v=aCe48L0w248",
+  "imslp": "https://imslp.org/wiki/Piano_Concerto_No.2,_Op.18_(Rachmaninoff,_Sergei)",
+  "note": "Slow-building chords from the piano open a concerto of broad, singing themes. Alim Beisembayev (piano), John Wilson, BBC Proms 2023."
+ },
+ {
+  "n": 2,
+  "lantern": "concertetude",
+  "title": "Études-tableaux, Op. 39",
+  "composer": "Sergei Rachmaninoff",
+  "year": "1917",
+  "youtube": "https://www.youtube.com/watch?v=33OtWSUnQAc",
+  "imslp": "https://imslp.org/wiki/Etudes-tableaux,_Op.39_(Rachmaninoff,_Sergei)",
+  "note": "Nine piano studies that paint pictures through texture and colour, played as one set. Vyacheslav Gryaznov (piano)."
+ },
+ {
+  "n": 3,
+  "lantern": "modconcerto",
+  "title": "Rhapsody on a Theme of Paganini, Op. 43",
+  "composer": "Sergei Rachmaninoff",
+  "year": "1934",
+  "youtube": "https://www.youtube.com/watch?v=HJCn4x5C9ek",
+  "imslp": "https://imslp.org/wiki/Rhapsody_on_a_theme_of_Paganini_(Rachmaninoff,_Sergei)",
+  "note": "Twenty-four variations on Paganini’s Caprice No. 24, with the Dies irae chant woven in. Alexandra Dovgan (piano), Cornelius Meister."
+ },
+ {
+  "n": 4,
+  "lantern": "lyricpiece",
+  "title": "Prelude in C-sharp minor, Op. 3 No. 2",
+  "composer": "Sergei Rachmaninoff",
+  "year": "1892",
+  "youtube": "https://www.youtube.com/watch?v=ZXEdZYOF1mc",
+  "imslp": "https://imslp.org/wiki/Morceaux_de_fantaisie,_Op.3_(Rachmaninoff,_Sergei)",
+  "note": "Tolling chords open the prelude; listen for how the opening returns after the stormy middle. Lang Lang (piano)."
+ },
+ {
+  "n": 5,
+  "lantern": "medmotet",
+  "title": "Veni sancte spiritus / Veni creator spiritus (isorhythmic motet)",
+  "composer": "John Dunstable",
+  "year": "early 15th century",
+  "youtube": "https://www.youtube.com/watch?v=LZ7DFZ4vCyY",
+  "imslp": "https://imslp.org/wiki/Veni_Sancte_Spiritus_(Dunstaple,_John)",
+  "note": "Isorhythmic motet that sets the Veni creator hymn and the Veni sancte spiritus sequence together in four voices. Pomerium."
+ },
+ {
+  "n": 6,
+  "lantern": "nationaldance",
+  "title": "Islamey, Op. 18",
+  "composer": "Mily Balakirev",
+  "year": "1869",
+  "youtube": "https://www.youtube.com/watch?v=s4WZRc8Yw_s",
+  "imslp": "https://imslp.org/wiki/Islamey,_Op.18_(Balakirev,_Mily)",
+  "note": "An ‘oriental fantasy’ for solo piano, built on a dance tune from the Caucasus, famed for its virtuosity. Lang Lang (piano)."
+ },
+ {
+  "n": 7,
+  "lantern": "polychoral",
+  "title": "Miserere mei, Deus",
+  "composer": "Gregorio Allegri",
+  "year": "c.1638",
+  "youtube": "https://www.youtube.com/watch?v=IX1zicNRLmY",
+  "imslp": "https://imslp.org/wiki/Miserere_(Allegri,_Gregorio)",
+  "note": "Psalm 51 for two choirs, alternating chanted verses with ornamented high soprano lines. Choir of King’s College, Cambridge."
+ },
+ {
+  "n": 8,
+  "lantern": "galant",
+  "title": "Violin Sonata in G minor, ‘Devil’s Trill’",
+  "composer": "Giuseppe Tartini",
+  "year": "c.1740s",
+  "youtube": "https://www.youtube.com/watch?v=XIm3h5ykSlE",
+  "imslp": "https://imslp.org/wiki/Violin_Sonata_in_G_minor,_GT_2.g05_(Tartini,_Giuseppe)",
+  "note": "A Baroque violin sonata whose finale is full of trills played against a second line. Augustin Hadelich (violin)."
+ },
+ {
+  "n": 9,
+  "lantern": "pwsym",
+  "title": "Requiem for Strings",
+  "composer": "Toru Takemitsu",
+  "year": "1957",
+  "youtube": "https://www.youtube.com/watch?v=-1tOQgVpjYI",
+  "imslp": "",
+  "note": "A slow, elegiac single-movement work for string orchestra, written in memory of the film composer Fumio Hayasaka. Saito Kinen Orchestra. Score in copyright."
+ },
+ {
+  "n": 10,
+  "lantern": "pwconcerto",
+  "title": "Concerto Grosso No. 1",
+  "composer": "Alfred Schnittke",
+  "year": "1977",
+  "youtube": "https://www.youtube.com/watch?v=I0kM3yQeaGw",
+  "imslp": "",
+  "note": "Polystylism: Baroque concerto grosso forms set beside modern sounds, for two violins, harpsichord, prepared piano and strings. Jehye Lee and James Cuddeford (violins), Hong Kong Sinfonietta. Score in copyright (Sikorski)."
+ },
+ {
+  "n": 11,
+  "lantern": "pwsym",
+  "title": "Métaboles",
+  "composer": "Henri Dutilleux",
+  "year": "1964",
+  "youtube": "https://www.youtube.com/watch?v=WJfX0c6WB6M",
+  "imslp": "",
+  "note": "Five linked pieces, each transforming the music of the one before and spotlighting a different section of the orchestra. Alan Gilbert, NDR Elbphilharmonie Orchester, ARD Klassik. Score in copyright (Leduc)."
+ },
+ {
+  "n": 12,
+  "lantern": "voicenew",
+  "title": "Kafka-Fragmente, Op. 24: Part I, “Nichts dergleichen”",
+  "composer": "György Kurtág",
+  "year": "1985–86",
+  "youtube": "https://www.youtube.com/watch?v=Ez_ncDW4TNY",
+  "imslp": "",
+  "note": "A cycle of tiny settings of Kafka’s notebooks and letters for soprano and violin; the recording is one fragment. Anna Prohaska (soprano). Score in copyright (Editio Musica Budapest)."
+ },
+ {
+  "n": 13,
+  "lantern": "chance",
+  "title": "Projection 1",
+  "composer": "Morton Feldman",
+  "year": "1950",
+  "youtube": "https://www.youtube.com/watch?v=PDZPUIS3uNA",
+  "imslp": "",
+  "note": "An early graphic score for solo cello: boxes on a grid fix register and way of playing, and the player chooses the exact notes. Frances-Marie Uitti (cello). Score in copyright (Peters)."
+ },
+ {
+  "n": 14,
+  "lantern": "ultramodern",
+  "title": "Delusion of the Fury: Exordium",
+  "composer": "Harry Partch",
+  "year": "1966",
+  "youtube": "https://www.youtube.com/watch?v=ZUlbIt-4G9U",
+  "imslp": "",
+  "note": "Ritual music theatre for instruments Partch built himself, tuned to his 43-note scale. Ensemble Musikfabrik. Score in copyright."
+ },
+ {
+  "n": 15,
+  "lantern": "pwpiano",
+  "title": "Study for Player Piano No. 21, ‘Canon X’",
+  "composer": "Conlon Nancarrow",
+  "year": "1961",
+  "youtube": "https://www.youtube.com/watch?v=f2gVhBxwRqg",
+  "imslp": "",
+  "note": "A canon in two voices: one speeds up while the other slows down, so their speeds cross. Player piano, recorded by Jürgen Hocker. Score in copyright."
+ },
+ {
+  "n": 16,
+  "lantern": "pwopera",
+  "title": "Punch and Judy",
+  "composer": "Harrison Birtwistle",
+  "year": "1968, premiere",
+  "youtube": "https://www.youtube.com/watch?v=UjjswYcmjQU",
+  "imslp": "",
+  "note": "A savage, ritual chamber opera on the puppet story, with hard-edged winds and percussion. Richard Rittelmann (Punch), Walter Kobera, Neue Oper Wien. Score in copyright (Universal Edition)."
+ },
+ {
+  "n": 17,
+  "lantern": "minimalism",
+  "title": "De Staat",
+  "composer": "Louis Andriessen",
+  "year": "1976, premiere",
+  "youtube": "https://www.youtube.com/watch?v=Oeei7-Yxusg",
+  "imslp": "",
+  "note": "Loud, hocketing, brass-heavy setting of Plato’s Republic for four women’s voices and large ensemble. Oberlin Contemporary Music Ensemble, Timothy Weiss, Bang on a Can Marathon 2017. Score in copyright (Boosey & Hawkes)."
+ },
+ {
+  "n": 18,
+  "lantern": "soundmass",
+  "title": "Quattro pezzi su una nota sola: I",
+  "composer": "Giacinto Scelsi",
+  "year": "1959",
+  "youtube": "https://www.youtube.com/watch?v=c2VhYJklI2o",
+  "imslp": "",
+  "note": "Each piece circles a single pitch; the music lives in shifts of colour, microtones and dynamics. The recording is the first piece. ORF Vienna Radio Symphony Orchestra. Score in copyright."
+ },
+ {
+  "n": 19,
+  "lantern": "grandopera",
+  "title": "Faust: “Ah! je ris de me voir si belle” (Jewel Song)",
+  "composer": "Charles Gounod",
+  "year": "1859, premiere",
+  "youtube": "https://www.youtube.com/watch?v=DlUFg1L3XoM",
+  "imslp": "https://imslp.org/wiki/Faust_(Gounod,_Charles)",
+  "note": "Marguerite’s coloratura waltz-aria as she tries on the jewels. Elsa Dreisig, Warner Classics. Score: Act III."
+ },
+ {
+  "n": 20,
+  "lantern": "opcomique",
+  "title": "Manon: “Adieu, notre petite table”",
+  "composer": "Jules Massenet",
+  "year": "1884, premiere",
+  "youtube": "https://www.youtube.com/watch?v=lPYUhkQql9U",
+  "imslp": "https://imslp.org/wiki/Manon_(Massenet,_Jules)",
+  "note": "Manon’s farewell to the little table before she leaves Des Grieux, in a tender, conversational line. Renée Fleming. Score: Act II."
+ },
+ {
+  "n": 21,
+  "lantern": "nationaldance",
+  "title": "Iberia, Book 1",
+  "composer": "Isaac Albéniz",
+  "year": "1906, published",
+  "youtube": "https://www.youtube.com/watch?v=Dum-7XZaxNI",
+  "imslp": "https://imslp.org/wiki/Iberia_(Alb%C3%A9niz,_Isaac)",
+  "note": "Three Spanish pictures for piano: Evocación, El Puerto and Corpus Christi en Sevilla. Claudio Arrau (piano)."
+ },
+ {
+  "n": 22,
+  "lantern": "concorch",
+  "title": "Double Concerto for Two String Orchestras, Piano and Timpani, H. 271",
+  "composer": "Bohuslav Martinů",
+  "year": "1938",
+  "youtube": "https://www.youtube.com/watch?v=oSvvN2gjbm4",
+  "imslp": "https://imslp.org/wiki/Double_Concerto_for_2_String_Orchestras,_Piano_and_Timpani,_H.271_(Martin%C5%AF,_Bohuslav)",
+  "note": "Two string orchestras face each other, with piano and timpani adding a percussive edge. The Orchestra Now, Zachary Schwartzman. Score not public domain in Australia, the US or the EU."
+ },
+ {
+  "n": 23,
+  "lantern": "nationalorch",
+  "title": "Romanian Rhapsody No. 1, Op. 11",
+  "composer": "George Enescu",
+  "year": "1901",
+  "youtube": "https://www.youtube.com/watch?v=dPsjoAXoiZo",
+  "imslp": "https://imslp.org/wiki/2_Romanian_Rhapsodies,_Op.11_(Enescu,_George)",
+  "note": "Romanian folk tunes that build from a slow opening to a fast, whirling finish. SWR Symphonieorchester, Tito Muñoz. Score: the first of the two rhapsodies."
+ },
+ {
+  "n": 24,
+  "lantern": "virtuosoconc",
+  "title": "Violin Concerto No. 8, Op. 47, ‘Gesangsszene’: opening section",
+  "composer": "Louis Spohr",
+  "year": "1816",
+  "youtube": "https://www.youtube.com/watch?v=4LAGKEBdcE4",
+  "imslp": "https://imslp.org/wiki/Violin_Concerto_No.8,_Op.47_(Spohr,_Louis)",
+  "note": "A violin concerto laid out like an operatic scene, with the violin singing recitative. The recording is the opening section. Hilary Hahn (violin)."
+ },
+ {
+  "n": 25,
+  "lantern": "melodie",
+  "title": "“Haï luli!”",
+  "composer": "Pauline Viardot",
+  "year": "1880",
+  "youtube": "https://www.youtube.com/watch?v=Kru-7rAs_Ps",
+  "imslp": "https://imslp.org/wiki/6_M%C3%A9lodies_et_une_havanaise_(Viardot,_Pauline)",
+  "note": "A young woman’s lament for her absent lover, with the refrain “Haï luli”. Cecilia Bartoli. Score: No. 4 in the collection."
+ },
+ {
+  "n": 26,
+  "lantern": "postromsong",
+  "title": "The Negro Speaks of Rivers",
+  "composer": "Margaret Bonds",
+  "year": "1942, published",
+  "youtube": "https://www.youtube.com/watch?v=Zs6bxHMRLY4",
+  "imslp": "https://imslp.org/wiki/The_Negro_Speaks_of_Rivers_(Bonds,_Margaret)",
+  "note": "Langston Hughes’s poem set for voice and piano, with a long vocal line over a rolling piano part. Chrystal E. Williams (soprano), Astral Artists. Score not public domain in Australia."
+ },
+ {
+  "n": 27,
+  "lantern": "pwsym",
+  "title": "Réak",
+  "composer": "Isang Yun",
+  "year": "1966",
+  "youtube": "https://www.youtube.com/watch?v=94a_lIQ0wp8",
+  "imslp": "",
+  "note": "Layered masses of orchestral sound; the title is a Korean word for court ritual music. KBS Symphony Orchestra, KBS Classic. Score in copyright (Boosey & Hawkes / Bote & Bock)."
+ },
+ {
+  "n": 28,
+  "lantern": "concertonow",
+  "title": "Chinese Folk Dance Suite: II. Yang Ko",
+  "composer": "Chen Yi",
+  "year": "2000",
+  "youtube": "https://www.youtube.com/watch?v=bwqwjK_eyl0",
+  "imslp": "",
+  "note": "A violin concerto in three movements on Chinese regional dances; the recording is the second. Cho-Liang Lin (violin), Singapore Symphony Orchestra, Lan Shui (BIS). Score in copyright (Theodore Presser)."
+ }
+]

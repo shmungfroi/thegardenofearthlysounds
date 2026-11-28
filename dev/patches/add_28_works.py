@@ -3,6 +3,8 @@
 Targeted string edits on gx_data.js only. Each work is appended to the END of its lantern's works
 list, with its media entry appended at the same index, so every existing index reference stays valid.
 Several works may go into the same lantern; they are appended in list order.
+Where a lantern's media list is shorter than its works list (Now-storey lanterns), it is padded with []
+so each new media entry sits at its work's index. Nothing is written unless every check passes.
 New composers get a TAGS entry [woman, region, person id] and a PEOPLE entry.
 Idempotent: a work already in its lantern, or a composer already tagged, is skipped.
 
@@ -99,7 +101,13 @@ for W in works:
         skipped.append(W['title'])
         continue
     s = append(s, a, b, [W['title'], W['composer'], W['year'], False])
+    nworks = len(json.loads(s[a:close_of(s, a) + 1]))
     a, b = full_field_span(s, nid, 'media')
+    # Now-storey lanterns have works without media yet; pad with [] so the new media sits at the new work's index
+    have = len(json.loads(s[a:b + 1]))
+    for _ in range(nworks - 1 - have):
+        s = append(s, a, b, [])
+        a, b = full_field_span(s, nid, 'media')
     s = append(s, a, b, [W['youtube'], W['imslp'], W.get('note', '')])
     added.append((nid, W['title']))
 
@@ -115,17 +123,19 @@ for name, tag in NEW.items():
     s = s[:i] + j(tag[2]) + ':' + j(name) + ',' + s[i:]
     tagged.append(name)
 
-P.write_text(s)
-
-# verify: parses, parallel arrays aligned, every new work present, every composer tagged
+# verify (before writing): parses, parallel arrays aligned, every new work present, every composer tagged
 obj, _ = json.JSONDecoder().raw_decode(s[s.index('{"DATA"'):])
 N = {n['id']: n for n in obj['DATA']['nodes']}
 F = obj['ATLAS']['full']
 for nid in {W['lantern'] for W in works}:
-    assert len(F[nid]['media']) == len(N[nid]['works']), (nid, 'media out of step')
+    m = F[nid]['media']
+    for W in [W for W in works if W['lantern'] == nid]:
+        i = [w[0] for w in N[nid]['works']].index(W['title'])
+        assert m[i][0] == W['youtube'], (nid, W['title'], 'media not at the work index')
 for W in works:
     assert any(w[0] == W['title'] and w[1] == W['composer'] for w in N[W['lantern']]['works']), W['title']
     assert W['composer'] in obj['TAGS'], ('untagged composer', W['composer'])
     pid = obj['TAGS'][W['composer']][2]
     assert obj['PEOPLE'].get(pid) == W['composer'], ('people', W['composer'])
+P.write_text(s)
 print('added %d works, skipped %d, tagged %d composers | arrays aligned' % (len(added), len(skipped), len(tagged)))
