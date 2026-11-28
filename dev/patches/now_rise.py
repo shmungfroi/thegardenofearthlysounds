@@ -1,6 +1,7 @@
 """Now storey: stars sit at the year of their work; living stems run from each Now lantern up to its latest work. Idempotent."""
 import sys
-P = '/home/claude/thegardenofearthlysounds/src/template.html'
+import pathlib
+P = str(pathlib.Path(__file__).resolve().parents[2] / 'src' / 'template.html')
 t = open(P, encoding='utf-8').read()
 def once(old, new):
     global t

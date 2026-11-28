@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.11.29 · build 2299eef"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Garden of Earthly Sounds · 2D map</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf)}
@@ -30,6 +30,7 @@ body.pan #map{width:calc(100vw - var(--rail) - var(--gut) - 420px)}
 #map.focus .lk{stroke-opacity:.035}
 #map .lk.on{stroke:var(--goldhi);stroke-opacity:.95;stroke-width:.75}
 #map .lk.on.i{stroke-width:.55;stroke-dasharray:.6 2.4}
+#map .lk.on.i.late{stroke-dasharray:.6 1 .6 3.4}
 #map .lk.on.r{stroke:var(--red)}
 #map .lk.on.c{stroke:var(--green)}
 #map .fm.on text{fill:var(--ivory);fill-opacity:1;opacity:1}
@@ -150,7 +151,7 @@ aside .nsw-x table{border-collapse:collapse;font-size:12px;width:100%} aside .ns
 aside .tnote{font-size:13.5px;background:#14120c;border-left:2px solid var(--gold);padding:8px 10px}
 aside .people,aside .about{margin:10px 0} aside .people small,aside .about small,aside .conn-g small,aside .thread small{display:block;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
 aside .conn-g{margin:10px 0} aside .conn-g ul{list-style:none;padding:0;margin:0}
-aside .conn-g li{margin:0 0 8px} aside .conn-g .why{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+aside .conn-g li{margin:0 0 8px} aside .conn-g .late{font-size:12px;font-style:italic;color:var(--muted)} aside .conn-g .why{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 aside .lk-b{all:unset;cursor:pointer;color:var(--goldhi);border-bottom:1px solid #5d5546} aside .lk-b:hover{border-color:var(--gold)}
 aside .conn-g .ev{font-weight:500;color:var(--ivory)}
 aside .thread{background:#14120c;border:1px solid #3a3222;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:13.5px}
@@ -298,7 +299,7 @@ aside .share{all:unset;position:absolute;right:56px;top:14px;height:30px;padding
 #trail.shared{border-color:var(--gold)} #trail.shared .tl{color:var(--goldhi)}
 #toast{position:fixed;left:50%;top:calc(var(--top) + 14px);transform:translateX(-50%);background:#15120b;border:1px solid var(--gold);border-radius:14px;padding:6px 14px;font-size:13px;z-index:30;display:none;max-width:92vw}
 #toast input{width:min(520px,80vw);background:#0b0906;border:1px solid #3a3222;border-radius:6px;color:var(--ivory);font:12px Outfit,sans-serif;padding:4px 6px;margin-top:6px;display:block}
-.sheet .gfoot{font-size:12px;color:var(--muted);border-top:1px solid #2a2418;padding-top:10px;margin-top:14px} .sheet .gfoot a{color:var(--gold)}
+.sheet .gfoot{font-size:12px;color:var(--muted);border-top:1px solid #2a2418;padding-top:10px;margin-top:14px} .sheet .gfoot a{color:var(--gold)} .sheet .gfoot .gver{display:block;margin-top:6px;font-size:11px;letter-spacing:.3px;opacity:.85}
 @media (max-width:760px){
   :root{--rail:0px;--gut:0px;--top:50px;--bar:58px}
   .rail{top:auto;bottom:0;right:0;width:auto;height:var(--bar);padding:0 2px;display:flex;overflow-x:auto;border-right:0;border-top:1px solid var(--line);z-index:9;scrollbar-width:none}
@@ -859,10 +860,10 @@ body.nzon #map .fm.nzt text{opacity:0!important}
 <path class="lk i" data-a="luthchorale" data-b="cantata" d="M752.5,789.8 Q876.2,773.7 993.2,730.4" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="luthchorale" data-b="oratorio" d="M752.5,789.8 Q724.3,758.0 713.5,717.0" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk p" data-a="ricercar" data-b="fugue" d="M138.5,790.1 Q208.3,760.1 262.5,706.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
-<path class="lk i" data-a="fugue" data-b="chorale" d="M262.5,706.9 Q202.8,731.1 138.5,727.7" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
+<path class="lk i late" data-a="fugue" data-b="chorale" d="M262.5,706.9 Q202.8,731.1 138.5,727.7" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk p" data-a="dancepairs" data-b="suite" d="M309.5,787.4 Q232.7,761.1 169.5,710.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
 <path class="lk p" data-a="opera" data-b="tragedie" d="M1179.8,743.9 Q1201.2,723.0 1210.8,694.8" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
-<path class="lk i" data-a="tragedie" data-b="overture" d="M1210.8,694.8 Q1334.6,713.8 1459.5,704.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
+<path class="lk i late" data-a="tragedie" data-b="overture" d="M1210.8,694.8 Q1334.6,713.8 1459.5,704.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="suite" data-b="overture" d="M169.5,710.2 Q814.6,721.6 1459.5,704.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk p" data-a="triosonata" data-b="concertogrosso" d="M340.5,737.2 Q459.8,727.3 573.5,690.1" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
 <path class="lk p" data-a="concertogrosso" data-b="soloconcerto" d="M573.5,690.1 Q556.4,687.1 542.5,676.6" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
@@ -885,13 +886,13 @@ body.nzon #map .fm.nzt text{opacity:0!important}
 <path class="lk p" data-a="polychoral" data-b="mass" d="M643.5,779.5 Q668.1,763.0 682.5,737.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
 <path class="lk i" data-a="sacredconcerto" data-b="mass" d="M659.5,742.5 Q671.6,742.6 682.5,737.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="motet" data-b="mass" d="M651.5,807.1 Q675.4,775.8 682.5,737.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
-<path class="lk i" data-a="operaseria" data-b="mass" d="M1179.8,683.3 Q932.7,724.2 682.5,737.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
+<path class="lk i late" data-a="operaseria" data-b="mass" d="M1179.8,683.3 Q932.7,724.2 682.5,737.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk p" data-a="motet" data-b="anthem" d="M651.5,807.1 Q664.1,754.6 651.5,702.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
 <path class="lk i" data-a="sacredconcerto" data-b="anthem" d="M659.5,742.5 Q650.7,723.3 651.5,702.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="overture" data-b="anthem" d="M1459.5,704.9 Q1055.5,717.5 651.5,702.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
-<path class="lk i" data-a="anthem" data-b="oratorio" d="M651.5,702.2 Q680.7,717.0 713.5,717.0" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
+<path class="lk i late" data-a="anthem" data-b="oratorio" d="M651.5,702.2 Q680.7,717.0 713.5,717.0" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="polychoral" data-b="villancico" d="M643.5,779.5 Q648.6,758.3 643.5,737.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
-<path class="lk i" data-a="cantata" data-b="villancico" d="M993.2,730.4 Q818.6,747.8 643.5,737.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
+<path class="lk i late" data-a="cantata" data-b="villancico" d="M993.2,730.4 Q818.6,747.8 643.5,737.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="plucked" data-b="airdecour" d="M433.5,741.2 Q713.4,753.8 993.2,738.5" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="airdecour" data-b="comedieballet" d="M993.2,738.5 Q1133.3,749.5 1272.8,732.4" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="airdecour" data-b="tragedie" d="M993.2,738.5 Q1104.8,730.4 1210.8,694.8" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
@@ -899,11 +900,11 @@ body.nzon #map .fm.nzt text{opacity:0!important}
 <path class="lk p" data-a="comedieballet" data-b="tragedie" d="M1272.8,732.4 Q1237.3,721.0 1210.8,694.8" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
 <path class="lk p" data-a="comedieballet" data-b="overture" d="M1272.8,732.4 Q1368.2,732.5 1459.5,704.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
 <path class="lk i" data-a="intermedi" data-b="masque" d="M1148.8,764.2 Q1213.6,765.4 1272.8,739.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
-<path class="lk i" data-a="comedieballet" data-b="masque" d="M1272.8,732.4 Q1272.0,735.8 1272.8,739.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
+<path class="lk i late" data-a="comedieballet" data-b="masque" d="M1272.8,732.4 Q1272.0,735.8 1272.8,739.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="opera" data-b="masque" d="M1179.8,743.9 Q1226.9,752.7 1272.8,739.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk r" data-a="operaseria" data-b="balladopera" d="M1179.8,683.3 Q1214.0,677.7 1241.8,657.1" fill="none" stroke="#c8473b" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="4 3"/>
 <path class="lk i" data-a="opera" data-b="zarzuela" d="M1179.8,743.9 Q1215.7,731.1 1241.8,703.5" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
-<path class="lk i" data-a="operaseria" data-b="zarzuela" d="M1179.8,683.3 Q1208.4,700.9 1241.8,703.5" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
+<path class="lk i late" data-a="operaseria" data-b="zarzuela" d="M1179.8,683.3 Q1208.4,700.9 1241.8,703.5" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk p" data-a="opera" data-b="sinfonia" d="M1179.8,743.9 Q1307.5,727.2 1428.5,683.3" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
 <path class="lk p" data-a="sinfonia" data-b="symphony" d="M1428.5,683.3 Q1435.3,655.2 1428.5,627.0" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
 <path class="lk i" data-a="sinfonia" data-b="galant" d="M1428.5,683.3 Q961.2,669.1 495.5,627.0" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
@@ -913,7 +914,7 @@ body.nzon #map .fm.nzt text{opacity:0!important}
 <path class="lk i" data-a="canzona" data-b="fugue" d="M309.5,743.9 Q281.6,731.0 262.5,706.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="ricercar" data-b="viol" d="M138.5,790.1 Q228.4,775.3 309.5,733.8" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="dancepairs" data-b="viol" d="M309.5,787.4 Q315.9,760.6 309.5,733.8" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
-<path class="lk i" data-a="suite" data-b="viol" d="M169.5,710.2 Q237.2,735.8 309.5,733.8" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
+<path class="lk i late" data-a="suite" data-b="viol" d="M169.5,710.2 Q237.2,735.8 309.5,733.8" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="dancepairs" data-b="plucked" d="M309.5,787.4 Q376.4,777.4 433.5,741.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="monody" data-b="plucked" d="M1055.2,742.5 Q744.3,755.9 433.5,741.2" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="plucked" data-b="groundbass" d="M433.5,741.2 Q465.8,743.2 495.5,730.4" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
@@ -948,14 +949,14 @@ body.nzon #map .fm.nzt text{opacity:0!important}
 <path class="lk i" data-a="buffa" data-b="singspiel" d="M1257.8,627.0 Q1249.5,627.4 1241.8,623.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="buffa" data-b="harmonie" d="M1257.8,627.0 Q1375.1,633.3 1490.5,611.8" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk p" data-a="balladopera" data-b="singspiel" d="M1241.8,657.1 Q1245.8,640.5 1241.8,623.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
-<path class="lk i" data-a="opcomique" data-b="singspiel" d="M1225.8,622.4 Q1233.7,625.1 1241.8,623.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
+<path class="lk i late" data-a="opcomique" data-b="singspiel" d="M1225.8,622.4 Q1233.7,625.1 1241.8,623.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk p" data-a="singspiel" data-b="romopera" d="M1241.8,623.9 Q1212.8,567.0 1210.8,503.1" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
 <path class="lk i" data-a="intermezzo" data-b="opcomique" d="M1241.8,668.5 Q1228.3,647.4 1225.8,622.4" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk r" data-a="tragedie" data-b="opcomique" d="M1210.8,694.8 Q1227.0,660.4 1225.8,622.4" fill="none" stroke="#c8473b" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="4 3"/>
 <path class="lk i" data-a="opcomique" data-b="grandopera" d="M1225.8,622.4 Q1204.4,559.5 1210.8,493.3" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk r" data-a="opera" data-b="melodrama" d="M1179.8,743.9 Q1223.8,671.6 1241.8,589.0" fill="none" stroke="#c8473b" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="4 3"/>
 <path class="lk i" data-a="melodrama" data-b="romopera" d="M1241.8,589.0 Q1216.0,549.8 1210.8,503.1" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
-<path class="lk i" data-a="melodrama" data-b="singspiel" d="M1241.8,589.0 Q1237.6,606.5 1241.8,623.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
+<path class="lk i late" data-a="melodrama" data-b="singspiel" d="M1241.8,589.0 Q1237.6,606.5 1241.8,623.9" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk p" data-a="comedieballet" data-b="balletaction" d="M1272.8,732.4 Q1286.8,672.1 1272.8,611.8" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round"/>
 <path class="lk i" data-a="tragedie" data-b="balletaction" d="M1210.8,694.8 Q1251.8,660.7 1272.8,611.8" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
 <path class="lk i" data-a="zarzuela" data-b="tonadilla" d="M1241.8,703.5 Q1252.3,659.9 1241.8,616.3" fill="none" stroke="#c9a24a" stroke-opacity="0.16" stroke-width="0.35" stroke-linecap="round" stroke-dasharray="1.2 2.2"/>
@@ -2463,7 +2464,7 @@ body.nzon #map .fm.nzt text{opacity:0!important}
 <p id="foot">This is a living document in the form of an interactive page. Please e-mail <a href="mailto:shmungfroi@gmail.com">shmungfroi@gmail.com</a> to make any suggestions, comments or corrections.</p>
 
 <script src="gx_data.js?v=abd54a303d"></script>
-<script src="card.js?v=4fbdfe862c"></script>
+<script src="card.js?v=d2577cdd1a"></script>
 <script src="nursery_data.js?v=5b2c1fda4f"></script>
 <script>
 (() => {
@@ -2689,9 +2690,10 @@ gSpots.addEventListener('click', e => { const g = e.target.closest('.spot'); if 
 /* ---------- connections you can click: a lit link, a route step or an event's line travels to the lantern at its other end ---------- */
 const gHit = document.createElementNS(SVGNS, 'g'); gHit.setAttribute('id', 'hit'); cam.insertBefore(gHit, cam.querySelector(':scope > .fm')); const tip = $('#tip');
 const VERB = {p: ['grew into', 'grew from'], i: ['influenced', 'was influenced by'], r: ['provoked a reaction in', 'reacted against'], c: ['fed', 'branches from']};
+const VB = (p, t) => p.classList.contains('late') ? ['later influenced', 'was later influenced by'] : VERB[t];      /* later influence: a younger form shaping an older one */
 function hits() { gHit.innerHTML = ''; const here = sel || spot; const add = (src, info) => { const z = document.createElementNS(SVGNS, 'path'); z.setAttribute('d', src.getAttribute('d')); z._src = src; z._info = info; gHit.appendChild(z); };
   if (here) (BY[here] || []).forEach(p => { const a = p.dataset.a, b = p.dataset.b, t = [...p.classList].find(c => VERB[c]) || 'p', fwd = a === here, to = fwd ? b : a;
-    add(p, () => ({to, html: `<b>${N[here].t}</b> ${VERB[t][fwd ? 0 : 1]} <b>${N[to].t}</b><small>click to travel there</small>`})); });
+    add(p, () => ({to, html: `<b>${N[here].t}</b> ${VB(p, t)[fwd ? 0 : 1]} <b>${N[to].t}</b><small>click to travel there</small>`})); });
   document.querySelectorAll('#lens .rt-line').forEach(p => add(p, ev => { const a = p.dataset.a, b = p.dataset.b, ia = +p.dataset.ia, ib = +p.dataset.ib;
     let to = sel === a ? b : sel === b ? a : null; if (!to && ev) { const r = svg.getBoundingClientRect(), wx = (ev.clientX - r.left - view.tx) / view.k, wy = (ev.clientY - r.top - view.ty) / view.k, A = LAY.nodes[a], B2 = LAY.nodes[b]; to = Math.hypot(A.x - wx, A.y - wy) < Math.hypot(B2.x - wx, B2.y - wy) ? a : b; }
     to = to || b; const n = to === a ? ia : ib; return {to, html: `Route step ${ia + 1} → ${ib + 1}<small>to stop ${n + 1}: ${N[to].t}</small>`}; }));
@@ -2899,7 +2901,7 @@ function traceAt(e, px = 14) {
   const toward = (to === b) === startsAtA ? best.t : 1 - best.t, got = trail.includes(to);
   if (toward > .82 && !got) collect(to, {k: 'trace', from: here});
   const t = [...p.classList].find(c => VERB[c]) || 'p';
-  tip.innerHTML = `<b>${N[here].t}</b> ${VERB[t][fwd ? 0 : 1]} <b>${N[to].t}</b><small>${N[to].d || ''}</small><small>${trail.includes(to) ? 'in your trail' : 'trace to the end to pick it up'} · ${COARSE() ? 'tap' : 'click'} to travel there</small>`;
+  tip.innerHTML = `<b>${N[here].t}</b> ${VB(p, t)[fwd ? 0 : 1]} <b>${N[to].t}</b><small>${N[to].d || ''}</small><small>${trail.includes(to) ? 'in your trail' : 'trace to the end to pick it up'} · ${COARSE() ? 'tap' : 'click'} to travel there</small>`;
   tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 310, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 16) + 'px'; }
 svg.addEventListener('mousemove', e => { if (!drag) traceAt(e); });
 svg.addEventListener('mouseleave', () => clearTrace());
@@ -3111,7 +3113,7 @@ function openSheet(kind, btn) {
     el('p', 'gscope', sheet, 'This garden maps Western art music and the music it absorbed. Other traditions are not branches of this tree, and they are not mapped here; where they met it, the garden marks the encounter.');
     [['Storeys rise.', ' The ground is the year 800; the top is today. Each storey (period) is named on the left.'], ['The commons is the central spire.', ' Folk song, dance and work song rises from one seed at the bottom: the origin. From it, roots fan out to every spire, and its green branches reach the lanterns it fed.'],
      ['Spires are the families.', ' Each grows from a root in the ground and blooms where its oldest form begins. Inside, its minarets (genres) stand side by side.'], ['Lanterns are the forms.', ' A small gold point with its name. Click one to light its links and open its card.'],
-     ['Links:', ' solid gold = grew from, dotted gold = influenced, red = reacted against, green = from the commons.'],
+     ['Links:', ' solid gold = grew from, dotted gold = influenced, paired dots = a later influence (a younger form shaping an older one as it went on), red = reacted against, green = from the commons.'],
      ['Pin, then open:', ' a click on the map pins a lantern’s web without moving the view; click it again, double-click, press Enter or use the pill to open its card. Choices from search and the sheets open the card straight away. Esc steps back: card, then pin, then the Garden.'],
      ['Trace:', ' hold Shift to keep a web while you move (tap Shift to pin or release). Run the pointer along any line to read the connection and light its far lantern; follow it to the end and that lantern joins your trail at the foot of the map. Shift-click a lantern to add it directly. Your trail stays in this browser.'],
      ['Journeys ⤳:', ' save your trail as a journey: name it, choose the work you listened to at each stop and add a short note. The journey shows how each stop connects to the last (or where you leapt). Walk it stop by stop, share it as a link, copy it as text, or open its sheet to print or save as PDF. Teachers and guides can set a listening task (a prompt, a number of stops, where to begin and end) and share its link; listeners begin it, collect their stops and send back their journey.'],
@@ -3125,7 +3127,8 @@ function openSheet(kind, btn) {
      ['Keyboard:', ' with a web pinned or a card open, ] and [ step through its connections, Enter follows the one chosen, Esc steps back.'],
      ['Share:', ' the address bar always holds where you are: the open card or pinned web, any lenses and the course or route. Share on a card copies that link; Share on your trail copies a link that shows your trail to whoever opens it.']]
       .forEach(([b, t]) => { const p = el('p', '', sheet); el('b', '', p, b); p.append(t); });
-    const gf = el('p', 'gfoot', sheet); gf.innerHTML = 'This is a living document in the form of an interactive page. Please e-mail <a href="mailto:shmungfroi@gmail.com">shmungfroi@gmail.com</a> to make any suggestions, comments or corrections.'; }
+    const gf = el('p', 'gfoot', sheet); gf.innerHTML = 'This is a living document in the form of an interactive page. Please e-mail <a href="mailto:shmungfroi@gmail.com">shmungfroi@gmail.com</a> to make any suggestions, comments or corrections.';
+    const ver = (document.querySelector('meta[name="garden-version"]') || {}).content; if (ver) el('span', 'gver', gf, 'Version ' + ver + ' (quote this when you report something)'); }
 }
 document.querySelectorAll('.rail button').forEach(b => b.onclick = () => openSheet(b.dataset.sheet, b));
 
@@ -3179,9 +3182,9 @@ function keyTrace(step) {
   const p = ls[kIdx], fwd = p.dataset.a === here, to = fwd ? p.dataset.b : p.dataset.a;
   clearTrace(); trace = {p, to}; p.classList.add('trace'); NODE[to] && NODE[to].classList.add('traced');
   const t = [...p.classList].find(c => VERB[c]) || 'p', r0 = svg.getBoundingClientRect(), q = LAY.nodes[to], sx = r0.left + view.tx + q.x * view.k, sy = r0.top + view.ty + q.y * view.k;
-  tip.innerHTML = `<b>${N[here].t}</b> ${VERB[t][fwd ? 0 : 1]} <b>${N[to].t}</b><small>${N[to].d || ''}</small><small>${kIdx + 1} of ${ls.length} · Enter to go there</small>`;
+  tip.innerHTML = `<b>${N[here].t}</b> ${VB(p, t)[fwd ? 0 : 1]} <b>${N[to].t}</b><small>${N[to].d || ''}</small><small>${kIdx + 1} of ${ls.length} · Enter to go there</small>`;
   tip.style.display = 'block'; tip.style.left = Math.max(8, Math.min(innerWidth - 310, sx + 12)) + 'px'; tip.style.top = Math.max(60, Math.min(innerHeight - 90, sy + 12)) + 'px';
-  say(`${kIdx + 1} of ${ls.length}: ${N[here].t} ${VERB[t][fwd ? 0 : 1]} ${N[to].t}, ${N[to].d || ''}. Enter to go there.`); }
+  say(`${kIdx + 1} of ${ls.length}: ${N[here].t} ${VB(p, t)[fwd ? 0 : 1]} ${N[to].t}, ${N[to].d || ''}. Enter to go there.`); }
 
 /* ---------- F6: touch: pinch to zoom, touch and hold to trace ---------- */
 const PT = new Map(); let pinch = null, holdT = 0, fingerTrace = false;
@@ -3214,7 +3217,7 @@ const ERANAME = id => (ERA[id] || {}).name || id;
 const FT = f => { const t = FN(f) || ''; return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase(); };      // 'KEYBOARD' as it reads in a sentence: 'Keyboard'
 function linkBetween(a, b) {      // the Garden's own connection between two stops, if there is one
   const p = (BY[a] || []).find(q => (q.dataset.a === a && q.dataset.b === b) || (q.dataset.b === a && q.dataset.a === b)); if (!p) return null;
-  const t = [...p.classList].find(c => VERB[c]) || 'p'; return `${N[a].t} ${VERB[t][p.dataset.a === a ? 0 : 1]} ${N[b].t}`; }
+  const t = [...p.classList].find(c => VERB[c]) || 'p'; return `${N[a].t} ${VB(p, t)[p.dataset.a === a ? 0 : 1]} ${N[b].t}`; }
 function stepLine(j, i) { const s = j.stops[i]; if (!i) { if (s.how && s.how.k === 'start') return 'The starting lantern'; const f = s.how && s.how.from, l = f && N[f] ? linkBetween(f, s.id) : null; return l ? `Set out from ${N[f].t}: ${l}` : 'Where the journey begins'; }
   const prev = j.stops[i - 1].id, l = linkBetween(prev, s.id); if (l) return l;
   const via = s.how && s.how.from && s.how.from !== prev && N[s.how.from] ? linkBetween(s.how.from, s.id) : null;

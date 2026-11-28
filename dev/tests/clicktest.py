@@ -1,13 +1,14 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, subprocess, time
 from playwright.async_api import async_playwright
-srv = subprocess.Popen(['python3','/home/claude/tools/serve.py','8898','/home/claude/gardenofearthlysound'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-O='/home/claude/shots/f7'
+srv = subprocess.Popen(['python3',SERVE,'8898',REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+O=SHOTS + '/f7'
 ST="JSON.stringify({h1:(document.querySelector('#panel h1')||{}).textContent||'', hits:document.querySelectorAll('#hit path').length, route:(document.querySelector('#panel .route small')||{}).textContent||'', also:[...document.querySelectorAll('#panel .rt-b span')].map(s=>s.textContent), chip:[...document.querySelectorAll('#lensbar span')].map(s=>s.textContent.replace('×','').trim())})"
 # find a screen point on the middle of a hit path
 MID="(i=>{const z=document.querySelectorAll('#hit path')[i];const L=z.getTotalLength(),pt=z.getPointAtLength(L*.5),m=z.getScreenCTM();return [m.a*pt.x+m.c*pt.y+m.e, m.b*pt.x+m.d*pt.y+m.f]})"
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
+        b = await p.chromium.launch(executable_path=CHROME); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
         await pg.goto('http://localhost:8898/index.html'); await pg.wait_for_timeout(1200)
         async def st(label, shot=None):

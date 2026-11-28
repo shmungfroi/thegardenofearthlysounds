@@ -1,12 +1,13 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, subprocess, time
 from playwright.async_api import async_playwright
-srv = subprocess.Popen(['python3','/home/claude/tools/serve.py','8913','/home/claude/gardenofearthlysound'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-O='/home/claude/shots/pin'
+srv = subprocess.Popen(['python3',SERVE,'8913',REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+O=SHOTS + '/pin'
 import os; os.makedirs(O, exist_ok=True)
 ST="JSON.stringify({tkey:__map.tkey(), spot:__map.spot&&__map.spot(), pan:document.body.classList.contains('pan'), h1:(document.querySelector('#panel h1')||{}).textContent||'', pill:getComputedStyle(document.getElementById('hint')).display!=='none'?document.getElementById('hint').textContent:'', on:document.querySelectorAll('#map .fm.on').length, trail:[...document.querySelectorAll('#trail .tc')].map(c=>c.textContent.replace('×','')), traced:[...document.querySelectorAll('#map .fm.traced')].map(g=>g.dataset.id), tip:document.getElementById('tip').style.display==='block'?document.getElementById('tip').textContent:''})"
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
+        b = await p.chromium.launch(executable_path=CHROME); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
         await pg.goto('http://localhost:8913/index.html'); await pg.evaluate("localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(1500)
         async def st(label, shot=None):

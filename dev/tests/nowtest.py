@@ -1,10 +1,11 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, subprocess, time
 from playwright.async_api import async_playwright
-srv = subprocess.Popen(['python3','/home/claude/tools/serve.py','8908','/home/claude/gardenofearthlysound'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-O='/home/claude/shots/now'
+srv = subprocess.Popen(['python3',SERVE,'8908',REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+O=SHOTS + '/now'
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = await b.new_page(viewport={'width':1600,'height':1000}, device_scale_factor=1); errs=[]
+        b = await p.chromium.launch(executable_path=CHROME); pg = await b.new_page(viewport={'width':1600,'height':1000}, device_scale_factor=1); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
         await pg.goto('http://localhost:8908/index.html'); await pg.wait_for_timeout(1500)
         print('stars', await pg.evaluate("document.querySelectorAll('#stars .st').length"), 'makers', await pg.evaluate("Object.values(window.GardenCard.VOICES).filter(V=>V.forms.some(f=>{const n=window.GX.DATA.nodes.find(x=>x.id===f.id);return n&&n.period==='contemporary'})).length"))
@@ -19,6 +20,6 @@ async def main():
         await pg.mouse.click(*xy); await pg.wait_for_timeout(1300); print('thread', await pg.evaluate("__map.tkey()"), await pg.evaluate("(document.querySelector('#panel h1')||{}).textContent"))
         await pg.screenshot(path=f'{O}/4_thread.png')
         print('foot', await pg.evaluate("document.getElementById('foot').textContent"))
-        print(errs); await b.close()
+        print('errors', errs); await b.close()
 try: asyncio.run(main())
 finally: srv.kill()

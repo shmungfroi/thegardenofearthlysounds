@@ -1,9 +1,10 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, subprocess, time
 from playwright.async_api import async_playwright
-srv = subprocess.Popen(['python3','/home/claude/tools/serve.py','8923','/home/claude/gardenofearthlysound'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+srv = subprocess.Popen(['python3',SERVE,'8923',REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
+        b = await p.chromium.launch(executable_path=CHROME); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('http://localhost:8923/index.html'); await pg.wait_for_timeout(1500)
         vis = "getComputedStyle(document.querySelector('.era .starkey')).visibility"
@@ -12,7 +13,7 @@ async def main():
         print('mid', await pg.evaluate("__map.view.k.toFixed(2)"), await pg.evaluate(vis))
         await pg.evaluate("__map.goEra(null,'contemporary')"); await pg.wait_for_timeout(1300)
         print('storey', await pg.evaluate("__map.view.k.toFixed(2)"), await pg.evaluate(vis))
-        await pg.screenshot(path='/home/claude/shots/stars/3_storey.png')
+        await pg.screenshot(path=SHOTS + '/stars/3_storey.png')
         print('errors', errs); await b.close()
 try: asyncio.run(main())
 finally: srv.kill()

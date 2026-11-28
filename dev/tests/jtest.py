@@ -1,11 +1,12 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, subprocess, time, re
 from playwright.async_api import async_playwright
-srv = subprocess.Popen(['python3','/home/claude/tools/serve.py','8918','/home/claude/gardenofearthlysound'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-O='/home/claude/shots/journey'; U='http://localhost:8918/index.html'
+srv = subprocess.Popen(['python3',SERVE,'8918',REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+O=SHOTS + '/journey'; U='http://localhost:8918/index.html'
 import os; os.makedirs(O, exist_ok=True)
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
+        b = await p.chromium.launch(executable_path=CHROME)
         ctx = await b.new_context(viewport={'width':1600,'height':1000}); await ctx.grant_permissions(['clipboard-read','clipboard-write'], origin='http://localhost:8918')
         pg = await ctx.new_page(); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))

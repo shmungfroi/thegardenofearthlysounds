@@ -1,10 +1,11 @@
 #!/bin/sh
 # Resume work on the Garden in a fresh Claude session.
 # Usage: sh dev/resume.sh            (from inside the repo, or from anywhere if it is not cloned yet)
-# Clones (if needed) with enough history for pushes, makes the symlink the tests expect,
+# Clones (if needed) with enough history for pushes (into $GARDEN_REPO, or /home/claude/thegardenofearthlysounds),
 # builds, and prints the hashes to compare with the claude.ai preview and the live site.
 set -e
-REPO=/home/claude/thegardenofearthlysounds
+HERE="$(cd "$(dirname "$0")/.." 2>/dev/null && pwd)"
+if [ -n "$GARDEN_REPO" ]; then REPO="$GARDEN_REPO"; elif [ -d "$HERE/.git" ]; then REPO="$HERE"; else REPO=/home/claude/thegardenofearthlysounds; fi
 URL=https://github.com/shmungfroi/thegardenofearthlysounds
 
 if [ ! -d "$REPO/.git" ]; then
@@ -14,7 +15,6 @@ else
   echo "Repo present. Fetching main (depth 50)..."
   git -C "$REPO" fetch -q --depth=50 origin main || echo "fetch failed: check the proxy, then retry once"
 fi
-ln -sfn "$REPO" /home/claude/gardenofearthlysound
 cd "$REPO"
 
 echo "Branch: $(git branch --show-current)   HEAD: $(git log --oneline -1)"
@@ -31,6 +31,6 @@ echo "Hashes (first 16 of sha256) to compare with the preview (list_files) and t
 for f in index.html card.js gx_data.js nursery_data.js; do
   [ -f "$f" ] && printf "  %-16s %s\n" "$f" "$(sha256sum "$f" | cut -c1-16)"
 done
-command -v google-chrome >/dev/null && echo "Chrome: ok (tests can run)" || echo "Chrome missing: tests cannot run"
+command -v google-chrome >/dev/null && echo "Chrome: ok" || echo "Chrome not on PATH: tests will use Playwright's Chromium (python3 -m playwright install chromium)"
 python3 -c "import playwright" 2>/dev/null && echo "Playwright: ok" || echo "Playwright missing: pip install playwright --break-system-packages"
 echo "Next: read claude/HANDOFF.md in the project. Push work in progress to a side branch at every milestone."

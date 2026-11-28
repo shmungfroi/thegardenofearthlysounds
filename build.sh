@@ -6,3 +6,4 @@ node src/export_data.js
 LIVE=1 python3 src/build.py
 python3 src/pack.py
 python3 src/vtag.py
+python3 src/version.py

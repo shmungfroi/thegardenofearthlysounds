@@ -1,7 +1,8 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, subprocess, time, json, sys
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else '8926'; TAG = sys.argv[2] if len(sys.argv) > 2 else 'before'
-srv = subprocess.Popen(['python3','/home/claude/tools/serve.py',PORT,'/home/claude/gardenofearthlysound'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+srv = subprocess.Popen(['python3',SERVE,PORT,REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 AUDIT = r"""async () => {
   const P = document.getElementById('panel'), R = e => e.getBoundingClientRect(), bad = [], seen = {cards: 0, terms: 0, els: 0};
   const vis = e => { const r = R(e); return r.height > 0 && r.width > 0; };
@@ -40,16 +41,16 @@ async def run(b, vp, label, mobile=False):
     kinds = {}
     for x in res['bad']: kinds.setdefault(x['why'].split(' by ')[0].split(' (')[0], []).append(x)
     for k, v in kinds.items(): print('   ', len(v), '×', k, '· e.g.', v[0]['where'], v[0]['what'], '|', v[0]['why'])
-    json.dump(res['bad'], open(f'/home/claude/shots/gloss/{TAG}_{label}.json', 'w'), ensure_ascii=False, indent=0)
+    json.dump(res['bad'], open(f'{SHOTS}/gloss/{TAG}_{label}.json', 'w'), ensure_ascii=False, indent=0)
     # one picture of basso continuo on the Monody card
     await pg.evaluate("__map.choose('monody', true)"); await pg.wait_for_timeout(900)
     ok = await pg.evaluate("(()=>{const k=[...document.querySelectorAll('#panel button.kw')].find(k=>/basso continuo/i.test(k.textContent)&&k.offsetParent);if(!k)return false;k.click();const d=document.querySelector('#panel .gdef');d.scrollIntoView({block:'center'});return true})()")
     await pg.wait_for_timeout(300)
-    if ok: await pg.screenshot(path=f'/home/claude/shots/gloss/{TAG}_{label}_basso.png')
+    if ok: await pg.screenshot(path=f'{SHOTS}/gloss/{TAG}_{label}_basso.png')
     await ctx.close()
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
+        b = await p.chromium.launch(executable_path=CHROME)
         await run(b, {'width': 1600, 'height': 1000}, 'desktop')
         await run(b, {'width': 390, 'height': 844}, 'phone', True)
         await b.close()

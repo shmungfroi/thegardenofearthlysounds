@@ -10,18 +10,24 @@
   and several zooms: none touches another, the thread, a ring, a visible Garden name, or the frame.
 - Camera-only controls keep the journey; choosing a course route from search keeps it; opening something else leaves it.
 """
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, json, os, re, subprocess, sys, time
 from playwright.async_api import async_playwright
 
-REPO = '/home/claude/gardenofearthlysound'
-BASE = '/tmp/nzbase'
+REPO = REPO
+# The base is the Garden just before the Nursery (c288402) rebuilt with TODAY's gx_data.js, so the "rest" checks
+# compare only what the Nursery's code changes, not later data additions (works, composers, stars). 29 Nov 2026.
+import hashlib
+_dh = hashlib.sha256(open(REPO + '/gx_data.js', 'rb').read()).hexdigest()[:12]
+BASE = f'/tmp/nzbase-{_dh}'
 if not os.path.isfile(BASE + '/index.html'):
     os.makedirs(BASE, exist_ok=True)
     subprocess.run(f'git -C {REPO} archive c288402 | tar -x -C {BASE}', shell=True, check=True)
-SRV = [subprocess.Popen(['python3', '/home/claude/tools/serve.py', port, d], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for port, d in (('8971', REPO), ('8972', BASE))]
+    subprocess.run(f'cp {REPO}/gx_data.js {BASE}/gx_data.js && cd {BASE} && sh build.sh', shell=True, check=True, stdout=subprocess.DEVNULL)
+SRV = [subprocess.Popen(['python3', SERVE, port, d], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for port, d in (('8971', REPO), ('8972', BASE))]
 time.sleep(1)
 U, UB = 'http://localhost:8971/index.html', 'http://localhost:8972/index.html'
-SHOTS = '/home/claude/shots/nursery'; os.makedirs(SHOTS, exist_ok=True)
+SHOTS = SHOTS + '/nursery'; os.makedirs(SHOTS, exist_ok=True)
 J = json.load(open(REPO + '/dev/patches/nursery/journey-sonata.json', encoding='utf-8'))
 errors, notes = [], []
 def err(*a): errors.append(' '.join(str(x) for x in a))
@@ -534,7 +540,7 @@ async def followup(b):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome'); sem = asyncio.Semaphore(3)
+        b = await p.chromium.launch(executable_path=CHROME); sem = asyncio.Semaphore(3)
         async def run(f, *a):
             async with sem:
                 t = time.time()

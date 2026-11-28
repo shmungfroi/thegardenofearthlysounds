@@ -398,6 +398,7 @@ for a, b, t in D['links']:
     dx, dy = x2 - x1, y2 - y1; L = math.hypot(dx, dy) or 1; bow = min(14, L * .12) * (1 if dx >= 0 else -1)
     qx, qy = (x1 + x2) / 2 - dy / L * bow, (y1 + y2) / 2 + dx / L * bow          # a slight whiplash: the line swells to one side
     kind = 'c' if 'commons' in (a, b) else t
+    if t == 'i' and kind == 'i' and N[a]['y'] > N[b]['y']: kind += ' late'      # later influence: a younger form shaping an older one
     o.append(f'<path class="lk {kind}" data-a="{a}" data-b="{b}" d="M{x1:.1f},{y1:.1f} Q{qx:.1f},{qy:.1f} {x2:.1f},{y2:.1f}" fill="none" stroke="{col}" stroke-opacity="{.95 if on else .16}" stroke-width="{(.55 if t == 'i' else .75) if on else .35}" stroke-linecap="round"{dash}/>')
 # forms: a point and a two-line uppercase name; dim at rest, bright in the web
 for i, (L, r) in LAB.items():

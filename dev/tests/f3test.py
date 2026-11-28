@@ -1,11 +1,12 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, subprocess, time
 from playwright.async_api import async_playwright
-srv = subprocess.Popen(['python3','/home/claude/tools/serve.py','8905','/home/claude/gardenofearthlysound'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-O='/home/claude/shots/f3'
+srv = subprocess.Popen(['python3',SERVE,'8905',REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+O=SHOTS + '/f3'
 ST="JSON.stringify({h1:(document.querySelector('#panel h1')||{}).textContent||'', glows:document.querySelectorAll('#reach .rl-glow').length, spots:document.querySelectorAll('#reachspots .spot').length, rib:document.querySelectorAll('#reach .rb-rib').length, list:document.querySelectorAll('#panel .reach li').length})"
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
+        b = await p.chromium.launch(executable_path=CHROME); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
         await pg.goto('http://localhost:8905/index.html'); await pg.wait_for_timeout(1200)
         async def st(label, shot=None):

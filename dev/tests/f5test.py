@@ -1,11 +1,12 @@
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, subprocess, time
 from playwright.async_api import async_playwright
-srv = subprocess.Popen(['python3','/home/claude/tools/serve.py','8896','/home/claude/gardenofearthlysound'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-O='/home/claude/shots/f5'
+srv = subprocess.Popen(['python3',SERVE,'8896',REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+O=SHOTS + '/f5'
 ST="JSON.stringify({ln:document.querySelectorAll('#map .fm.ln').length, rings:document.querySelectorAll('#lens circle:not(.rt-dot)').length, stops:document.querySelectorAll('#lens .rt-n').length, chips:[...document.querySelectorAll('#lensbar span')].map(s=>s.textContent.replace('×','').trim()), lensed:document.getElementById('map').classList.contains('lensed'), h1:(document.querySelector('#panel h1')||{}).textContent||'', route:(document.querySelector('#panel .route small')||{}).textContent||''})"
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
+        b = await p.chromium.launch(executable_path=CHROME); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
         await pg.goto('http://localhost:8896/index.html'); await pg.wait_for_timeout(1200)
         async def st(label, shot=None):

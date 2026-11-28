@@ -1,0 +1,1928 @@
+{
+ "kinds": {
+  "Genre": "A category of music based on formal and cultural criteria.",
+  "Style": "The characteristic manner in which music is composed, performed or understood.",
+  "Form": "The design or form in music: how a piece is constructed in sections or parts. The Garden also uses Form for a procedure that builds a piece, such as fugue. NESA’s three 2025 Music context categories are style, genre and conventions; Form is the Garden’s fourth label, taken from the 7–10 element of structure.",
+  "Region": "Music connected to a specific geographic area, shaped by local influences, resources and cultural exchange: a grouping by place rather than by one manner of composing.",
+  "Convention": "An established practice, norm or rule that governs the composition, performance and interpretation of music within specific genres, cultures or historical periods."
+ },
+ "lanterns": [
+  {
+   "id": "opera",
+   "title": "Opera",
+   "year": 1600,
+   "lane": "stage",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "Opera is a play that is **sung** from beginning to end, with costumes, scenery and instruments. It was invented around 1600 in Florence by poets, singers and thinkers who wanted to recapture the power of ancient Greek drama. Its key tool was **recitative**: singing that follows the rhythm of speech over a simple **basso continuo**."
+  },
+  {
+   "id": "monody",
+   "title": "Monody & basso continuo",
+   "year": 1602,
+   "lane": "song",
+   "period": "baroque",
+   "kind": "Style",
+   "brief": "**Monody** means one voice singing a melody over a simple bass line. Around 1600, Florentine musicians decided that clear words and strong feeling mattered more than complex **counterpoint**. That idea, the **seconda pratica**, changed music for the next three hundred years. Underneath the voice sat the **basso continuo**: a bass line with chords made up above it, which became the foundation of al"
+  },
+  {
+   "id": "sacredconcerto",
+   "title": "Sacred concerto",
+   "year": 1602,
+   "lane": "sacred",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "A **sacred concerto** puts one to four solo singers in the spotlight, accompanied by **basso continuo** instead of a full choir. Church music borrowed the new expressive solo style from Florence and the spectacle of Venice."
+  },
+  {
+   "id": "triosonata",
+   "title": "Trio sonata & solo sonata",
+   "year": 1610,
+   "lane": "chamber",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "A **trio sonata** is written in three parts, two high melodies and a bass, but is usually played by four people, because a cello and a keyboard share the bass. It was the most popular chamber music of the Baroque."
+  },
+  {
+   "id": "cantata",
+   "title": "Cantata",
+   "year": 1620,
+   "lane": "song",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "A **cantata** (‘sung piece’) is a set of contrasting movements for voice and instruments: **recitatives** that tell and **arias** that feel. It began as private chamber music in Italy and became the weekly music of the Lutheran church service in Germany."
+  },
+  {
+   "id": "groundbass",
+   "title": "Chaconne & passacaglia",
+   "year": 1620,
+   "lane": "chamber",
+   "period": "baroque",
+   "kind": "Form",
+   "brief": "A **ground bass** is a short bass pattern repeated over and over while the melodies above it keep changing. **Chaconnes** and **passacaglias** are pieces built this way. It is one of music’s oldest tricks and still one of its most powerful."
+  },
+  {
+   "id": "chorale",
+   "title": "Chorale prelude",
+   "year": 1624,
+   "lane": "sacred",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "A **chorale prelude** is an organ piece built on a Lutheran hymn tune, or **chorale**. Before the congregation sang, the organist decorated, surrounded or broke apart the tune they all knew."
+  },
+  {
+   "id": "oratorio",
+   "title": "Oratorio & Passion",
+   "year": 1640,
+   "lane": "sacred",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "An **oratorio** tells a sacred story with soloists, choir and orchestra, like an opera but without costumes, scenery or acting. A **Passion** is an oratorio that tells the story of the death of Jesus from the Gospels."
+  },
+  {
+   "id": "suite",
+   "title": "Dance suite",
+   "year": 1650,
+   "lane": "keyboard",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "A **dance suite** is a set of stylised dances in the same key. The core four are the **allemande**, **courante**, **sarabande** and **gigue**, often with extras such as **minuets** and **gavottes**."
+  },
+  {
+   "id": "fugue",
+   "title": "Fugue",
+   "year": 1655,
+   "lane": "keyboard",
+   "period": "baroque",
+   "kind": "Form",
+   "brief": "A **fugue** is built from one short tune, the **subject**, which enters in each voice in turn, like a **round** with rules. Fugues show off **counterpoint**: several independent melodies fitting together."
+  },
+  {
+   "id": "overture",
+   "title": "French overture & orchestral suite",
+   "year": 1658,
+   "lane": "orch",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "The **French overture** begins slow and stately with **dotted rhythms**, then speeds up with instruments entering one after another. Composers soon attached a set of **dances**, creating the **orchestral suite**: Baroque music for kings, parties and parades."
+  },
+  {
+   "id": "tragedie",
+   "title": "Tragédie en musique",
+   "year": 1673,
+   "lane": "stage",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "**Tragédie en musique** is French Baroque opera: five acts of classical drama with **dance** at its heart, made for the court of Louis XIV. Its overtures, ballets and declamation were copied across Europe."
+  },
+  {
+   "id": "concertogrosso",
+   "title": "Concerto grosso",
+   "year": 1680,
+   "lane": "concerto",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "In a **concerto grosso**, a small group of soloists, the **concertino**, plays against the full string orchestra, the **ripieno**. The music runs on contrast: few against many, soft against loud."
+  },
+  {
+   "id": "operaseria",
+   "title": "Opera seria & da capo aria",
+   "year": 1690,
+   "lane": "stage",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "**Opera seria** (‘serious opera’) was the international opera of the late Baroque: heroic stories, star singers and the **da capo aria** (A–B–A), in which the singer ornaments the returning A section to show off."
+  },
+  {
+   "id": "soloconcerto",
+   "title": "Solo concerto & ritornello form",
+   "year": 1700,
+   "lane": "concerto",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "In a **solo concerto**, one virtuoso plays against the orchestra. Its fast movements use **ritornello form**: a returning orchestral theme, the **ritornello**, alternates with dazzling solo **episodes** that travel to new keys."
+  },
+  {
+   "id": "intermezzo",
+   "title": "Comic intermezzo",
+   "year": 1712,
+   "lane": "stage",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "**Comic intermezzi** were short, funny operas performed between the acts of a serious opera. With everyday characters, quick patter and catchy tunes, they grew into **opera buffa** and helped create the lighter **galant** style."
+  },
+  {
+   "id": "mass",
+   "title": "Concerted Mass & psalm",
+   "year": 1610,
+   "lane": "sacred",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "The Catholic Mass has five sung prayers whose words never change, the **Mass Ordinary**: Kyrie, Gloria, Credo, Sanctus and Agnus Dei. In a concerted Mass, composers set them for choir, solo voices, instruments and **basso continuo**, and they did the same with the psalms sung at **Vespers**, the evening service. The result was church music on the scale of a festival."
+  },
+  {
+   "id": "anthem",
+   "title": "English anthem",
+   "year": 1662,
+   "lane": "sacred",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "An **anthem** is a piece for choir sung in English during Anglican church services. In a **full anthem** the whole choir sings throughout; in a **verse anthem** solo singers (the ‘verse’) take turns with the full choir. After 1660 the king’s chapel added violins, creating the **symphony anthem**."
+  },
+  {
+   "id": "villancico",
+   "title": "Villancico",
+   "year": 1610,
+   "lane": "sacred",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "A **villancico** is a song in Spanish or Portuguese, sung in church on great feast days such as Christmas. It alternates a refrain, the **estribillo**, with verses, the **coplas**, and often uses lively dance rhythms. Villancicos were sung in Spain, Portugal and their colonies in the Americas, where cathedral musicians composed new sets every year."
+  },
+  {
+   "id": "airdecour",
+   "title": "Air de cour",
+   "year": 1608,
+   "lane": "song",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "An **air de cour** (‘court air’) is a short French song for one voice and **lute**, sung at the royal court and in aristocratic homes. The verses are **strophic**: the same music returns for each verse, and the singer adds graceful ornaments."
+  },
+  {
+   "id": "comedieballet",
+   "title": "Comédie-ballet & court ballet",
+   "year": 1617,
+   "lane": "stage",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "The **ballet de cour** was a long night of dancing, singing and poetry in which the king and his nobles performed. Under Louis XIV, the playwright Molière and the composer Lully mixed it with spoken comedy to create the **comédie-ballet**: a play with songs and **dances** woven into the plot."
+  },
+  {
+   "id": "masque",
+   "title": "Masque & semi-opera",
+   "year": 1607,
+   "lane": "stage",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "A **masque** was an English court entertainment of poetry, song, dance and spectacular scenery, in which courtiers and royals danced in disguise. After 1660 its spirit lived on in the **semi-opera**, a spoken play with large musical scenes for gods, spirits and fairies."
+  },
+  {
+   "id": "balladopera",
+   "title": "Ballad opera",
+   "year": 1729,
+   "lane": "stage",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "A **ballad opera** is a spoken comedy with short songs set to tunes the audience already knew: folk songs, street ballads and hits from other shows. The Beggar’s Opera (1728) made fun of fashionable Italian opera by filling the stage with thieves, highwaymen and their sweethearts."
+  },
+  {
+   "id": "zarzuela",
+   "title": "Zarzuela",
+   "year": 1660,
+   "lane": "stage",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "**Zarzuela** is Spanish musical theatre that mixes spoken scenes with songs, choruses and dances. It began at the court of Philip IV in the 1650s and took its name from a royal hunting lodge near Madrid, the Palacio de la Zarzuela."
+  },
+  {
+   "id": "sinfonia",
+   "title": "Italian sinfonia",
+   "year": 1690,
+   "lane": "orch",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "The **sinfonia** was the orchestral piece that opened an Italian opera. Its three parts go fast, slow, fast: the **Italian overture**. Because it was short, bright and complete in itself, it was soon played on its own in concerts and grew into the symphony."
+  },
+  {
+   "id": "canzona",
+   "title": "Canzona & early sonata",
+   "year": 1600,
+   "lane": "chamber",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "A **canzona** (‘song’) was a lively instrumental piece that began by copying French part-songs. Around 1600, players in Venice and Rome began writing **sonatas** (‘sounded’ pieces) as well: pieces for instruments alone, made of short contrasting sections."
+  },
+  {
+   "id": "viol",
+   "title": "Viol consort & pièces de viole",
+   "year": 1615,
+   "lane": "chamber",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "**Viols** are bowed string instruments with frets, held upright on the lap or between the legs. In England, families of viols played **fantasias** together as a **consort**. In France, a single bass viol became a solo instrument as expressive as the human voice."
+  },
+  {
+   "id": "plucked",
+   "title": "Lute, theorbo & guitar",
+   "year": 1604,
+   "lane": "chamber",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "The **lute** was the favourite solo instrument of the Renaissance. Baroque players stretched it into the long-necked **theorbo** to play bass lines for singers, while the louder five-course **Baroque guitar** strummed its way from Spain and Italy into the French and English courts."
+  },
+  {
+   "id": "toccata",
+   "title": "Toccata & prelude",
+   "year": 1610,
+   "lane": "keyboard",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "A **toccata** or **prelude** is a free, showy keyboard piece that sounds as if the player is making it up on the spot. Sweeping runs, sudden pauses and surprising chords test the instrument and the player’s hands. Many preludes open a larger work, such as a fugue or a **suite**."
+  },
+  {
+   "id": "kbsonata",
+   "title": "Keyboard sonata",
+   "year": 1735,
+   "lane": "keyboard",
+   "period": "baroque",
+   "kind": "Genre",
+   "brief": "The **keyboard sonata** began as a single, lively piece in **binary form**: two halves, each repeated. Domenico Scarlatti wrote 555 of them, full of hand-crossings, guitar-like chords and Spanish dance rhythms. Later composers joined several movements together, leading to the Classical sonata."
+  },
+  {
+   "id": "motet",
+   "title": "Imitative motet",
+   "year": 1480,
+   "lane": "sacred",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "A **motet** is a sacred choral piece in Latin. In the Renaissance motet, every phrase of the text gets its own short melody, which each voice sings in turn, like a **round** that keeps changing. These **points of imitation** make a seamless web of equal voices."
+  },
+  {
+   "id": "symphony",
+   "title": "Symphony",
+   "year": 1740,
+   "lane": "orch",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **symphony** is a large piece for orchestra, usually in four movements: fast, slow, a **minuet** and a fast finale. It grew from the Italian opera **sinfonia** into the most important kind of concert music, and its first movement is usually in **sonata form**."
+  },
+  {
+   "id": "divertimento",
+   "title": "Divertimento & serenade",
+   "year": 1750,
+   "lane": "orch",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **divertimento** or **serenade** is light, entertaining music for a small orchestra or group of players, written for parties, weddings, dinners and evening events, often outdoors. It usually has many short movements, including marches and **minuets**."
+  },
+  {
+   "id": "harmonie",
+   "title": "Harmoniemusik & wind band",
+   "year": 1760,
+   "lane": "orch",
+   "period": "classical",
+   "kind": "Convention",
+   "brief": "**Harmoniemusik** is music for a band of wind instruments, usually pairs of oboes, clarinets, horns and bassoons. Noble households kept a Harmonie to play at dinner, outdoors and on the march, performing original works and arrangements of the latest operas. In Revolutionary France, huge wind bands accompanied open-air festivals for thousands of people."
+  },
+  {
+   "id": "clconcerto",
+   "title": "Classical concerto",
+   "year": 1770,
+   "lane": "concerto",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "The Classical concerto sets one soloist, most often a pianist or violinist, against the orchestra in three movements: fast, slow, fast. Its first movement combines the returning orchestral theme of the Baroque **ritornello** with **sonata form**, and near the end the orchestra stops for the soloist’s **cadenza**, a passage of improvised display."
+  },
+  {
+   "id": "symconc",
+   "title": "Symphonie concertante",
+   "year": 1770,
+   "lane": "concerto",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **symphonie concertante** is a concerto for two or more soloists with orchestra. It was a craze in Paris in the 1770s and 1780s, where audiences loved to hear star players trade melodies, and it usually had a sunny, songlike character rather than a dramatic one."
+  },
+  {
+   "id": "galant",
+   "title": "Galant style",
+   "year": 1725,
+   "lane": "chamber",
+   "period": "classical",
+   "kind": "Style",
+   "brief": "The **galant** style was the fashionable new sound of the 1720s to the 1770s: light, elegant and tuneful, with short, balanced phrases, a clear melody on top and a simple accompaniment underneath. It turned away from the dense **counterpoint** of the late Baroque and led directly to the music of Haydn and Mozart."
+  },
+  {
+   "id": "quartet",
+   "title": "String quartet",
+   "year": 1762,
+   "lane": "chamber",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **string quartet** is music for two violins, a viola and a cello. Goethe compared it to four intelligent people in conversation: no instrument only accompanies, and ideas pass between all four. Haydn made it the most respected kind of chamber music."
+  },
+  {
+   "id": "quintet",
+   "title": "String quintet",
+   "year": 1771,
+   "lane": "chamber",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **string quintet** adds a fifth player to the string quartet: a second cello in Boccherini’s quintets, or a second viola in Mozart’s and Beethoven’s. The extra instrument deepens the sound and lets the music divide into rich pairs and groups."
+  },
+  {
+   "id": "duosonata",
+   "title": "Accompanied & duo sonata",
+   "year": 1760,
+   "lane": "chamber",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "In the 1760s the keyboard became the leading instrument in chamber music, and sonatas were sold ‘for keyboard with violin accompaniment’: the violin was often optional. Over the next fifty years the violin won its independence, and by Beethoven’s time the **duo sonata** was a contest between equal partners."
+  },
+  {
+   "id": "pianotrio",
+   "title": "Piano trio",
+   "year": 1770,
+   "lane": "chamber",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **piano trio** is chamber music for piano, violin and cello. In Haydn’s trios the piano leads and the cello mostly doubles the bass; by Beethoven’s time all three are partners, and the trio had become one of the main forms of chamber music."
+  },
+  {
+   "id": "clguitar",
+   "title": "Classical guitar",
+   "year": 1800,
+   "lane": "chamber",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "Around 1800 the guitar with six single strings replaced the five-course **Baroque guitar**. Touring virtuosos such as Mauro Giuliani in Vienna and Fernando Sor in Paris and London wrote sonatas, variations, studies and concertos that made it a concert instrument."
+  },
+  {
+   "id": "clsonata",
+   "title": "Classical sonata & sonatina",
+   "year": 1760,
+   "lane": "keyboard",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "The Classical piano sonata usually has three movements, fast, slow and fast, and its first movement is in **sonata form**: two contrasting groups of themes are set out, developed and brought back. Shorter, easier **sonatinas** were written for students, and the music moved from the harpsichord to the new **fortepiano**."
+  },
+  {
+   "id": "fantasia",
+   "title": "Free fantasia",
+   "year": 1753,
+   "lane": "keyboard",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **free fantasia** is a keyboard piece that sounds improvised: it wanders through keys, changes mood suddenly and sometimes has no bar lines at all. C. P. E. Bach made it the most personal music of his time, the player seeming to speak straight from feeling."
+  },
+  {
+   "id": "variations",
+   "title": "Theme and variations",
+   "year": 1770,
+   "lane": "keyboard",
+   "period": "classical",
+   "kind": "Form",
+   "brief": "In a set of **variations**, a short theme, often a popular tune, is followed by a series of new versions of it: decorated, sped up, moved into the minor or turned into a different dance. Variations were among the most popular keyboard music of the Classical period and a favourite way for performers to show off, and composers also used the plan for slow movements of symphonies and quartets."
+  },
+  {
+   "id": "etude",
+   "title": "Étude",
+   "year": 1800,
+   "lane": "keyboard",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "An **étude**, or study, is a piece written to train one technical skill, such as fast scales, octaves or crossing hands, while still making music. As the piano became the instrument of the middle-class home, teachers such as Clementi, Cramer and Czerny wrote thousands of études for a growing army of students."
+  },
+  {
+   "id": "nocturne",
+   "title": "Nocturne & character piece",
+   "year": 1807,
+   "lane": "keyboard",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "Around 1800 composers began writing short piano pieces that each capture one mood or picture. John Field called his dreamy pieces **nocturnes** (night pieces), and others wrote eclogues, bagatelles and impromptus. These **character pieces** became the heart of Romantic piano music."
+  },
+  {
+   "id": "reform",
+   "title": "Reform opera",
+   "year": 1762,
+   "lane": "stage",
+   "period": "classical",
+   "kind": "Style",
+   "brief": "In the 1760s the composer Gluck and the poet Calzabigi attacked the habits of **opera seria**: endless repeats, singers showing off and stories that stopped for arias. Their **reform opera** put the drama first, with simpler melodies, more choruses and dances, and an orchestra that accompanied the **recitative**."
+  },
+  {
+   "id": "buffa",
+   "title": "Opera buffa",
+   "year": 1750,
+   "lane": "stage",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "**Opera buffa** is full-length Italian comic opera, with everyday characters such as servants, peasants and foolish old men. Its great invention was the **ensemble finale**: a long, unbroken scene at the end of an act in which more and more characters pile on, each singing their own point of view at the same time."
+  },
+  {
+   "id": "singspiel",
+   "title": "Singspiel",
+   "year": 1752,
+   "lane": "stage",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **Singspiel** (‘sing-play’) is a German opera with spoken dialogue between the musical numbers. It began as light comedy for town theatres, with folk-like tunes, and grew into works as rich as Mozart’s Die Zauberflöte."
+  },
+  {
+   "id": "opcomique",
+   "title": "Opéra comique & rescue opera",
+   "year": 1753,
+   "lane": "stage",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "**Opéra comique** is French opera with spoken dialogue. After 1750 it moved from fairground farce to newly composed songs called **ariettes** and touching stories of ordinary people. During the French Revolution its theatres staged the **rescue opera**, in which a hero or heroine is saved from prison or danger at the last moment."
+  },
+  {
+   "id": "melodrama",
+   "title": "Melodrama",
+   "year": 1775,
+   "lane": "stage",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "In a **melodrama** an actor speaks, rather than sings, while the orchestra plays in the pauses and under the words, painting the feelings behind them. It was a sensation in the 1770s and became a technique that opera, theatre and film still use."
+  },
+  {
+   "id": "balletaction",
+   "title": "Ballet d’action",
+   "year": 1760,
+   "lane": "stage",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **ballet d’action** tells a whole story through dance and mime, without words. The choreographers Jean-Georges Noverre and Gasparo Angiolini wanted dance to express character and emotion, not only to display graceful steps, and composers wrote music that followed the plot moment by moment."
+  },
+  {
+   "id": "tonadilla",
+   "title": "Tonadilla escénica",
+   "year": 1757,
+   "lane": "stage",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "The **tonadilla escénica** was a short comic opera from Madrid, lasting about twenty minutes and performed between the acts of a play. It put everyday Spanish characters on stage, such as maids, barbers and the fashionable majos and majas of the city, and gave them songs in Spanish dance rhythms such as the **seguidilla**, the **bolero** and the **tirana**."
+  },
+  {
+   "id": "sympmass",
+   "title": "Symphonic Mass & Requiem",
+   "year": 1760,
+   "lane": "sacred",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "In Vienna and Salzburg the Catholic Mass was set like a symphony with voices: choir, soloists and a full orchestra, organised by the same keys, themes and forms that composers used in their concert music. A short **missa brevis** suited an ordinary Sunday; a long **missa solemnis** marked a great feast. The **Requiem**, the Mass for the dead, was set in the same way."
+  },
+  {
+   "id": "concertorat",
+   "title": "Concert oratorio",
+   "year": 1770,
+   "lane": "sacred",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "In the late 18th century the **oratorio** moved out of the church and the Lenten theatre season and became a concert event. Huge performances of Handel in London showed what a large choir and orchestra could do. Haydn heard them on his visits to London, and back in Vienna he wrote The Creation (1798), one of the most performed works of its time."
+  },
+  {
+   "id": "psalmody",
+   "title": "American psalmody & fuging tune",
+   "year": 1770,
+   "lane": "sacred",
+   "period": "classical",
+   "kind": "Convention",
+   "brief": "In the American colonies, ordinary people learned to read music at **singing schools** run by travelling teachers, and sang from printed **tunebooks** in churches and meeting houses. Self-taught composers such as William Billings wrote hymn tunes, anthems and **fuging tunes**, in which the voices enter one after another in a burst of imitation."
+  },
+  {
+   "id": "colonialchurch",
+   "title": "Colonial galant church music",
+   "year": 1760,
+   "lane": "sacred",
+   "period": "classical",
+   "kind": "Style",
+   "brief": "In the cathedrals and churches of Spanish and Portuguese America, musicians wrote Masses, Matins and psalms in the new **galant** style of Naples and Lisbon, for choirs and orchestras of violins, horns and continuo. Many of the musicians were born in the Americas, and in Brazil many were of African descent."
+  },
+  {
+   "id": "lied",
+   "title": "Lied",
+   "year": 1755,
+   "lane": "song",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **Lied** (plural Lieder) is a German song for solo voice and piano that sets a poem so that its words come first. Early Lieder were simple and **strophic**, meant to be sung at home. By the 1810s Beethoven and Schubert made the piano an equal partner and linked songs into a **song cycle**."
+  },
+  {
+   "id": "romance",
+   "title": "Romance",
+   "year": 1770,
+   "lane": "song",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "The French **romance** was a short, simple song about love, loss or longing, usually strophic, for voice with harp, guitar or piano. It was easy to sing and sold in huge numbers, and several of its most successful composers were women."
+  },
+  {
+   "id": "glee",
+   "title": "Glee & catch",
+   "year": 1760,
+   "lane": "song",
+   "period": "classical",
+   "kind": "Genre",
+   "brief": "A **glee** is an English part-song for three or more solo voices, usually men’s, singing without accompaniment. A **catch** is a comic **round** whose overlapping words make jokes. Gentlemen’s clubs in London met to eat, drink and sing them, and held competitions for the best new glees."
+  },
+  {
+   "id": "nationalairs",
+   "title": "National airs",
+   "year": 1790,
+   "lane": "song",
+   "period": "classical",
+   "kind": "Convention",
+   "brief": "Around 1800, publishers in Edinburgh and London paid famous composers to arrange Scottish, Irish and Welsh folk tunes for voice and piano, with violin and cello, for families who wanted their nations’ songs in fashionable dress. Haydn arranged more than 400 of them, and Beethoven more than 170."
+  },
+  {
+   "id": "progsym",
+   "title": "Programme symphony",
+   "year": 1830,
+   "lane": "orch",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A programme symphony is a symphony built on **programme music**: a story or set of scenes printed for the audience to read. Berlioz’s Symphonie fantastique (1830) follows an artist’s opium dream through five movements, tied together by an **idée fixe**, a melody that stands for his beloved. The orchestra itself becomes the storyteller."
+  },
+  {
+   "id": "concertov",
+   "title": "Concert overture",
+   "year": 1826,
+   "lane": "orch",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A **concert overture** is a one-movement orchestral piece written for the concert hall, not to open an opera or play. It usually keeps the **sonata form** of an opera overture but takes its subject from a poem, a place or an occasion. Mendelssohn’s overture to A Midsummer Night’s Dream (1826), written when he was 17, made the form famous."
+  },
+  {
+   "id": "romsym",
+   "title": "Romantic symphony",
+   "year": 1822,
+   "lane": "orch",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "The Romantic **symphony** kept the four movements and **sonata form** of Haydn and Beethoven but grew longer, more personal and richer in sound. Composers linked movements with shared themes, wrote long singing melodies and used a bigger orchestra. After Beethoven’s Ninth (1824), every new symphony was measured against his."
+  },
+  {
+   "id": "sympoem",
+   "title": "Symphonic poem",
+   "year": 1854,
+   "lane": "orch",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A **symphonic poem** is a one-movement orchestral piece that follows a poem, story, painting or idea. Liszt invented the name in the 1850s and built his pieces by **thematic transformation**, changing one motif into many characters. Richard Strauss and others later called it a tone poem."
+  },
+  {
+   "id": "nationalorch",
+   "title": "Nationalist orchestral music",
+   "year": 1848,
+   "lane": "orch",
+   "period": "romantic",
+   "kind": "Style",
+   "brief": "Musical **nationalism** meant writing music that sounded like a particular country, using its folk songs, dances, landscapes, legends and history. From the 1840s composers in Russia, Bohemia, Scandinavia and the Americas brought these into symphonies, **suites** and symphonic poems. It often went with political movements for independence or national pride."
+  },
+  {
+   "id": "band",
+   "title": "Brass & military band",
+   "year": 1845,
+   "lane": "orch",
+   "period": "romantic",
+   "kind": "Convention",
+   "brief": "A **brass band** is an ensemble of cornets, saxhorns, euphoniums, trombones, basses and percussion: the music of mines, mills, towns and churches. The **military band** of the same era mixed woodwind and brass to play outdoors and on parade. Both played the **march**, arrangements of opera overtures, and dance music."
+  },
+  {
+   "id": "lyricpiece",
+   "title": "Character piece & piano cycle",
+   "year": 1830,
+   "lane": "keyboard",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "Romantic **character pieces** are short piano pieces that each capture one mood, scene or idea, often with a descriptive title. Romantic composers grouped them into **piano cycles**: sets linked by a story, a theme or a picture gallery. Mussorgsky’s Pictures at an Exhibition (1874) walks through an art show, with a Promenade between the paintings."
+  },
+  {
+   "id": "concertetude",
+   "title": "Concert étude",
+   "year": 1833,
+   "lane": "keyboard",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A **concert étude** is a study that is also a real performance piece. Each one drills a single technical problem, such as fast broken chords, octaves or wide leaps, but turns it into music worth hearing on stage. Chopin and Liszt made the **étude** a showpiece for the new virtuoso pianist."
+  },
+  {
+   "id": "romsonata",
+   "title": "Romantic piano sonata & fantasy",
+   "year": 1822,
+   "lane": "keyboard",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "The Romantic piano sonata kept the **sonata form** of the Classical sonata but filled it with bigger contrasts, longer melodies and fierce virtuosity. Many composers blended it with the **fantasia**, linking movements into one continuous piece, as in Schubert’s ‘Wanderer’ Fantasy (1822) and Liszt’s Sonata in B minor (1853). One theme might return, transformed, in every section."
+  },
+  {
+   "id": "nationaldance",
+   "title": "National dance for piano",
+   "year": 1832,
+   "lane": "keyboard",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A national dance for piano takes the rhythms and melodies of a country’s folk and popular dances and turns them into salon or concert music. Chopin’s **mazurkas** and **polonaises** carried Polish dance to Paris, Liszt’s Hungarian Rhapsodies drew on the music of Romani bands, and composers across Europe and the Americas followed."
+  },
+  {
+   "id": "romorgan",
+   "title": "Organ symphony & Romantic organ",
+   "year": 1845,
+   "lane": "keyboard",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "The Romantic organ could imitate a whole orchestra, and composers wrote large concert works for it. In France, Aristide Cavaillé-Coll’s **symphonic organ** inspired Franck and Widor to write organ symphonies; in Germany, Mendelssohn, Liszt and Reger brought back Bach’s **fugue** and **chorale** in grand new forms."
+  },
+  {
+   "id": "romopera",
+   "title": "German Romantic opera",
+   "year": 1821,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "German Romantic opera is opera in German about folk tales, dark forests, the supernatural and ordinary country people, usually with spoken dialogue like the **singspiel**. Weber’s Der Freischütz (1821) showed that a German opera could rival Italian opera, using horn calls, hunting choruses and an orchestra that paints fear and magic. A musical idea linked to a person or threat can return as a **re"
+  },
+  {
+   "id": "grandopera",
+   "title": "Grand opéra",
+   "year": 1828,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "**Grand opéra** is the large-scale French opera of the Paris Opéra: usually five acts on a dramatic event from history, sung throughout, with huge choruses, a full ballet and spectacular scenery. Private love stories are caught up in wars, revolts and religious conflict, so solo **arias** alternate with crowd scenes for the whole company."
+  },
+  {
+   "id": "belcanto",
+   "title": "Bel canto opera",
+   "year": 1820,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Style",
+   "brief": "**Bel canto** (Italian for ‘beautiful singing’) opera is the Italian opera of Rossini, Bellini and Donizetti, in which long, smooth melodies and dazzling **coloratura** show off the voice above a simple orchestral accompaniment. Plots range from comedy to tragic madness, and many arias pair a slow, lyrical section with a fast, brilliant **cabaletta**."
+  },
+  {
+   "id": "melodramma",
+   "title": "Italian melodramma (Verdi)",
+   "year": 1842,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "**Melodramma** is the Italian word for opera, and in the hands of Giuseppe Verdi it became fast-moving, strongly dramatic music theatre about power, honour, family and love. Verdi kept the aria and **cabaletta** but drove them with stronger rhythms and **accents**, bigger choruses and a fuller orchestra, and he gradually joined the numbers into continuous scenes."
+  },
+  {
+   "id": "musicdrama",
+   "title": "Music drama",
+   "year": 1865,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A **music drama** is the name given to Richard Wagner’s later operas, in which music, poetry, staging and design join as one **Gesamtkunstwerk** (‘total work of art’). There are no separate arias: the orchestra plays continuously, weaving short **leitmotifs** that stand for characters, objects and ideas, while the singers declaim the text above it."
+  },
+  {
+   "id": "rusopera",
+   "title": "Russian national opera",
+   "year": 1836,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "Russian national opera tells stories from Russian history, folk tale and literature in music shaped by Russian folk song, Orthodox church singing and the sound of the Russian language. Glinka’s A Life for the Tsar (1836) began it, and the group of composers called **The Five** made realistic word-setting, **modal** melody and colourful orchestration its hallmarks."
+  },
+  {
+   "id": "operetta",
+   "title": "Operetta",
+   "year": 1858,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "**Operetta** is light, comic music theatre with spoken dialogue, catchy songs, dances and satire of the powerful. It began in Paris with Offenbach’s comic operas, spread to Vienna, where the **waltz** became its heartbeat, and to London, where Gilbert and Sullivan created an English version."
+  },
+  {
+   "id": "romballet",
+   "title": "Romantic ballet",
+   "year": 1832,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "Romantic ballet is story ballet, told through dance, mime and music without words, in which real life meets a world of spirits. In its **ballet blanc** (‘white ballet’) scenes, ballerinas in white tulle skirts dance **en pointe** to become weightless sylphs, ghosts or enchanted swans. The composer writes to the choreographer’s plan, using dances, mime music and recurring melodies to tell the story"
+  },
+  {
+   "id": "romzarzuela",
+   "title": "Zarzuela grande & género chico",
+   "year": 1851,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "**Zarzuela** is Spanish music theatre that mixes spoken scenes with songs, choruses and dances. Revived in the 1850s as the full-length **zarzuela grande**, it later flourished as the one-act **género chico**: short, mostly comic pictures of Madrid life full of local characters and dance rhythms such as the **jota**, **seguidilla**, **habanera** and **chotis**."
+  },
+  {
+   "id": "verismo",
+   "title": "Verismo",
+   "year": 1890,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Style",
+   "brief": "**Verismo** (Italian for ‘realism’) is opera about ordinary people, such as villagers, travelling players and poor artists, driven by jealousy and passion to violence. Short, intense scenes, a **melody** that bursts out at each emotional peak and a full, surging orchestra replace the separate numbers of older opera."
+  },
+  {
+   "id": "romoratorio",
+   "title": "Romantic oratorio",
+   "year": 1836,
+   "lane": "sacred",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A Romantic **oratorio** is a large concert work for soloists, choir and orchestra that tells a sacred story without staging or costumes. After Mendelssohn revived Bach’s St Matthew **Passion** in 1829, composers mixed Bach’s chorales and Handel’s choruses with the rich harmony and orchestral colour of their own time. Choral festivals in Germany and England made it the favourite large form for amat"
+  },
+  {
+   "id": "concertmass",
+   "title": "Concert Mass & Requiem",
+   "year": 1823,
+   "lane": "sacred",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A concert Mass or **requiem** sets the words of a Catholic service for soloists, choir and full orchestra, but is too long and grand for an ordinary church service. From Beethoven’s Missa solemnis onwards, composers treated the **mass ordinary** and the Mass for the dead as personal statements for the concert hall. Some, like Brahms, chose their own texts instead of the Latin."
+  },
+  {
+   "id": "cecilian",
+   "title": "Cecilian a cappella revival",
+   "year": 1868,
+   "lane": "sacred",
+   "period": "romantic",
+   "kind": "Convention",
+   "brief": "The Cecilian movement, named after Saint Cecilia, patron saint of music, set out to reform Catholic church music by bringing back plainchant and the unaccompanied style of Palestrina. Composers wrote new motets **a cappella** in the **stile antico**, with smooth **polyphonic** lines and plain, consonant harmony. The same love of old choral sound reached Protestant composers such as Mendelssohn and"
+  },
+  {
+   "id": "spiritual",
+   "title": "Concert spiritual",
+   "year": 1871,
+   "lane": "sacred",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A concert **spiritual** is a religious folk song created by enslaved African Americans, arranged for trained voices and sung on the concert stage. The Fisk Jubilee Singers, students of Fisk University in Nashville, Tennessee, first carried these songs to audiences across the United States, Britain and Europe from 1871. Their arrangements kept the melodies, words and **syncopation** of the songs bu"
+  },
+  {
+   "id": "romlied",
+   "title": "Romantic Lied & song cycle",
+   "year": 1823,
+   "lane": "song",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "The Romantic **lied** is a German art song for solo voice and piano that sets a poem so closely that the music paints its images and feelings. Schubert, then Schumann, Brahms, Wolf and Strauss made the piano an equal partner, and grouped songs into a **song cycle** that tells a story. Many lieder are **through-composed**, with new music for each verse as the poem changes."
+  },
+  {
+   "id": "melodie",
+   "title": "Mélodie",
+   "year": 1841,
+   "lane": "song",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "The **mélodie** is French art song for voice and piano, the French answer to the German lied. Composers chose fine poetry by Gautier, Baudelaire and Verlaine and set it with delicate harmony and the natural flow of spoken French. Its sound is often more restrained than the lied: suggestion and colour rather than strong drama."
+  },
+  {
+   "id": "rusromance",
+   "title": "Russian romance",
+   "year": 1826,
+   "lane": "song",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "The Russian **romance** (romans) is a song for voice and piano, often about love or longing, that grew up in the salons of Moscow and St Petersburg. Early romances mixed Russian folk melody, Italian **ornament** and the style of Moscow’s Romani choirs; later composers made the form into serious art song. Many romances are still sung as popular classics."
+  },
+  {
+   "id": "parlour",
+   "title": "Parlour song & ballad",
+   "year": 1823,
+   "lane": "song",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A **parlour song** is a simple, singable song for voice and piano, written for amateurs to perform at home. Most are **strophic**, with a memorable tune, a short piano introduction and words about home, love, loss or faith. Sold as cheap sheet music, they were the popular songs of the 1800s across Britain, the United States and Australia."
+  },
+  {
+   "id": "virtuosoconc",
+   "title": "Virtuoso concerto",
+   "year": 1828,
+   "lane": "concerto",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A virtuoso concerto is written to show off a soloist’s brilliant technique, with dazzling runs, leaps and tricks against a mostly supporting orchestra. Paganini on the violin and Liszt on the piano made the **virtuoso** a celebrity, and many wrote the solo part for themselves to play. A **cadenza** gives the soloist a moment alone to astonish the audience."
+  },
+  {
+   "id": "symconcerto",
+   "title": "Symphonic concerto",
+   "year": 1845,
+   "lane": "concerto",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "A **symphonic concerto** treats soloist and orchestra as partners, so that the orchestra develops the themes as fully as in a symphony instead of only accompanying. Mendelssohn, Schumann and Brahms wanted brilliance to serve the musical argument, and they linked movements or brought back themes to tie the work together. It became the model for the big concertos still at the centre of concert life."
+  },
+  {
+   "id": "romquartet",
+   "title": "Late & Romantic string quartet",
+   "year": 1825,
+   "lane": "chamber",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "The late and Romantic **string quartet** kept the Classical line-up of two violins, viola and cello but filled it with personal, sometimes autobiographical, expression. Beethoven’s last quartets broke the four-movement pattern, and later composers used **cyclic form**, folk melody and new harmony. Quartets moved from the home to the concert hall, played by professional ensembles."
+  },
+  {
+   "id": "pianochamber",
+   "title": "Chamber music with piano",
+   "year": 1842,
+   "lane": "chamber",
+   "period": "romantic",
+   "kind": "Genre",
+   "brief": "Chamber music with piano joins a piano to one or more string or wind instruments in **piano trios**, piano quartets, **piano quintets** and duo sonatas. The powerful Romantic piano could balance a whole string quartet, creating a rich, almost orchestral sound in a small room. Schumann’s Piano Quintet of 1842 set the model for a great run of works by Brahms, Franck, Dvořák and others."
+  },
+  {
+   "id": "modsacred",
+   "title": "Modern sacred choral",
+   "year": 1903,
+   "lane": "sacred",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "Modern sacred choral music is music for worship or on sacred texts, usually for choir, written in the new sounds of the twentieth century. Many composers looked back to plainchant and Renaissance **counterpoint**, singing **a cappella** in **modal** harmony, while others used bold chords, unusual instruments and fresh rhythms. The results range from simple church pieces to large concert works such"
+  },
+  {
+   "id": "rusorthodox",
+   "title": "Russian Orthodox choral",
+   "year": 1900,
+   "lane": "sacred",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "Russian Orthodox choral music is music for the services of the Russian Orthodox Church, sung **a cappella** because instruments are not used in worship. Around 1900 Moscow composers built rich, many-voiced harmony around the old **znamenny chant** melodies, with very low basses and a choir that sounds like ringing bells. The movement peaked just before the 1917 Revolution, after which church music"
+  },
+  {
+   "id": "modoratorio",
+   "title": "Concert oratorio & cantata",
+   "year": 1900,
+   "lane": "sacred",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "The modern **oratorio** and **cantata** are large works for soloists, chorus and orchestra, performed in concert rather than staged. Composers kept the old choral festival tradition but brought in new harmony, driving rhythm, speech, jazz and folk sounds, and texts about faith, war and injustice. Some, like Honegger’s Le Roi David, began as music for the theatre and were later reshaped for the con"
+  },
+  {
+   "id": "postromsong",
+   "title": "Art song after Romanticism",
+   "year": 1900,
+   "lane": "song",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "Art song after Romanticism is the setting of a poem for solo voice with piano or orchestra, written between about 1900 and 1945. Composers grew the **Lied** and the **mélodie** into the **orchestral song** and the song cycle on a grand scale, while others wrote clear, plain songs in a national voice. Women and African American composers made the art song one of their main ways to be heard."
+  },
+  {
+   "id": "sprechstimme",
+   "title": "Sprechstimme & expressionist voice",
+   "year": 1912,
+   "lane": "song",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "**Sprechstimme** is a way of performing halfway between speaking and singing: the voice touches each written pitch and rhythm, then slides away from it. Schoenberg’s Pierrot lunaire (1912) made it famous, and composers went on to write for reciters, speaking choirs and voices that whisper, cry out or shout. It belongs to **expressionism**, art that shows extreme inner feelings directly."
+  },
+  {
+   "id": "folksong",
+   "title": "Folk-song collecting & arrangement",
+   "year": 1903,
+   "lane": "song",
+   "period": "modern",
+   "kind": "Convention",
+   "brief": "Folk-song collecting is the practice of writing down and recording the songs and dances of rural singers and players, and arrangement is turning them into music for choirs, soloists, bands or orchestras. From about 1903, collectors in England, Hungary and the Americas travelled with notebooks and **phonograph** cylinders. What they heard, such as **modal** melodies, free rhythms and ornaments, cha"
+  },
+  {
+   "id": "symbolistopera",
+   "title": "Symbolist opera",
+   "year": 1902,
+   "lane": "stage",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "Symbolist opera sets plays and poems of the **Symbolism** movement, where dreamlike stories, hidden meanings and silence matter more than plot. Instead of big arias, voices move close to the rhythm of speech over an orchestra that colours each mood, in one continuous **through-composed** flow. Debussy’s Pelléas et Mélisande (1902), on Maurice Maeterlinck’s play, set the model."
+  },
+  {
+   "id": "exprsopera",
+   "title": "Expressionist opera",
+   "year": 1909,
+   "lane": "stage",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "Expressionist opera puts fear, desire and madness on stage as directly as possible, in the spirit of **expressionism** in painting and poetry. Harmony is harsh or completely atonal, voices leap and cry out, and huge orchestras swing between extremes of **dynamics**. Schoenberg’s Erwartung (1909) and Berg’s Wozzeck (1925) are the central works."
+  },
+  {
+   "id": "balletsrusses",
+   "title": "Ballets Russes",
+   "year": 1909,
+   "lane": "stage",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "The Ballets Russes was the touring company of the Russian impresario Sergei Diaghilev, which from 1909 to 1929 made short new ballets that joined music, dance and painting as equal partners. Its scores range from Ravel’s shimmering Daphnis et Chloé to Stravinsky’s The Rite of Spring, built from pounding **ostinato** patterns and off-beat **accents**. For twenty years it made Paris the place where "
+  },
+  {
+   "id": "folkopera",
+   "title": "Folk & national opera",
+   "year": 1904,
+   "lane": "stage",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "Folk and national opera tells stories of ordinary people in a particular place, using the songs, dances and speech of that community. It grew from nineteenth-century **nationalism**, but looked closely at village and working life, from Moravia to Cornwall to South Carolina. Janáček built his vocal lines from **speech melody**, the rise and fall of everyday Czech."
+  },
+  {
+   "id": "zeitoper",
+   "title": "Zeitoper & epic theatre",
+   "year": 1927,
+   "lane": "stage",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "**Zeitoper** (‘opera of the times’) was a short-lived German genre of the late 1920s that put modern life on stage: trains, telephones, radios, newspapers and jazz bands. Working with the playwright Bertolt Brecht, Kurt Weill and Hanns Eisler wrote music for **epic theatre**, where short, catchy songs stop the action so the audience thinks about society instead of losing itself in the story. Dance"
+  },
+  {
+   "id": "socrealism",
+   "title": "Socialist realism (Soviet opera and ballet)",
+   "year": 1932,
+   "lane": "stage",
+   "period": "modern",
+   "kind": "Convention",
+   "brief": "Soviet **socialist realism** was the official rule for all Soviet art from the early 1930s: works had to be easy to understand, optimistic, and show the people and the revolution as heroic. In opera and ballet this meant singable melodies, folk song, clear major and minor **tonality** and long story ballets, while complex modernist music was attacked as **formalism**. Composers worked under real c"
+  },
+  {
+   "id": "filmscore",
+   "title": "Film scores by concert composers",
+   "year": 1908,
+   "lane": "stage",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "A **film score** is music composed for a particular film and timed to fit its scenes, rather than general music played along with it. From Saint-Saëns in 1908 to Prokofiev, Copland and Walton in the 1930s and 1940s, concert composers brought their orchestral skills to cinema. Many used the **leitmotif**, a short theme tied to a character or idea, and later turned their scores into concert **suites"
+  },
+  {
+   "id": "impressionism",
+   "title": "Impressionism",
+   "year": 1900,
+   "lane": "orch",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "**Impressionism** in music is a style of orchestral writing that paints moods, light and landscape through colour rather than through developing themes. Debussy and Ravel used the **whole-tone scale**, **modal** melodies and chords that do not resolve, and blended instruments so that sound colour becomes the main event. The name was borrowed from painting, and Debussy himself disliked it."
+  },
+  {
+   "id": "postromsym",
+   "title": "Post-Romantic symphony",
+   "year": 1900,
+   "lane": "orch",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "The post-Romantic **symphony** carried the nineteenth-century symphony into the twentieth century, often at great length and for a very large orchestra. Mahler and Rachmaninoff stretched **tonality** and orchestral **timbre** to their limits, while Sibelius and Nielsen grew whole movements out of small cells. It stands between Romantic tradition and modern experiment."
+  },
+  {
+   "id": "neoclassicism",
+   "title": "Neoclassicism",
+   "year": 1920,
+   "lane": "orch",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "**Neoclassicism** is a style in which twentieth-century composers borrowed the forms, textures and clarity of eighteenth-century music, then gave them modern harmony and rhythm. Instead of huge Romantic orchestras they wrote for small, clear ensembles, with crisp **articulation**, steady ostinato rhythms and old forms such as the **concerto grosso**, **suite** and sonata. Stravinsky’s Pulcinella ("
+  },
+  {
+   "id": "sovietsym",
+   "title": "Soviet symphony",
+   "year": 1926,
+   "lane": "orch",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "The Soviet symphony is the symphony written in the USSR, where the Communist Party expected music to be clear, optimistic and useful to the people. From 1932 composers were expected to follow **socialist realism**, and music judged too complex could be condemned as **formalism** and banned. Composers such as Shostakovich wrote symphonies that satisfied officials, yet many listeners heard irony or "
+  },
+  {
+   "id": "concertjazz",
+   "title": "Concert jazz",
+   "year": 1923,
+   "lane": "orch",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "Concert jazz is music for the concert hall that borrows the rhythms, **blue notes**, instruments and playing styles of jazz and blues. Composers wrote rhapsodies, concertos and **suites** for orchestra or jazz band, mixing **syncopation**, swung rhythm and solos that sound improvised with longer symphonic forms. African American composers and bandleaders, from whose communities jazz came, also bro"
+  },
+  {
+   "id": "amsym",
+   "title": "American symphonic voice",
+   "year": 1930,
+   "lane": "orch",
+   "period": "modern",
+   "kind": "Region",
+   "brief": "The American symphonic voice is the orchestral music in which composers of the 1930s and 1940s set out to sound distinctly American, a form of **nationalism**. They drew on **spirituals**, blues, hymns and folk tunes, and favoured open, widely spaced chords and clear, singing melodies. African American composers such as William Grant Still and Florence Price were among the first to have their symp"
+  },
+  {
+   "id": "ultramodern",
+   "title": "Ultramodernism & experiment",
+   "year": 1910,
+   "lane": "orch",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "Ultramodernism is the name for the most experimental music of the early twentieth century, when composers questioned what counts as a musical sound at all. They wrote **tone clusters**, set several tempos and keys going at once, built music from noise and percussion, and invented new instruments. Many ultramodernists worked in the United States, outside the European conservatory tradition."
+  },
+  {
+   "id": "english",
+   "title": "English pastoral",
+   "year": 1907,
+   "lane": "orch",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "English pastoral music is a style of orchestral writing that evokes the countryside through folk song, **modal** melody and slow, flowing harmony. Composers such as Ralph Vaughan Williams and George Butterworth collected folk songs in villages and absorbed their modes and **phrase** shapes into their own music. Its gentle surface often carries grief for a rural world lost to industry and to the Fi"
+  },
+  {
+   "id": "modconcerto",
+   "title": "Modern concerto",
+   "year": 1905,
+   "lane": "concerto",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "The modern concerto is a work for soloist and orchestra written in the new musical languages of the twentieth century. It keeps the drama of a **virtuoso** soloist set against the orchestra, often with a **cadenza**, but its sound ranges from late-Romantic lyricism to jazz, Spanish guitar and music built on a twelve-note row. Most were written for particular performers, who helped shape the solo p"
+  },
+  {
+   "id": "concorch",
+   "title": "Concerto for orchestra & neo-Baroque concerto",
+   "year": 1925,
+   "lane": "concerto",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "The **concerto for orchestra** treats the whole orchestra, or groups within it, as soloists, and the neo-Baroque concerto revives the **concerto grosso**, setting a small group of players against a larger string body. Composers used Baroque **ritornellos**, busy **counterpoint** and driving ostinato rhythms, but with modern harmony. Many of these works celebrated a particular orchestra and showed "
+  },
+  {
+   "id": "freeatonal",
+   "title": "Free atonality",
+   "year": 1908,
+   "lane": "chamber",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "Free atonality is music with no home key: no note acts as the tonic, and a **dissonance** can stand on its own without resolving. From 1908 Arnold Schoenberg and his students Anton Webern and Alban Berg wrote short, intense pieces built from small **motif** cells instead of keys. This **atonality** is called free because it followed no fixed system yet; that came later with the twelve-tone techniq"
+  },
+  {
+   "id": "twelvetone",
+   "title": "Twelve-tone music",
+   "year": 1921,
+   "lane": "chamber",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "The **twelve-tone technique** is a method of composing in which all twelve notes of the chromatic scale are set in a fixed order called a **tone row**. The row, played forwards, backwards, upside down or starting on another note, supplies the melodies and chords of a whole piece, so no note becomes the tonic. Arnold Schoenberg worked out the method in Vienna in the early 1920s to give atonal music"
+  },
+  {
+   "id": "modquartet",
+   "title": "Modern quartet & chamber ensemble",
+   "year": 1903,
+   "lane": "chamber",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "The modern **string quartet** kept the four players of Haydn’s day but opened up new sounds: folk scales, harsh dissonance, slides and percussive effects. Composers also wrote for mixed groups, such as Messiaen’s clarinet, violin, cello and piano. A few players who rehearse closely let composers test bold ideas in **timbre** and **rhythm**."
+  },
+  {
+   "id": "schools",
+   "title": "Music for schools & amateurs",
+   "year": 1913,
+   "lane": "chamber",
+   "period": "modern",
+   "kind": "Convention",
+   "brief": "Music for schools and amateurs is music by leading composers written for children, students and community players to perform themselves. In 1920s Germany the idea was called **Gebrauchsmusik** (‘music for use’), and teachers such as Zoltán Kodály and Carl Orff built whole methods around singing, movement and simple instruments. Many pieces use **pentatonic** tunes, **ostinato** patterns and folk s"
+  },
+  {
+   "id": "imppiano",
+   "title": "Impressionist piano",
+   "year": 1901,
+   "lane": "keyboard",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "Impressionist piano music uses the piano to paint pictures of water, light, bells and gardens through blurred harmonies and overlapping sound. Composers built chords from the **whole-tone scale** and the **pentatonic** scale, slid chords in parallel and held the sustaining pedal so that sounds merged. The music suggests an image rather than telling a story."
+  },
+  {
+   "id": "percpiano",
+   "title": "Percussive & folk-modern piano",
+   "year": 1911,
+   "lane": "keyboard",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "Percussive piano music treats the piano as a drum as much as a singing instrument, with hard **accent** patterns, repeated notes, clashing chords and driving **ostinato** rhythms. Many composers drew on folk dances from Hungary, Russia, Brazil and Argentina. Others struck whole groups of neighbouring keys at once in a **tone cluster**."
+  },
+  {
+   "id": "lessix",
+   "title": "Les Six & the anti-Romantic",
+   "year": 1920,
+   "lane": "keyboard",
+   "period": "modern",
+   "kind": "Style",
+   "brief": "Les Six were six young composers in Paris, named by the critic Henri Collet in 1920, who wanted music to be short, clear and witty instead of grand and misty. Following Erik Satie and the poet Jean Cocteau, they borrowed from the music hall, circus, jazz and popular dance. Their music favours plain **melody**, simple **ostinato** accompaniments and the clash of **bitonality**."
+  },
+  {
+   "id": "ragjazzpiano",
+   "title": "Rag & jazz-influenced piano",
+   "year": 1900,
+   "lane": "keyboard",
+   "period": "modern",
+   "kind": "Genre",
+   "brief": "Rag and jazz-influenced piano music begins with **ragtime**, a style of piano music created by African American musicians and first published in the 1890s, in which a ‘ragged’ melody plays against a steady, march-like bass. From the early 1900s concert composers in Europe and America borrowed its **syncopation**, and later the **blues** and jazz, for piano and chamber works. These crossover pieces"
+  },
+  {
+   "id": "chant",
+   "title": "Plainchant",
+   "year": 900,
+   "lane": "sacred",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "Plainchant is the sung prayer of the medieval Western Church: one unaccompanied line of melody in Latin, sung by monks, nuns and clergy through the day and at Mass. It is **monophonic** and **modal**, moving mostly by step, with a free rhythm that follows the words. Some chants give one note to each syllable, while others spin a single vowel across a long **melisma**."
+  },
+  {
+   "id": "trope",
+   "title": "Trope & sequence",
+   "year": 905,
+   "lane": "sacred",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "A **trope** adds new words, new music or both to an existing chant, while a sequence is a new chant sung after the Alleluia at Mass. Sequences are **syllabic**, one note to each syllable, and in most of them each phrase of melody is sung twice, by two half-choirs, with new words each time. Later sequences such as Lauda Sion rhyme and scan like hymns."
+  },
+  {
+   "id": "organum",
+   "title": "Early organum",
+   "year": 910,
+   "lane": "sacred",
+   "period": "medieval",
+   "kind": "Form",
+   "brief": "**Organum** is the earliest written polyphony: one or more new voices sung against a plainchant. In the oldest kind, described in the treatise Musica enchiriadis (c.900), a second voice shadows the chant a fourth or fifth below, note against note. By about 1100 singers in Aquitaine and at Santiago de Compostela let the new voice move freely, spinning long **melismas** over held chant notes."
+  },
+  {
+   "id": "notredame",
+   "title": "Notre Dame organum (Léonin and Pérotin)",
+   "year": 1170,
+   "lane": "sacred",
+   "period": "medieval",
+   "kind": "Style",
+   "brief": "Notre Dame organum is the polyphony made for Paris Cathedral between about 1170 and 1230 and collected in the Magnus liber organi (Great Book of Organum). The chant is held in very long notes by the **tenor**, while one to three upper voices sing lively patterns of long and short notes called the **rhythmic modes**. Pérotin’s four-voice organa for the Christmas season stretch a few words of chant "
+  },
+  {
+   "id": "conductus",
+   "title": "Conductus",
+   "year": 1180,
+   "lane": "sacred",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "A **conductus** is a Latin song with new rhyming verse rather than a chant text, for one to four voices. In the polyphonic kind every voice sings the words at the same time, so the texture is close to **homophonic**, while long wordless passages called caudae are sung on one vowel. Its poems praise the Virgin Mary, celebrate Christmas or attack corrupt clergy and rulers."
+  },
+  {
+   "id": "medmotet",
+   "title": "Medieval motet",
+   "year": 1220,
+   "lane": "sacred",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "The medieval motet layers different texts over a borrowed chant **tenor**: at first new words added to the upper voices of Notre Dame clausulas, later two poems in Latin or French sung at once, about love, politics or the Virgin Mary. In the fourteenth century Philippe de Vitry and Guillaume de Machaut built motets with **isorhythm**, repeating a fixed rhythm pattern in the tenor, while the upper "
+  },
+  {
+   "id": "medmass",
+   "title": "Polyphonic Mass Ordinary",
+   "year": 1330,
+   "lane": "sacred",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "A polyphonic Mass Ordinary sets the five unchanging texts of the Mass (Kyrie, Gloria, Credo, Sanctus and Agnus Dei) for several voices, so they can be sung as a group. The earliest, such as the Tournai and Barcelona Masses, were put together from movements by different unnamed composers. Guillaume de Machaut’s Messe de Nostre Dame, from the 1360s, is the first by one named composer, and uses **iso"
+  },
+  {
+   "id": "cantiga",
+   "title": "Cantiga & early lauda",
+   "year": 1260,
+   "lane": "sacred",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "Cantigas and laude are devotional songs in everyday languages rather than Latin, sung by lay people as well as clergy. The Cantigas de Santa Maria, more than 400 songs in Galician-Portuguese compiled at the court of King Alfonso X of Castile, tell of the Virgin Mary’s miracles, while Italian laude like those of Cortona were sung by lay religious brotherhoods. Most are **strophic**, with a refrain "
+  },
+  {
+   "id": "liturgdrama",
+   "title": "Liturgical drama",
+   "year": 970,
+   "lane": "stage",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "A **liturgical drama** is a sung Latin play performed in church, in which clergy, monks or nuns act out a Bible story or a moral allegory. It began with the Easter dialogue Quem quaeritis (Whom do you seek?), sung between the angel at the empty tomb and the women, and grew into whole plays such as the Play of Daniel from Beauvais. Hildegard of Bingen’s Ordo Virtutum (c.1151), often called the earl"
+  },
+  {
+   "id": "jeu",
+   "title": "Music play: Le Jeu de Robin et Marion",
+   "year": 1283,
+   "lane": "stage",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "A jeu (play) is a spoken French comedy with songs, made for townspeople and courts rather than for church. Adam de la Halle’s Le Jeu de Robin et Marion, written about 1283 for the French court at Naples, turns a song type into a play: a knight tries to win the shepherdess Marion, who stays loyal to her shepherd Robin. Its short songs are **monophonic** dance-songs and refrains, many probably alrea"
+  },
+  {
+   "id": "troubadour",
+   "title": "Troubadour song",
+   "year": 1100,
+   "lane": "song",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "Troubadour song is the poetry and music of the troubadours, poet-composers who sang in Occitan, the language of southern France, from about 1100. Most songs are **strophic** love songs (cansos), with one **melody** repeated for every verse, but troubadours also wrote dawn songs, debate songs, crusade songs and political satire. The manuscripts show pitch but not rhythm, so every modern performance"
+  },
+  {
+   "id": "trouvere",
+   "title": "Trouvère song",
+   "year": 1160,
+   "lane": "song",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "Trouvère song is the poetry and music of the trouvères, poet-composers of northern France who sang in Old French from about 1160, following the troubadours of the south. Alongside the serious love song (grand chant) they wrote crusade songs, pastourelles, debate songs and dance songs with a **refrain**. About two thousand of their songs survive, most of them with melodies, and late trouvères such "
+  },
+  {
+   "id": "minnesang",
+   "title": "Minnesang",
+   "year": 1170,
+   "lane": "song",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "Minnesang is the courtly love song of the German-speaking lands, sung by poet-composers called Minnesinger from about 1170 to the early 1400s. Its singers took up the troubadours’ and trouvères’ ideal of refined love (Minne), but also wrote crusade songs, moral and political verse, and comic village songs. Many songs are **strophic** and built in **bar form**: a phrase sung twice to new words, the"
+  },
+  {
+   "id": "formesfixes",
+   "title": "Formes fixes & ars subtilior",
+   "year": 1320,
+   "lane": "song",
+   "period": "medieval",
+   "kind": "Form",
+   "brief": "The formes fixes (‘fixed forms’) are the three French song designs of the 1300s, the **ballade**, **rondeau** and **virelai**, each with its own pattern of repeating music and refrain. Guillaume de Machaut made them the main forms of French polyphonic song, usually with a sung top voice over slower supporting parts. From about 1380 to 1410, composers of the ars subtilior (‘more subtle art’) pushed"
+  },
+  {
+   "id": "trecento",
+   "title": "Trecento madrigal, caccia & ballata",
+   "year": 1330,
+   "lane": "song",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "Trecento song (from the Italian for ‘the 1300s’) is the polyphonic secular music of fourteenth-century Italy, centred on Florence and the courts of the north. It has three forms: the madrigal, a pastoral poem with a short closing section; the **caccia**, a lively ‘hunt’ in which two voices chase each other in **canon**; and the **ballata**, a dance song with a refrain. Italian composers loved long"
+  },
+  {
+   "id": "estampie",
+   "title": "Estampie & medieval dance",
+   "year": 1270,
+   "lane": "chamber",
+   "period": "medieval",
+   "kind": "Form",
+   "brief": "The **estampie** is the main instrumental dance form of the Middle Ages: a chain of sections (puncta), each played twice, first with an open ending and then with a closed one (**ouvert and clos**). Most medieval dance music was improvised or played from memory, so the few written dances, such as the estampies of the Chansonnier du Roi and the Italian istampitte, saltarelli and trotto of a London m"
+  },
+  {
+   "id": "earlykeyboard",
+   "title": "Early keyboard music",
+   "year": 1360,
+   "lane": "keyboard",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "Early keyboard music is the first written music for organ and other keyboard instruments, surviving from the mid-1300s. Most of it is **intabulation**: songs, motets and chants arranged for keyboard, with the top line decorated by fast running notes. It was written in **tablature** or on staves, and the earliest sources are the Robertsbridge Codex (c.1360) from England and the Faenza Codex (c.1410"
+  },
+  {
+   "id": "renmass",
+   "title": "Renaissance Mass: cantus firmus, paraphrase and parody",
+   "year": 1430,
+   "lane": "sacred",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "A Renaissance Mass is a polyphonic setting of the five sung texts of the Mass Ordinary (Kyrie, Gloria, Credo, Sanctus and Agnus Dei), bound together by shared borrowed music. Early composers placed a borrowed tune, the **cantus firmus**, in long notes in the tenor of every movement; later ones spread a chant through all the voices as a **paraphrase**, or reworked a whole polyphonic piece as a **pa"
+  },
+  {
+   "id": "luthchorale",
+   "title": "Lutheran chorale",
+   "year": 1524,
+   "lane": "sacred",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "A Lutheran chorale is a strophic hymn in German, written for the whole congregation to sing, which Martin Luther and his colleagues brought into the reformed church from 1523–24. Many tunes were adapted from plainchant, older sacred songs or popular melodies, and choirs sang them in polyphonic settings with the tune in the tenor or, from the 1580s, in simple **homophonic** four-part harmony with t"
+  },
+  {
+   "id": "psalm",
+   "title": "Metrical psalm",
+   "year": 1539,
+   "lane": "sacred",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "A **metrical psalm** is a psalm from the Bible translated into rhyming verse with regular lines, so that a whole congregation can sing it to a simple tune. John Calvin’s churches in Strasbourg and Geneva sang only psalms and a few other biblical songs in worship, in unison and without instruments, and the complete Genevan Psalter of 1562 gave the psalms about 125 melodies. Composers such as Claude"
+  },
+  {
+   "id": "tudor",
+   "title": "Tudor church music: anthem and service",
+   "year": 1549,
+   "lane": "sacred",
+   "period": "renaissance",
+   "kind": "Style",
+   "brief": "Tudor church music is the music written for English cathedrals, colleges and the Chapel Royal as England moved back and forth between Catholic and Protestant worship from the 1530s to the early 1600s. After the first Book of Common Prayer (1549), composers set English texts as services (canticles such as the Magnificat) and anthems, either for choir throughout as a **full anthem** or with solo sec"
+  },
+  {
+   "id": "counterref",
+   "title": "Counter-Reformation Mass and motet",
+   "year": 1562,
+   "lane": "sacred",
+   "period": "renaissance",
+   "kind": "Style",
+   "brief": "Counter-Reformation polyphony is the Catholic church music of the later sixteenth century, written as the Church reformed itself after the Council of Trent. Composers such as Palestrina, Victoria and Lassus wrote Masses and motets in a smooth, balanced style of flowing **points of imitation** and clear chords, in which the words can usually be followed. Many Masses were **parody Masses** reworking"
+  },
+  {
+   "id": "polychoral",
+   "title": "Polychoral music",
+   "year": 1550,
+   "lane": "sacred",
+   "period": "renaissance",
+   "kind": "Style",
+   "brief": "Polychoral music is written for two or more separate choirs, often placed apart in a large church so that the music answers from side to side. In Venice the practice of **cori spezzati** (‘split choirs’) grew from Adrian Willaert’s double-choir psalms (1550) into the grand works of Andrea and Giovanni Gabrieli, where groups of voices, cornetts and sackbuts contrast and combine. Giovanni Gabrieli’s"
+  },
+  {
+   "id": "lauda",
+   "title": "Polyphonic lauda",
+   "year": 1480,
+   "lane": "sacred",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "A lauda is a devotional song in Italian, sung outside the Mass by lay religious brotherhoods (confraternities), families and, later, the followers of Philip Neri in Rome. Renaissance laude are usually simple **homophonic** settings for three or four voices and **strophic**, so that untrained singers could join in, and many new sacred texts were sung to the tunes of popular carnival songs. The laud"
+  },
+  {
+   "id": "carol",
+   "title": "English carol",
+   "year": 1415,
+   "lane": "song",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "In fifteenth-century England a carol was a song on any subject, sacred or secular, made of verses that all share a refrain called the **burden**, sung at the start and after every verse. The form came from the carole, a round dance, and many surviving carols, in English, Latin or a mix of both, were set for two or three voices for clerics and choirs to sing at Christmas and other feasts. Only late"
+  },
+  {
+   "id": "burgchanson",
+   "title": "Burgundian chanson",
+   "year": 1420,
+   "lane": "song",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "The Burgundian chanson is the French courtly love song of the fifteenth century, written for the dukes of Burgundy, the French king and other courts. Most are in three parts, with the main tune on top over a slower tenor and contratenor, and most still use the medieval fixed forms, above all the rondeau with its returning refrain. Compared with the restless songs of the late 1300s they sound smoot"
+  },
+  {
+   "id": "frottola",
+   "title": "Frottola",
+   "year": 1500,
+   "lane": "song",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "The **frottola** is a light Italian song made for the courts of northern Italy between about 1480 and 1530. It is mostly **homophonic**: a tuneful top line over chords in the lower parts, with strong, dance-like rhythms and short repeated sections. It was often sung by one voice while the lower parts were played on a lute or viols, and its plain style turned Italian composers back towards their ow"
+  },
+  {
+   "id": "parischanson",
+   "title": "Parisian chanson",
+   "year": 1528,
+   "lane": "song",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "The Parisian chanson is the lively French part-song printed in Paris from 1528 onwards. Most are for four voices and mostly **homophonic**, with the tune on top, crisp dance-like rhythms and one note for each syllable, so the words come across clearly. Some, like Janequin’s songs of birds and battles, imitate real sounds as **programme music**, and cheap printed partbooks made these songs popular "
+  },
+  {
+   "id": "madrigal",
+   "title": "Italian madrigal",
+   "year": 1530,
+   "lane": "song",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "The Italian madrigal is a song for several voices, usually unaccompanied, that sets serious Italian poetry by Petrarch and later poets, with new music for each line. Composers matched the music closely to the words through **word painting**: rising lines for heaven, rests for sighs, harsh **dissonance** for pain. Over the century it grew from gentle four-part songs into bold five-part works full o"
+  },
+  {
+   "id": "engmadrigal",
+   "title": "English madrigal",
+   "year": 1588,
+   "lane": "song",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "The English madrigal is the Elizabethan and Jacobean version of the Italian madrigal, sung in English by groups of friends from printed partbooks. It ranges from light **balletts**, dance-songs with ‘fa-la-la’ refrains, to serious songs full of **word painting** and **imitation**. It flourished for about thirty years after Musica transalpina, a book of Italian madrigals with English words, appeare"
+  },
+  {
+   "id": "lutesong",
+   "title": "Lute song (ayre)",
+   "year": 1597,
+   "lane": "song",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "The lute song, or **ayre**, is an English song for solo voice accompanied by the **lute**, often with a bass viol on the lowest line. It is usually **strophic**, with the same music for each verse, and puts the words and a shapely melody first. Many books were printed so that each song could be performed either by one singer with lute or by four voices around a table."
+  },
+  {
+   "id": "dancepairs",
+   "title": "Dance pairs",
+   "year": 1530,
+   "lane": "chamber",
+   "period": "renaissance",
+   "kind": "Convention",
+   "brief": "Renaissance dancers often danced in pairs of contrasting dances: a slow, stately dance in duple metre followed by a quick, leaping one in triple metre, often on the same tune. The best known pair is the **pavane** and **galliard**, which followed the older **basse danse** and its quick after-dance, the tourdion. Printers such as Attaingnant in Paris and Susato in Antwerp published this music for a"
+  },
+  {
+   "id": "lute",
+   "title": "Lute music: intabulation and fantasia",
+   "year": 1507,
+   "lane": "chamber",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "Renaissance lute music began with **intabulation**: lutenists arranged vocal songs and motets for their instrument, writing them in **tablature**, which shows which string and fret to play rather than the pitch. From these arrangements grew independent pieces, such as the free ricercar and the imitative **fantasia**, alongside dances and sets of variations. In Spain the same kind of music was play"
+  },
+  {
+   "id": "altacappella",
+   "title": "Wind band and civic waits",
+   "year": 1450,
+   "lane": "chamber",
+   "period": "renaissance",
+   "kind": "Convention",
+   "brief": "The **alta capella**, or loud band, was the professional wind ensemble of the Renaissance: shawms (loud double-reed ancestors of the oboe) with a slide trumpet or **sackbut**, joined in the 1500s by the **cornett**. Towns, courts and churches paid these bands to play for dances, processions, banquets and ceremonies, often improvising on well-known tunes. In England the town bands were called waits"
+  },
+  {
+   "id": "ricercar",
+   "title": "Ricercar",
+   "year": 1523,
+   "lane": "keyboard",
+   "period": "renaissance",
+   "kind": "Form",
+   "brief": "The **ricercar** (from the Italian for ‘to seek out’) is an instrumental piece for keyboard, lute or ensemble. The earliest ricercars were free, improvised-sounding preludes, but from the 1540s most were built from **points of imitation** like a vocal motet: one line states a theme and the others take it up in turn. With its serious **subject** worked through every voice, the ricercar is the direc"
+  },
+  {
+   "id": "kbvariations",
+   "title": "Keyboard variations",
+   "year": 1550,
+   "lane": "keyboard",
+   "period": "renaissance",
+   "kind": "Form",
+   "brief": "Keyboard **variations** take a well-known tune, dance or bass pattern and repeat it many times, changing the decoration, rhythm or texture each time while the tune or harmony stays recognisable. Spanish composers called them diferencias, and the English virginalists made them a speciality, building long sets on popular ballads with fast **figuration**. Some are built over a short repeating bass, c"
+  },
+  {
+   "id": "intermedi",
+   "title": "Florentine intermedi",
+   "year": 1589,
+   "lane": "stage",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "An **intermedio** (plural intermedi) was a spectacular musical scene performed between the acts of a spoken play at an Italian court, with singing, dancing, instruments and elaborate stage machinery. The most famous set, made for a Medici wedding in Florence in 1589, mixed madrigals for many voices, dances and virtuoso solo songs that look ahead to **monody**. Intermedi showed that music could car"
+  },
+  {
+   "id": "balletcour",
+   "title": "Ballet de cour",
+   "year": 1581,
+   "lane": "stage",
+   "period": "renaissance",
+   "kind": "Genre",
+   "brief": "The **ballet de cour** was a French court entertainment in which nobles, and sometimes the king and queen, danced in costume to instrumental music, song and spoken verse, all joined by a story. The first great example, the Balet comique de la Royne of 1581, told the tale of the enchantress Circe and lasted about five and a half hours. Its sung verse drew on the **musique mesurée** of Baïf’s Academ"
+  },
+  {
+   "id": "commons",
+   "title": "The commons: folk song, dance & work song",
+   "year": 800,
+   "lane": "song",
+   "period": "medieval",
+   "kind": "Genre",
+   "brief": "The commons is the unwritten music of ordinary people: songs, dances and **work songs** made and passed on by ear in fields, kitchens, ships, taverns and village squares, a living **oral tradition**. In the Middle Ages the church and the courts controlled almost all writing, which is why plainchant and court song survive while the music of the commons was rarely written down. What we know comes fr"
+  },
+  {
+   "id": "sonataform",
+   "title": "Sonata form",
+   "year": 1740,
+   "lane": "keyboard",
+   "period": "classical",
+   "kind": "Form",
+   "brief": "Sonata form is the design that shapes most first movements of sonatas, symphonies, string quartets and concertos from about 1740 to the twentieth century. An **exposition** presents themes in two contrasting key areas, a **development** breaks them apart and moves through other keys, and a **recapitulation** brings the themes back, now in the home key. A slow introduction may come before, and a **"
+  },
+  {
+   "id": "national",
+   "title": "National styles",
+   "year": 1830,
+   "lane": "stage",
+   "period": "romantic",
+   "kind": "Style",
+   "brief": "A **national style** is a relationship, not a branch of its own. From about 1830 composers in many countries drew on the language, stories, dances and songs of their own people, and the same light falls across opera (Italian opera included), the symphony, song and piano music."
+  },
+  {
+   "id": "spectral",
+   "title": "Spectralism",
+   "year": 1980,
+   "lane": "orch",
+   "period": "contemporary",
+   "kind": "Style",
+   "brief": "Spectralism is a way of composing that builds harmony and form from the inner make-up of a single sound, its **harmonic series** of overtones, studied with computers and sound analysis. In **spectral music** one sound slowly opens out into a whole piece, so that **timbre** and harmony become the same thing. It began in Paris in the 1970s and spread worldwide after 1980."
+  },
+  {
+   "id": "postmin",
+   "title": "Postminimalism",
+   "year": 1985,
+   "lane": "orch",
+   "period": "contemporary",
+   "kind": "Style",
+   "brief": "Postminimalism is music that keeps minimalism’s steady pulse and repeated patterns but adds more harmony, drama, melody and the energy of rock and pop. Its composers stack **ostinato** patterns, use driving **syncopation**, and write for orchestras, rock-style bands and string quartets alike. In the 1980s **postminimalism** became one of the most performed kinds of new concert music."
+  },
+  {
+   "id": "holymin",
+   "title": "Holy minimalism",
+   "year": 1982,
+   "lane": "sacred",
+   "period": "contemporary",
+   "kind": "Style",
+   "brief": "Holy minimalism is a name critics gave to slow, quiet, mostly sacred music that uses very few notes, simple chords and long silences. Arvo Pärt’s **tintinnabuli** style, in which one voice moves by step while another sounds only the notes of a single triad, is its best-known method, and many works rest on a **drone**. The composers themselves have mostly disliked the label."
+  },
+  {
+   "id": "newcomplex",
+   "title": "New complexity",
+   "year": 1980,
+   "lane": "chamber",
+   "period": "contemporary",
+   "kind": "Style",
+   "brief": "New complexity is music written in extremely detailed notation, with layered rhythms, constant changes of **dynamics** and articulation, and many **extended techniques**, so that the performer’s struggle to play it becomes part of the music. The name **new complexity** became widely known in 1988, through an article about four British composers. Australian composers and the Melbourne ensemble ELIS"
+  },
+  {
+   "id": "ausorch",
+   "title": "Australian orchestral voices",
+   "year": 1986,
+   "lane": "orch",
+   "period": "contemporary",
+   "kind": "Region",
+   "brief": "Australian orchestral music since 1980 is a family of styles rather than one sound: landscape pieces, energetic symphonies, dance-like and theatrical scores, and modernist works. Many composers have used **timbre**, birdsong, rhythm and **programme music** to say something about place, history or story. Some earlier works by non-Indigenous composers drew on Aboriginal song in ways that are now que"
+  },
+  {
+   "id": "concertonow",
+   "title": "Concerto now",
+   "year": 1993,
+   "lane": "concerto",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "The concerto now is a work for a soloist and orchestra that keeps the old contest between one player and many, but often tells a story, paints a picture or changes how soloist and orchestra relate. Composers still write a **virtuoso** solo part and sometimes a **cadenza**, while drawing on spectral sound, minimalist rhythm, birdsong or letters. Since 1990 it has been one of the main ways new orche"
+  },
+  {
+   "id": "quartetnow",
+   "title": "String quartet now",
+   "year": 1986,
+   "lane": "chamber",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "The string quartet now is the same group of two violins, viola and cello, playing music that may use tape, recorded voices, minimal patterns, **extended techniques** or ideas from folk and pop. Ensembles such as the Kronos Quartet commissioned hundreds of new works and toured them like a band. The **string quartet** has become a meeting place for very different styles."
+  },
+  {
+   "id": "ausmodern",
+   "title": "Australian modernism",
+   "year": 1989,
+   "lane": "chamber",
+   "period": "contemporary",
+   "kind": "Style",
+   "brief": "Australian modernism since 1980 is exploratory concert music that builds new sounds from **extended techniques**, **microtones**, unusual instruments and close work with particular performers. Its composers range from Liza Lim, who draws on ritual, Chinese and other Asian traditions, art and ecology, to Damien Ricketson’s newly invented instruments and Anthony Pateras’s writing for improvisers. It"
+  },
+  {
+   "id": "artjazz",
+   "title": "Jazz–art crossover",
+   "year": 1994,
+   "lane": "orch",
+   "period": "contemporary",
+   "kind": "Style",
+   "brief": "Jazz–art crossover is music that joins the **improvisation**, swing and **blues** of jazz with the large forms, scoring and planning of concert music. It is played by **big band** and jazz orchestras, chamber ensembles and collaborations across cultures. In Australia the Australian Art Orchestra, founded in 1994, has made it a national tradition."
+  },
+  {
+   "id": "conopera",
+   "title": "Contemporary opera",
+   "year": 1987,
+   "lane": "stage",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "Contemporary opera is opera written since about 1980, when composers turned again to large stories told in music, from recent history and the news to medieval legends, novels, films and Shakespeare. Many mix the steady pulse and repeated patterns of minimalism with rich orchestral **timbre**, electronics and voices that move between speech-like **recitative** and soaring song. Several new operas t"
+  },
+  {
+   "id": "newchoral",
+   "title": "New choral music",
+   "year": 1990,
+   "lane": "sacred",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "New choral music is the large body of music written since about 1990 for the school, community, church and chamber choirs that sing around the world. Much of it is **a cappella**, built from slow, close-packed chords whose gently clashing notes glow and then resolve, while other pieces use driving **syncopation** and rhythms from gospel and world music. Composers publish online, and a new piece ca"
+  },
+  {
+   "id": "vocalens",
+   "title": "New vocal ensemble",
+   "year": 1981,
+   "lane": "song",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "New vocal ensemble music is written for small groups of singers, often one or two to a part, who use the whole voice: speech, breath, yodels, throat singing, belting and pure classical tone. Composers such as Meredith Monk build pieces from repeated vocal patterns and **extended vocal techniques** rather than from words, and groups such as Roomful of Teeth study singing styles from around the worl"
+  },
+  {
+   "id": "conmusical",
+   "title": "The contemporary musical",
+   "year": 1985,
+   "lane": "stage",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "The contemporary musical is musical theatre since about 1980, from the sung-through ‘megamusicals’ of the 1980s to shows built from hip-hop, folk and pop. Like opera, many are **through-composed**, with themes that return to tie the story together, but they use the singing styles, rhythms and band sounds of popular music. Australian writers such as Tim Minchin, Kate Miller-Heidke and Yve Blake now"
+  },
+  {
+   "id": "electroac",
+   "title": "Electroacoustic music and live electronics",
+   "year": 1980,
+   "lane": "chamber",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "Electroacoustic music is art music made with, or transformed by, electronic technology, either fixed as recorded sound or created in performance with **live electronics** that capture and change the sound of instruments as they play. Computers let composers look inside a single sound, split it into its parts and rebuild it, so **timbre** and space become as important as melody. Many works are hear"
+  },
+  {
+   "id": "digiscores",
+   "title": "Animated and digital scores",
+   "year": 2010,
+   "lane": "chamber",
+   "period": "contemporary",
+   "kind": "Convention",
+   "brief": "Animated and digital scores are music notation that moves on a screen: shapes, colours and lines scroll past a fixed ‘play head’ or change over time, and performers read them from tablets or projections. They grew from the printed **graphic score**, but a screen can show exactly when each event happens, so many players can stay together without a conductor. Perth’s Decibel New Music ensemble made "
+  },
+  {
+   "id": "generative",
+   "title": "Generative, algorithmic and AI music",
+   "year": 1980,
+   "lane": "keyboard",
+   "period": "contemporary",
+   "kind": "Convention",
+   "brief": "Generative music is music made by a set of rules or a computer program rather than written out note by note, so it can be different every time it plays. Composers design the **algorithm**, choose the sounds and set the limits, then listen to what the system makes, sometimes improvising alongside it. Since about 2018, AI systems trained on recordings have raised new questions about who the composer"
+  },
+  {
+   "id": "soundscape",
+   "title": "Soundscape and sound art",
+   "year": 1981,
+   "lane": "chamber",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "Soundscape composition and sound art make music from the sounds of places and objects: rivers, wind, birds, cities, wires and sculptures. Artists record out in the world (**field recording**), shape those sounds in the studio, or build instruments and installations that the environment itself plays. A **soundscape** piece asks listeners to hear their surroundings, and what is happening to them, wi"
+  },
+  {
+   "id": "screengame",
+   "title": "Screen and game music",
+   "year": 1985,
+   "lane": "stage",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "Screen and game music is written for films, television and video games, where the **film score** must fit exact timings and support what we see. Film composers now mix orchestras with synthesisers, sampled sounds and solo voices, and game composers write **adaptive music** that changes as the player moves, fights or explores. Scores by Lisa Gerrard, Mica Levi and Hildur Guðnadóttir show how far sc"
+  },
+  {
+   "id": "postclassical",
+   "title": "Post-classical",
+   "year": 2002,
+   "lane": "keyboard",
+   "period": "contemporary",
+   "kind": "Style",
+   "brief": "Post-classical is music made since about 2000 that sits between concert music, ambient electronic music and indie rock: mostly short, slow pieces for piano, strings and electronics, released on record labels and streamed rather than first heard in concert halls. It uses simple **chord progressions**, repeated patterns and close, intimate recording, so you can hear the piano’s hammers and pedals. M"
+  },
+  {
+   "id": "globalfusion",
+   "title": "Global fusion and diaspora",
+   "year": 1986,
+   "lane": "song",
+   "period": "contemporary",
+   "kind": "Style",
+   "brief": "Global fusion is music made when musicians from different traditions, often living far from their family’s homeland, combine their instruments, **modal** scales and rhythms in new works. In Australia it grows from diaspora communities: an Egyptian-born oud player writing for a chamber orchestra, or an Israeli-born singer setting Hebrew and Arabic texts with an Australian composer. Fair collaborati"
+  },
+  {
+   "id": "atsicomposers",
+   "title": "Aboriginal and Torres Strait Islander composers in art music",
+   "year": 2006,
+   "lane": "orch",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "This plaque gathers concert works by Aboriginal and Torres Strait Islander composers who write for orchestras, choirs, string quartets and chamber ensembles, often bringing their languages, Country and instruments into the concert hall. The works range from William Barton’s Birdsong at Dusk for didjeridu and **string quartet** to Deborah Cheetham Fraillon’s Eumeralla, a war **requiem** sung entire"
+  },
+  {
+   "id": "songcountry",
+   "title": "Song, language and Country: protest and revival",
+   "year": 1990,
+   "lane": "song",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "This plaque follows songs by Aboriginal and Torres Strait Islander singers and songwriters that tell history, call for land rights and justice, and carry languages onto radio, stages and the charts. From Archie Roach’s Took the Children Away (1990) to Baker Boy rapping in Yolngu Matha, they are **protest songs** and songs of pride, mostly in **strophic** verse-and-chorus form."
+  },
+  {
+   "id": "intercultural",
+   "title": "Intercultural collaboration",
+   "year": 2007,
+   "lane": "orch",
+   "period": "contemporary",
+   "kind": "Convention",
+   "brief": "Intercultural collaboration brings Aboriginal songmen, singers and instrumentalists together with orchestras, jazz musicians and producers as partners, with each project crediting every performer. In Crossing Roper Bar the Young Wagilak Group of Ngukurr sing **manikay**, Yolngu song cycles, while the Australian Art Orchestra improvises around them; on Djarimirri, Gurrumul’s voice sits above slowly"
+  },
+  {
+   "id": "dancetheatre",
+   "title": "Music for Aboriginal and Torres Strait Islander dance and theatre",
+   "year": 1991,
+   "lane": "stage",
+   "period": "contemporary",
+   "kind": "Genre",
+   "brief": "This plaque gathers music made for Aboriginal and Torres Strait Islander dance and theatre, where a composer works with choreographers, dancers, designers and cultural consultants on each new work. Bangarra Dance Theatre’s recorded scores, by David Page, Steve Francis and later composers, weave voices, language and environmental sound into **layers** under live dance, while the musical Bran Nue Da"
+  },
+  {
+   "id": "serialism",
+   "title": "Serialism and Darmstadt",
+   "year": 1949,
+   "lane": "chamber",
+   "period": "postwar",
+   "kind": "Style",
+   "brief": "Serialism is a way of composing in which a fixed order, or series, controls not only pitch, as in a **tone row**, but also durations, dynamics and kinds of attack. This **total serialism** grew at the summer courses in Darmstadt, West Germany, where young composers after 1945 wanted a new musical language with no ties to the recent past. Its texture is often called **pointillism**: single notes sc"
+  },
+  {
+   "id": "soundmass",
+   "title": "Sound mass and texture",
+   "year": 1960,
+   "lane": "orch",
+   "period": "postwar",
+   "kind": "Style",
+   "brief": "Sound mass music treats an orchestra or choir as one huge, changing body of sound rather than as melody and accompaniment. Composers build a **sound mass** from dense **tone cluster** chords, slides and many separate parts that blur together, and shape it through changes of **density**, register and colour. In Poland this was called sonorism, and Ligeti called his web of tiny overlapping **canons*"
+  },
+  {
+   "id": "chance",
+   "title": "Chance and indeterminacy",
+   "year": 1951,
+   "lane": "chamber",
+   "period": "postwar",
+   "kind": "Convention",
+   "brief": "Chance music leaves some decisions to chance operations or to the performers, so that a piece may sound different every time it is played. In **indeterminacy** the composer may give a **graphic score** of shapes, words or open instructions instead of fixed notes, and European composers called their more controlled kind of chance **aleatoric** music. John Cage’s 4′33″ (1952) went furthest, framing "
+  },
+  {
+   "id": "minimalism",
+   "title": "Minimalism",
+   "year": 1964,
+   "lane": "orch",
+   "period": "postwar",
+   "kind": "Style",
+   "brief": "Minimalism is music built from a small amount of material: a steady **beat**, short repeated patterns and slowly changing harmony, or long held **drone** notes. Changes happen gradually, through processes the listener can follow, such as **phasing**, where two identical patterns drift apart, or **additive process**, where a pattern grows one note at a time. It began in California and New York in t"
+  },
+  {
+   "id": "pwsym",
+   "title": "The symphony after 1945",
+   "year": 1945,
+   "lane": "orch",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "After 1945 the **symphony** remained a major test for composers, though its shapes became more varied: some kept four movements and **sonata form**, while others used the word for any large, serious work for orchestra. Shostakovich and Vaughan Williams carried the tradition through the war and its aftermath, Messiaen built a ten-movement song of love, and Berio made a collage of quotations with ei"
+  },
+  {
+   "id": "newaus",
+   "title": "A new Australian music",
+   "year": 1960,
+   "lane": "orch",
+   "period": "postwar",
+   "kind": "Region",
+   "brief": "From about 1960 a generation of Australian composers set out to write music that sounded Australian rather than an echo of Europe. They turned to the landscape, to the music of Asia, especially Japan, Bali and India, and to European modernism, while the ABC’s orchestras, Musica Viva and new festivals gave them performers and audiences. Works such as Sculthorpe’s Irkanda IV build a sense of space f"
+  },
+  {
+   "id": "pwconcerto",
+   "title": "The concerto after 1945",
+   "year": 1945,
+   "lane": "concerto",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "After 1945 the **solo concerto** stayed central to concert life, but composers rethought the old contest between soloist and orchestra. Some kept three movements and a long **cadenza**, as in Shostakovich’s concertos for David Oistrakh and Mstislav Rostropovich, while Lutosławski and Gubaidulina turned the relationship into a drama of conflict or of offering. The leading soloists of the period sha"
+  },
+  {
+   "id": "pwquartet",
+   "title": "The string quartet after 1945",
+   "year": 1945,
+   "lane": "chamber",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "The **string quartet** of two violins, viola and cello remained the most personal kind of chamber music after 1945, a place for private statements, experiment and protest. Composers stretched what four players could do, from Shostakovich’s autobiographical Eighth Quartet to the whispering **tremolo** textures of Ligeti and Crumb’s amplified Black Angels, in which the players also bow water-tuned g"
+  },
+  {
+   "id": "thirdstream",
+   "title": "Third stream and jazz–art crossover",
+   "year": 1957,
+   "lane": "orch",
+   "period": "postwar",
+   "kind": "Style",
+   "brief": "**Third stream** is music that joins the improvisation, swing and sound of jazz with the forms and instruments of classical composition. The composer and horn player Gunther Schuller named it in a 1957 lecture, but the meeting began earlier, with Mary Lou Williams’s Zodiac Suite and Duke Ellington’s concert works. It can be heard in **counterpoint** and **fugue** played by jazz bands, and in arran"
+  },
+  {
+   "id": "pwpiano",
+   "title": "The piano after 1945",
+   "year": 1945,
+   "lane": "keyboard",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "After 1945 composers treated the piano as a field for new sounds and new systems: a percussion orchestra in Cage’s **prepared piano**, a laboratory for serial ideas in Boulez, and a resonating box whose strings could be plucked and stroked in Crumb. At the same time Messiaen, Ligeti, Ustvolskaya and Miriam Hyde wrote for the piano’s colours and **virtuoso** power in very different personal languag"
+  },
+  {
+   "id": "concrete",
+   "title": "Musique concrète and tape",
+   "year": 1948,
+   "lane": "chamber",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "**Musique concrète** (French for ‘concrete music’) is music made from recordings of real sounds, such as trains, voices or saucepans, which the composer cuts, reverses, layers and repeats as a **tape loop**. Pierre Schaeffer began it in Paris in 1948, and by the late 1950s studios in Cologne, Milan, London and New York were mixing recorded sounds with electronic tones on magnetic tape. Composers c"
+  },
+  {
+   "id": "synth",
+   "title": "Early electronic music and the synthesiser",
+   "year": 1957,
+   "lane": "keyboard",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "Electronic music makes sound from electrical signals instead of acoustic instruments, and a **synthesiser** is an instrument that builds and shapes those sounds, starting from an **oscillator** that produces a steady tone. Room-sized machines of the 1950s became playable keyboard instruments in the 1960s, and by the 1970s synthesisers were heard on television, film soundtracks and the pop charts. "
+  },
+  {
+   "id": "voicenew",
+   "title": "The voice reimagined",
+   "year": 1958,
+   "lane": "song",
+   "period": "postwar",
+   "kind": "Style",
+   "brief": "From the late 1950s composers and singers treated the voice as a whole world of sound, not only a way of singing words to a melody. Pieces ask for laughs, whispers, clicks, gasps, shouts, overtones and comic-strip sound effects, and these **extended vocal techniques** make **timbre** as important as pitch. Many works were made with one particular performer, so the singer became a creative partner "
+  },
+  {
+   "id": "pwsacred",
+   "title": "Sacred and choral music after 1945",
+   "year": 1945,
+   "lane": "sacred",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "After 1945 composers wrote sacred and choral works for worship and for the concert hall, many of them facing the war, the Holocaust and the nuclear age. Some kept close to plainchant and older choral styles, while others used **tone clusters**, speaking choirs and jazz. The **requiem** and the **passion** were remade as large concert works about suffering in the modern world."
+  },
+  {
+   "id": "pwsong",
+   "title": "Art song and song cycle after 1945",
+   "year": 1945,
+   "lane": "song",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "Art song after 1945 sets poetry for solo voice with piano or a small group of instruments, and composers kept finding new ways to make the words heard. Many works form a **song cycle**, a set of songs that tells a story or explores one theme, from Britten’s settings of John Donne to Crumb’s settings of Federico García Lorca. Some reach back to folk poetry and medieval verse, while others surround "
+  },
+  {
+   "id": "pwopera",
+   "title": "Opera after 1945",
+   "year": 1945,
+   "lane": "stage",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "Opera after 1945 ranged from large stage works about outsiders and their communities to chamber operas for a few singers and players, and even operas made for television. Some composers returned to clear storytelling with **recitative** and **arias**, as Stravinsky did in The Rake’s Progress, while others stretched the form into absurd comedy, as Ligeti did in Le Grand Macabre. New companies and f"
+  },
+  {
+   "id": "goldmusical",
+   "title": "The musical’s golden age",
+   "year": 1945,
+   "lane": "stage",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "The golden-age musical is a stage play in which songs and dance carry the story, as in Rodgers and Hammerstein’s Carousel or Bernstein’s West Side Story, where a three-note **motif** links love and violence. From about 1970 the **concept musical**, such as Sondheim’s Company, built shows around a theme rather than a simple plot. It sits in this map as a bridge: composers trained in the concert hal"
+  },
+  {
+   "id": "pwfilm",
+   "title": "Film and television music",
+   "year": 1945,
+   "lane": "stage",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "Film and television music is composed to fit moving pictures, timed to the second to shape what the audience feels. After 1945 the **film score** moved beyond the lush studio orchestra: Herrmann used strings alone, Morricone added whistling, electric guitar and voices, and Carlos used the Moog synthesiser. In the 1970s John Williams brought back the full symphony orchestra and the **leitmotif**, w"
+  },
+  {
+   "id": "folkrevival",
+   "title": "Folk revival and protest song",
+   "year": 1948,
+   "lane": "song",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "The folk revival brought traditional songs, and new songs written in a folk style, to concert stages, records and radio from the late 1940s to the 1970s. Its singers used simple **strophic** songs with guitar or banjo, and the **protest song** became a voice of the civil rights, peace and labour movements. It sits in this map as a bridge from the commons and folk-song collecting to the concert and"
+  },
+  {
+   "id": "schoolsmusic",
+   "title": "Music for schools and community",
+   "year": 1948,
+   "lane": "chamber",
+   "period": "postwar",
+   "kind": "Convention",
+   "brief": "After 1945 composers and teachers around the world wrote music for children, amateurs and whole communities to perform, not only to hear. Carl Orff and Gunild Keetman’s Schulwerk built music from speech, movement, **ostinato** and **pentatonic** melody, Kodály’s singing method spread from Hungary, and Britten wrote operas in which children and audiences take part. From the 1960s teachers such as R"
+  },
+  {
+   "id": "atsistage",
+   "title": "Aboriginal and Torres Strait Islander performers on the concert and popular stage",
+   "year": 1949,
+   "lane": "song",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "This plaque follows Aboriginal and Torres Strait Islander singers and songwriters who took the concert hall, the jazz club, the recording studio and the television stage between the late 1940s and about 1980. It runs from the tenor Harold Blair and the jazz and **blues** singer Georgia Lee to Jimmy Little’s gospel and country hits and the story songs of Bob Randall, Vic Simms and No Fixed Address,"
+  },
+  {
+   "id": "pwballet",
+   "title": "Ballet and dance after 1945",
+   "year": 1945,
+   "lane": "stage",
+   "period": "postwar",
+   "kind": "Genre",
+   "brief": "This plaque gathers music written for ballet and modern dance after the Second World War, when composers worked closely with choreographers such as Martha Graham, George Balanchine and Merce Cunningham. Scores range from Copland’s Appalachian Spring, with its **variations** on the Shaker tune Simple Gifts, to Stravinsky’s Agon, which uses **twelve-tone technique**. In Australia it includes Antill’"
+  }
+ ]
+}
