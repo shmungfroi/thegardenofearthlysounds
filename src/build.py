@@ -385,7 +385,7 @@ o.append(f'<circle cx="{SEED[0]}" cy="{SEED[1]}" r="3.2" fill="{GOLD_HI}"/><circ
 o.append(f'<g class="fm soil" data-id="commons"><circle class="seedring" cx="{SEED[0]}" cy="{SEED[1]}" r="7" fill="none"/><circle class="hit" cx="{SEED[0]}" cy="{SEED[1]}" r="14" fill="transparent"/>')      # only the seed answers the pointer, not the whole mound
 o.append(f'<text class="famname moundname disp" x="{sx}" y="{GROUND+34}" stroke="#0b0906" stroke-width="5" stroke-opacity=".85" paint-order="stroke" fill="{GOLD_HI}" font-size="24" text-anchor="middle" letter-spacing="4">THE COMMONS</text>')
 o.append(f'<text class="famname moundname" x="{sx}" y="{GROUND+52}" stroke="#0b0906" stroke-width="4" stroke-opacity=".85" paint-order="stroke" fill="{IVORY}" fill-opacity=".75" font-size="10" text-anchor="middle" letter-spacing="2">FOLK SONG · DANCE · WORK SONG</text>')
-o.append(f'<text class="famname moundname" x="{sx}" y="{GROUND+66}" stroke="#0b0906" stroke-width="4" stroke-opacity=".85" paint-order="stroke" fill="{IVORY}" fill-opacity=".6" font-size="9" font-style="italic" text-anchor="middle" letter-spacing=".6">the ground all music springs from</text></g>')
+o.append(f'<text class="famname moundname" x="{sx}" y="{GROUND+66}" stroke="#0b0906" stroke-width="4" stroke-opacity=".85" paint-order="stroke" fill="{IVORY}" fill-opacity=".6" font-size="9" font-style="italic" text-anchor="middle" letter-spacing=".6">the ground every spire grows from</text></g>')
 # hairlines: straight, faint at rest; the focus web bright
 for a, b, t in D['links']:
     if a not in POS or b not in POS: continue
