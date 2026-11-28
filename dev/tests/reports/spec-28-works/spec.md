@@ -39,3 +39,9 @@ and a year checked against a reliable source. New composers get TAGS [woman 0/1,
 
 Flagged placements: Tartini (no Baroque solo-sonata lantern), Gounod/Massenet (no opéra lyrique lantern),
 Takemitsu/Yun in pwsym (intercultural lantern begins 2007).
+
+## Changes after the independent check (CHECK.md, 29 Nov)
+- M1 Dutilleux note corrected (four sections spotlighted, then the whole orchestra); S2 publisher Heugel/Leduc; S5 Kurtág note adds diaries.
+- S3 Tartini moved galant → triosonata ("Trio sonata & solo sonata"); S4 Réak moved pwsym → soundmass. Takemitsu and Dutilleux stay in pwsym (flagged for Justin).
+- Could items taken: Nancarrow c.1961; Viardot "1880, published"; Takemitsu "written after the death of" Hayasaka; Réak "ceremonial music"; Chen Yi "YangKo".
+- S1 Iberia (Arrau 1947, re-upload channel) kept; flagged for Justin.

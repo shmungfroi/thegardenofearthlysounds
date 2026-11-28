@@ -71,7 +71,7 @@
  },
  {
   "n": 8,
-  "lantern": "galant",
+  "lantern": "triosonata",
   "title": "Violin Sonata in G minor, ‘Devil’s Trill’",
   "composer": "Giuseppe Tartini",
   "year": "c.1740s",
@@ -87,7 +87,7 @@
   "year": "1957",
   "youtube": "https://www.youtube.com/watch?v=-1tOQgVpjYI",
   "imslp": "",
-  "note": "A slow, elegiac single-movement work for string orchestra, written in memory of the film composer Fumio Hayasaka. Saito Kinen Orchestra. Score in copyright."
+  "note": "A slow, elegiac single-movement work for string orchestra, written after the death of the film composer Fumio Hayasaka. Saito Kinen Orchestra. Score in copyright."
  },
  {
   "n": 10,
@@ -107,7 +107,7 @@
   "year": "1964",
   "youtube": "https://www.youtube.com/watch?v=WJfX0c6WB6M",
   "imslp": "",
-  "note": "Five linked pieces, each transforming the music of the one before and spotlighting a different section of the orchestra. Alan Gilbert, NDR Elbphilharmonie Orchester, ARD Klassik. Score in copyright (Leduc)."
+  "note": "Five linked pieces played without a break: the first four spotlight woodwind, strings, brass and percussion in turn, and the last brings the whole orchestra together. Alan Gilbert, NDR Elbphilharmonie Orchester, ARD Klassik. Score in copyright (Heugel/Leduc)."
  },
  {
   "n": 12,
@@ -117,7 +117,7 @@
   "year": "1985–86",
   "youtube": "https://www.youtube.com/watch?v=Ez_ncDW4TNY",
   "imslp": "",
-  "note": "A cycle of tiny settings of Kafka’s notebooks and letters for soprano and violin; the recording is one fragment. Anna Prohaska (soprano). Score in copyright (Editio Musica Budapest)."
+  "note": "A cycle of tiny settings of words from Kafka’s diaries, notebooks and letters, for soprano and violin; the recording is one fragment. Anna Prohaska (soprano). Score in copyright (Editio Musica Budapest)."
  },
  {
   "n": 13,
@@ -144,7 +144,7 @@
   "lantern": "pwpiano",
   "title": "Study for Player Piano No. 21, ‘Canon X’",
   "composer": "Conlon Nancarrow",
-  "year": "1961",
+  "year": "c.1961",
   "youtube": "https://www.youtube.com/watch?v=f2gVhBxwRqg",
   "imslp": "",
   "note": "A canon in two voices: one speeds up while the other slows down, so their speeds cross. Player piano, recorded by Jürgen Hocker. Score in copyright."
@@ -244,7 +244,7 @@
   "lantern": "melodie",
   "title": "“Haï luli!”",
   "composer": "Pauline Viardot",
-  "year": "1880",
+  "year": "1880, published",
   "youtube": "https://www.youtube.com/watch?v=Kru-7rAs_Ps",
   "imslp": "https://imslp.org/wiki/6_M%C3%A9lodies_et_une_havanaise_(Viardot,_Pauline)",
   "note": "A young woman’s lament for her absent lover, with the refrain “Haï luli”. Cecilia Bartoli. Score: No. 4 in the collection."
@@ -261,18 +261,18 @@
  },
  {
   "n": 27,
-  "lantern": "pwsym",
+  "lantern": "soundmass",
   "title": "Réak",
   "composer": "Isang Yun",
   "year": "1966",
   "youtube": "https://www.youtube.com/watch?v=94a_lIQ0wp8",
   "imslp": "",
-  "note": "Layered masses of orchestral sound; the title is a Korean word for court ritual music. KBS Symphony Orchestra, KBS Classic. Score in copyright (Boosey & Hawkes / Bote & Bock)."
+  "note": "Layered masses of orchestral sound; the title means ceremonial music. KBS Symphony Orchestra, KBS Classic. Score in copyright (Boosey & Hawkes / Bote & Bock)."
  },
  {
   "n": 28,
   "lantern": "concertonow",
-  "title": "Chinese Folk Dance Suite: II. Yang Ko",
+  "title": "Chinese Folk Dance Suite: II. YangKo",
   "composer": "Chen Yi",
   "year": "2000",
   "youtube": "https://www.youtube.com/watch?v=bwqwjK_eyl0",
