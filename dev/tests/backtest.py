@@ -33,6 +33,7 @@ async def main():
                         if (v not in s[key]) if isinstance(v, str) and key in ('h1', 'cback', 'ret', 'hash') else s[key] != v: E(f'{W}: {tag}: {key} = {s[key]!r}, wanted {v!r}')
                 await pg.goto(U); await pg.evaluate(SEED); await pg.goto(U + '#'); await pg.reload(); await pg.wait_for_timeout(1800)
                 s = await st(); want('fresh Garden', s, pan=False, ret='', cback='')
+                if await pg.evaluate("history.state && history.state.gi") != 0: E(f'{W}: the page did not stamp its first entry: {await pg.evaluate("JSON.stringify(history.state)")}')
                 await pg.evaluate("location.hash = 'l=sonataform'"); s = await st(); want('open Sonata form', s, pan=True, h1='Sonata form', cback='')
                 # a connection inside the card opens another card
                 to = await pg.evaluate("(() => { const b = [...document.querySelectorAll('#panel .conn-g .lk-b')][0]; const t = b.textContent; b.click(); return t; })()")
@@ -72,6 +73,22 @@ async def main():
                     if s['hash'] in ('', '#'): break
                     await pg.go_back(); await pg.wait_for_timeout(450)
                 s = await st(); want('Back to the start', s, pan=False, ret='', cback='')
+                if not isinstance(await pg.evaluate("history.state && history.state.gi"), int): E(f'{W}: an entry is not stamped: {await pg.evaluate("JSON.stringify(history.state)")}')
+                # a link that names no place (a lens) must not trap Back
+                await pg.evaluate("location.hash = 'l=fugue'"); await st(); await pg.evaluate("location.hash = 'lens=w'"); await st()
+                for _ in range(3):
+                    await pg.go_back(); await pg.wait_for_timeout(450)
+                    if 'fugue' not in (await pg.evaluate("location.hash")): break
+                else: E(f'{W}: Back is trapped on Fugue after a lens link')
+                # a voice whose key has spaces must not stop history
+                k = 's:Robert Burns (words), traditional tune'      # one of the 41 voice keys with spaces and punctuation
+                if await pg.evaluate(f"(__map.showThread({k!r}), __map.tkey())") != k: E(f'{W}: voice {k!r} did not open')
+                else:
+                    await pg.evaluate(f"__map.showThread({k!r})"); await st(); n0 = await pg.evaluate("history.length")
+                    await pg.evaluate("__map.choose('opera', true)"); s = await st()
+                    if not s['hash'].startswith('#l=opera') or await pg.evaluate("history.length") <= n0: E(f'{W}: history stopped after voice {k!r}: {s["hash"]}')
+                    await pg.go_back(); s = await st()
+                    if not s['hash'].startswith('#v='): E(f'{W}: Back from a card did not return to voice {k!r}: {s["hash"]}')
                 # typing a Backspace in a text box must not reopen anything
                 await pg.evaluate("location.hash = 'l=fugue'"); await st(); await pg.evaluate("document.querySelector('#panel .x').click()"); await pg.keyboard.press('Escape'); await st()
                 await pg.focus('#q'); await pg.keyboard.type('ab'); await pg.keyboard.press('Backspace'); s = await st()

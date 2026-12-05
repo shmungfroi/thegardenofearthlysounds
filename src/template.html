@@ -1434,9 +1434,10 @@ function placeOf(h) { const f = (h || '').split('&')[0]; if (!f || /^(lens|n|tra
   return f.startsWith('nursery=') ? h.split('&').filter(x => /^(nursery|stage|ch)=/.test(x)).join('&') : f; }
 function placeName(pl) { const [k, v] = (pl || '').split('='); if (k === 'l' && N[v]) return N[v].t; if (k === 'v' && VOICES[v]) return VOICES[v].name; if (k === 'e' && EVENTS[v]) return EVENTS[v].t; return ''; }
 function isCard(pl) { return /^(l|v|e)=/.test(pl || ''); }
+function hnorm(x) { x = (x || '').replace(/^#/, ''); try { return decodeURIComponent(x); } catch (err) { return x; } }      /* the address bar percent-encodes voice keys with spaces */
 function histI() { return history.state && typeof history.state.gi === 'number' ? history.state.gi : null; }
-function syncHash() { if (inPop || (lastHash != null && location.hash.replace(/^#/, '') !== lastHash)) return;      /* inside Back/Forward, or the address changed and popstate has not handled it yet: never write over it */
-  const h = hashOf(); if (h === lastHash && stamp == null) return; const pl = placeOf(h), push = lastHash != null && pl !== lastPlace && (!!pl || isCard(lastPlace));      /* a new place is a step; pins, lenses and the clean Garden replace, but never replace a card */
+function syncHash() { if (inPop || (lastHash != null && hnorm(location.hash) !== hnorm(lastHash))) return;      /* inside Back/Forward, or the address changed and popstate has not handled it yet: never write over it */
+  const h = hashOf(); if (lastHash != null && hnorm(h) === hnorm(lastHash) && stamp == null) return;      /* the first run always stamps the entry the page loaded into */ const pl = placeOf(h), push = stamp == null && lastHash != null && pl !== lastPlace && (!!pl || isCard(lastPlace));      /* a new place is a step; pins, lenses and the clean Garden replace, but never replace a card */
   lastHash = h; lastPlace = pl; let i = curGi; if (push) { i++; PL.length = i; } PL[i] = pl; curGi = i; stamp = null;
   try { history[push ? 'pushState' : 'replaceState']({gi: i}, '', h ? '#' + h : location.pathname + location.search); } catch (err) {} backUI(); }
 setInterval(syncHash, 400);
@@ -1472,9 +1473,9 @@ addEventListener('hashchange', () => { if (location.hash.replace(/^#/, '') !== l
 /* ---------- Back steps back (6 Dec 2026) ---------- */
 function goPlace(h) { const pl = placeOf(h); if (NZS && !pl.startsWith('nursery=')) nzEnd(false); if (walking || jpanel) endJourneyPanel();
   if (!pl) { closePanel(); releasePin(); apply(); h = h.split('&').filter(x => /^(lens|n|trail)=/.test(x)).join('&'); } if (h) readHash('#' + h); }      /* lens, course and trail still apply; a journey or task is never replayed */
-addEventListener('popstate', () => { const h = location.hash.replace(/^#/, ''), g = histI(), fresh = g == null;      /* fresh: a link or typed address, not Back/Forward; its entry is stamped by the next syncHash */
+addEventListener('popstate', () => { const raw = location.hash.replace(/^#/, ''), h = hnorm(raw), g = histI(), fresh = g == null;      /* fresh: a link or typed address, not Back/Forward; its entry is stamped by the next syncHash */
   const i = fresh ? curGi + 1 : g; if (fresh) { PL.length = i; stamp = i; } curGi = i; lastHash = h; lastPlace = placeOf(h); PL[i] = lastPlace;
-  inPop = true; try { if (fresh) readHash('#' + h); else goPlace(h); } finally { inPop = false; }      /* a link behaves as it always has; only Back/Forward clear what is open */ PL[i] = placeOf(hashOf()); backUI(); });
+  inPop = true; try { if (fresh) readHash('#' + raw); else goPlace(raw); } finally { inPop = false; }      /* a link behaves as it always has; only Back/Forward clear what is open */ PL[i] = placeOf(hashOf()); backUI(); });
 function lastCard() { for (let j = curGi - 1; j >= 0; j--) if (isCard(PL[j]) && placeName(PL[j])) return PL[j]; return null; }
 function openPlace(pl) { const [k, v] = pl.split('='); if (k === 'l') choose(v, true); else if (k === 'v') showThread(v); else if (k === 'e') showEvent(v); }
 function backUI() { const pan = document.body.classList.contains('pan'), i = curGi;

@@ -1,6 +1,6 @@
 # Proposal: Back steps back, and a way back to the last card (6 Dec 2026)
 From register row 3.8. Justin, 6 Dec 00:27: "step back, we should also make this explicit as i've found when i click on a carad and then explore it's hard to go back to that card which i think would be useful, assess and feeddbakc for approval".
-Status: **awaiting Justin's yes.** Nothing built.
+Status: **approved 6 Dec 00:59 ("yes!") and built** in `dev/patches/back_steps.py`; suite `dev/tests/backtest.py` (asserted). In the preview; waiting for "push".
 
 ## Now
 `syncHash()` (template ~1424) rewrites the address with `history.replaceState` every 400 ms and never adds an entry, so the browser's Back leaves the Garden. Esc steps back one layer (card → pin → Garden). Nothing remembers the card you were reading before you explored.
@@ -16,3 +16,11 @@ Left out: a recent-cards list (another control; Back and the pill cover the need
 
 ## Checks if approved
 New behaviour → full independent check; extend `f6test` with asserted Back/Forward and pill states; deep links and shared links unchanged.
+
+## As built (6 Dec 2026)
+- A place = a card (`l=`), voice (`v=`), event (`e=`) or Nursery chapter; exploring (`p=`, `vp=`, `ep=`) is one place; lenses, courses, trails, the clean Garden, journey (`j=`), task (`task=`) and shared glossary (`g=`) links are not places. A new place pushes; anything else replaces, except that leaving a card always pushes, so the card is never lost.
+- Back/Forward (popstate) clears what is open and replays the place; a link opened by changing the hash behaves exactly as before. History is never written inside popstate or over an address change not yet handled (this caused lost deep links under fast navigation).
+- "‹ <previous card>" (accessible name "Back to …") steps Back and returns focus to the card's title. "Return to <card> ›" sits at the top of the map, clear of the pinned pill, zoom and trail; hidden while a card, a journey walk or panel, or the Nursery is open; Backspace does the same, never in a text box.
+- Guide: "Your browser's Back button steps back through the cards you opened…".
+- Known limits: the list of places is kept in memory, so after a reload Back still works but the ‹ link and pill reappear only for places visited since; a voice or event opened and left within 0.4 s may not get its own step.
+- Independent check (Opus agent): first pass NOT READY (pill in walks, phone overlap, hash-link race); all fixed with tests.

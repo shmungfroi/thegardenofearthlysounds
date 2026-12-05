@@ -28,8 +28,9 @@ else:
         "  return f.startsWith('nursery=') ? h.split('&').filter(x => /^(nursery|stage|ch)=/.test(x)).join('&') : f; }\n"
         "function placeName(pl) { const [k, v] = (pl || '').split('='); if (k === 'l' && N[v]) return N[v].t; if (k === 'v' && VOICES[v]) return VOICES[v].name; if (k === 'e' && EVENTS[v]) return EVENTS[v].t; return ''; }\n"
         "function isCard(pl) { return /^(l|v|e)=/.test(pl || ''); }\n"
+        "function hnorm(x) { x = (x || '').replace(/^#/, ''); try { return decodeURIComponent(x); } catch (err) { return x; } }      /* the address bar percent-encodes voice keys with spaces */\n"
         "function histI() { return history.state && typeof history.state.gi === 'number' ? history.state.gi : null; }\n"
-        "function syncHash() { if (inPop || (lastHash != null && location.hash.replace(/^#/, '') !== lastHash)) return;      /* inside Back/Forward, or the address changed and popstate has not handled it yet: never write over it */\n  const h = hashOf(); if (h === lastHash && stamp == null) return; const pl = placeOf(h), push = lastHash != null && pl !== lastPlace && (!!pl || isCard(lastPlace));      /* a new place is a step; pins, lenses and the clean Garden replace, but never replace a card */\n"
+        "function syncHash() { if (inPop || (lastHash != null && hnorm(location.hash) !== hnorm(lastHash))) return;      /* inside Back/Forward, or the address changed and popstate has not handled it yet: never write over it */\n  const h = hashOf(); if (lastHash != null && hnorm(h) === hnorm(lastHash) && stamp == null) return;      /* the first run always stamps the entry the page loaded into */ const pl = placeOf(h), push = stamp == null && lastHash != null && pl !== lastPlace && (!!pl || isCard(lastPlace));      /* a new place is a step; pins, lenses and the clean Garden replace, but never replace a card */\n"
         "  lastHash = h; lastPlace = pl; let i = curGi; if (push) { i++; PL.length = i; } PL[i] = pl; curGi = i; stamp = null;\n"
         "  try { history[push ? 'pushState' : 'replaceState']({gi: i}, '', h ? '#' + h : location.pathname + location.search); } catch (err) {} backUI(); }")
     rep("addEventListener('hashchange', () => { if (location.hash.replace(/^#/, '') !== lastHash) readHash(location.hash); });",
@@ -37,9 +38,9 @@ else:
         "/* ---------- Back steps back (6 Dec 2026) ---------- */\n"
         "function goPlace(h) { const pl = placeOf(h); if (NZS && !pl.startsWith('nursery=')) nzEnd(false); if (walking || jpanel) endJourneyPanel();\n"
         "  if (!pl) { closePanel(); releasePin(); apply(); h = h.split('&').filter(x => /^(lens|n|trail)=/.test(x)).join('&'); } if (h) readHash('#' + h); }      /* lens, course and trail still apply; a journey or task is never replayed */\n"
-        "addEventListener('popstate', () => { const h = location.hash.replace(/^#/, ''), g = histI(), fresh = g == null;      /* fresh: a link or typed address, not Back/Forward; its entry is stamped by the next syncHash */\n"
+        "addEventListener('popstate', () => { const raw = location.hash.replace(/^#/, ''), h = hnorm(raw), g = histI(), fresh = g == null;      /* fresh: a link or typed address, not Back/Forward; its entry is stamped by the next syncHash */\n"
         "  const i = fresh ? curGi + 1 : g; if (fresh) { PL.length = i; stamp = i; } curGi = i; lastHash = h; lastPlace = placeOf(h); PL[i] = lastPlace;\n"
-        "  inPop = true; try { if (fresh) readHash('#' + h); else goPlace(h); } finally { inPop = false; }      /* a link behaves as it always has; only Back/Forward clear what is open */ PL[i] = placeOf(hashOf()); backUI(); });\n"
+        "  inPop = true; try { if (fresh) readHash('#' + raw); else goPlace(raw); } finally { inPop = false; }      /* a link behaves as it always has; only Back/Forward clear what is open */ PL[i] = placeOf(hashOf()); backUI(); });\n"
         "function lastCard() { for (let j = curGi - 1; j >= 0; j--) if (isCard(PL[j]) && placeName(PL[j])) return PL[j]; return null; }\n"
         "function openPlace(pl) { const [k, v] = pl.split('='); if (k === 'l') choose(v, true); else if (k === 'v') showThread(v); else if (k === 'e') showEvent(v); }\n"
         "function backUI() { const pan = document.body.classList.contains('pan'), i = curGi;\n"
