@@ -14,3 +14,6 @@ Review Claude's reconciliation (`RECONCILIATION.md`), draft master register (`RE
 WP1 task 3 (Workstream A on the three pilot lanterns, using the appendix of the prompt) and the checks of tasks 4–6. Return findings in the register's columns. Distinguish Defect / Scholarly / Pedagogical / Unverified, and give a dated source for every factual claim. Do not propose corrections as settled; Justin decides.
 
 Save your reply as `REVIEW-1-chatgpt.md`.
+
+## Part B — authorised 6 Dec 2026 (Justin approved WP1, D1–D6)
+Paste `PROMPT-FOR-CHATGPT-PART-B.md` whole (self-contained: pilot cards, related works and links, Claude's task 4 and mapper). B1 = WP1 task 3 (you own). B2 = check Claude's rows CP-0046 to CP-0058 (evidence and reasoning only). Save the reply as `REVIEW-1B-chatgpt.md`.
