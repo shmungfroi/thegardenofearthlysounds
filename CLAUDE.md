@@ -13,6 +13,11 @@ Owner: Justin Ossher (music teacher, Sydney). Live: https://shmungfroi.github.io
 - Push to `main` only with Justin's explicit go ("push", "publish the live site"). Never commit to `baseline-2`.
 - Push a checked commit with `git push origin <commit>:refs/heads/main`. If git says "unrelated histories" or "non-fast-forward", run `git fetch --depth=50 origin main <branch>` and `git merge-base --is-ancestor origin/main <commit>`; retry the push once. Never force-push.
 
+## Specs and briefs (Justin, 5 Dec 2026: "always maintain specs and briefs")
+- Every framework, spec and outside-review brief lives in the repo at `dev/tests/reports/spec-<name>/`, pushed to a side branch as soon as it is written, so Claude and ChatGPT read the same copy.
+- Keep them current: when a decision, approval or review changes the plan, update the spec in the same session, with the date and Justin's words.
+- Each spec folder holds `framework-vN.md` (or spec), `REVIEW-BRIEF.md` (for an outside reviewer) and `PROMPT-FOR-CHATGPT.md` (a self-contained paste; ChatGPT may not open links), plus the review findings and decisions as they come in.
+
 ## Build and test
 - `./build.sh` must print `0 name clashes`. Patches in `dev/patches/` are idempotent; the Nursery runs `nursery.py` after `phone_zoom.py`.
 - `sh dev/run_tests.sh` (~9 min, foreground, long timeout): prints PASS/FAIL for each of 15 suites and a summary with the commit; exits non-zero if any fails. `sh dev/run_tests.sh cardtest nurserytest` runs only those. Paths come from `dev/tests/_env.py` (no machine paths). Logs in /tmp/garden-test-logs. `livetest` is retired (old painted Garden).
