@@ -11,6 +11,12 @@ ST = """(() => ({h1: document.body.classList.contains('pan') ? ((document.queryS
   ret: getComputedStyle(document.getElementById('ret')).display === 'none' ? '' : document.getElementById('ret').textContent, len: history.length,
   nz: !!document.querySelector('aside.nz-read')}))()"""
 
+SEED = "localStorage.setItem('garden.journeys', JSON.stringify([{id: 'bt1', title: 'A back test walk', by: '', made: '6 December 2026', task: null, stops: [{id: 'fugue', how: {k: 'pick'}, w: 0, note: ''}, {id: 'canzona', how: {k: 'trace', from: 'fugue'}, w: 1, note: ''}]}]))"
+CLEAR = """(() => { const a = id => { const e = document.getElementById(id); if (!e || getComputedStyle(e).display === 'none') return null; return e.getBoundingClientRect(); };
+  const r = a('ret'); if (!r) return 'no pill'; const hit = [];
+  for (const [n, q] of [['pinned pill', a('hint')], ['zoom +', a('zin')], ['zoom -', a('zout')], ['trail', a('trail')]]) if (q && q.width && !(r.right <= q.left || q.right <= r.left || r.bottom <= q.top || q.bottom <= r.top)) hit.push(n);
+  if (r.left < 0 || r.right > innerWidth) hit.push('off screen'); return hit.join(', '); })()"""
+
 async def main():
     srv = subprocess.Popen(['python3', SERVE, str(PORT), REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
     errs = []
@@ -25,7 +31,7 @@ async def main():
                 def want(tag, s, **k):
                     for key, v in k.items():
                         if (v not in s[key]) if isinstance(v, str) and key in ('h1', 'cback', 'ret', 'hash') else s[key] != v: E(f'{W}: {tag}: {key} = {s[key]!r}, wanted {v!r}')
-                await pg.goto(U); await pg.wait_for_timeout(1800)
+                await pg.goto(U); await pg.evaluate(SEED); await pg.goto(U + '#'); await pg.reload(); await pg.wait_for_timeout(1800)
                 s = await st(); want('fresh Garden', s, pan=False, ret='', cback='')
                 await pg.evaluate("location.hash = 'l=sonataform'"); s = await st(); want('open Sonata form', s, pan=True, h1='Sonata form', cback='')
                 # a connection inside the card opens another card
@@ -39,6 +45,10 @@ async def main():
                 await pg.evaluate("__map.pin('fugue')"); s = await st(); want('pin another', s, pan=False, ret='Return to ' + to)
                 await pg.evaluate("__map.pin('opera')"); s = await st(); want('pin a third', s, pan=False, ret='Return to ' + to)
                 await pg.screenshot(path=f'{O}/{W}_ret.png')
+                c = await pg.evaluate(CLEAR)
+                if c: E(f'{W}: Return pill overlaps: {c}')
+                await pg.evaluate("__map.pin('atsistage')"); await pg.wait_for_timeout(500); c = await pg.evaluate(CLEAR)
+                if c: E(f'{W}: Return pill overlaps (long pinned name): {c}')
                 await pg.go_back(); s = await st(); want('Back after exploring returns to the card', s, pan=True, h1=to)
                 await pg.go_forward(); s = await st(); want('Forward to exploring', s, pan=False)
                 if W >= 700:
@@ -49,6 +59,13 @@ async def main():
                 # a different card takes over the pill
                 await pg.evaluate("location.hash = 'l=fugue'"); s = await st(); want('open Fugue', s, h1='Fugue')
                 await pg.evaluate("document.querySelector('#panel .x').click()"); await pg.keyboard.press('Escape'); s = await st(); want('clean Garden after Fugue', s, pan=False, ret='Return to Fugue')
+                # walking a journey: no pill, and Backspace does nothing
+                await pg.evaluate("document.querySelector('.rail button[data-sheet=journeys]').click()"); await pg.wait_for_timeout(300)
+                await pg.evaluate("[...document.querySelectorAll('#sheet .jrow > button')].find(x => x.textContent.startsWith('A back test walk')).click()"); s = await st()
+                if s['ret']: E(f'{W}: Return pill shows during a walk: {s["ret"]!r}')
+                h1 = s['h1']; await pg.keyboard.press('Backspace'); s = await st()
+                if s['h1'] != h1: E(f'{W}: Backspace changed the walk: {h1!r} -> {s["h1"]!r}')
+                await pg.keyboard.press('Escape'); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(400)
                 # Back walks all the way to the first card
                 for _ in range(12):
                     s = await pg.evaluate(ST)

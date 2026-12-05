@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06 · build 6ff3742"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06 · build f9dfb67"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Garden of Earthly Sounds · 2D map</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf)}
@@ -79,9 +79,9 @@ body.pan .ladder{right:438px}
 #hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:#15120b;border:1px solid var(--gold);border-radius:18px;padding:7px 16px;font-size:14px;display:none;z-index:6;cursor:pointer;white-space:nowrap}
 #hint .open{color:var(--goldhi);margin-left:4px} #hint .esc{color:var(--muted);font-size:11.5px;margin-left:12px;padding-left:12px;border-left:1px solid #3a3222} #hint:hover .open{text-decoration:underline}
 #hint b{color:var(--goldhi);font-weight:500} #hint:hover{background:#221d13}
-#ret{all:unset;box-sizing:border-box;position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:6;cursor:pointer;white-space:nowrap;background:#0b0906e6;border:1px solid #5d5546;border-radius:18px;padding:6px 15px;font-size:13px;color:var(--ivory)}
+#ret{all:unset;box-sizing:border-box;position:absolute;left:calc(50% + (var(--rail) + var(--gut)) / 2);top:calc(var(--top) + 38px);transform:translateX(-50%);z-index:6;cursor:pointer;white-space:nowrap;background:#0b0906e6;border:1px solid #5d5546;border-radius:18px;padding:6px 15px;font-size:13px;color:var(--ivory)}
 #ret b{color:var(--goldhi);font-weight:500} #ret:hover{border-color:var(--gold);background:#15120b} #ret:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
-body.pinned #ret{bottom:76px} body.trailing #ret{bottom:48px} body.pinned.trailing #ret{bottom:94px}
+body.walking #ret,body.jmode #ret,body.nzon #ret,body.pan #ret{display:none!important}
 aside .cback{all:unset;cursor:pointer;display:inline-block;margin:0 0 10px;font-size:12.5px;color:var(--goldhi);border-bottom:1px solid #5d5546} aside .cback:hover{border-color:var(--gold)} aside .cback:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
 aside{position:absolute;right:0;top:var(--top);bottom:0;width:420px;background:var(--panel);border-left:1px solid var(--line);padding:22px 26px 40px;overflow:auto;z-index:6;display:none;font-size:14.5px;line-height:1.58}
 body.pan aside{display:block}
@@ -323,7 +323,7 @@ aside .share{all:unset;position:absolute;right:56px;top:14px;height:30px;padding
   .sheet{left:0;right:0;top:auto;bottom:var(--bar);width:auto;max-height:72dvh;border-radius:16px 16px 0 0;border:1px solid #3a3222;border-bottom:0}
   #hint{bottom:calc(var(--bar) + 12px);left:calc(50% - 26px);white-space:normal;text-align:center;max-width:calc(100vw - 80px);font-size:13px;padding:7px 12px}
   #hint .esc{display:block;border:0;margin:3px 0 0;padding:0}
-  #ret{bottom:calc(var(--bar) + 12px);max-width:calc(100vw - 90px);overflow:hidden;text-overflow:ellipsis} body.pinned #ret{bottom:calc(var(--bar) + 78px)} body.trailing #ret{bottom:calc(var(--bar) + 50px)} body.pinned.trailing #ret{bottom:calc(var(--bar) + 116px)}
+  #ret{top:calc(var(--top) + 34px);max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
   #trail{left:6px;bottom:calc(var(--bar) + 8px);max-width:calc(100vw - 70px)} body.pan #trail{display:none} body.pinned.trailing #hint{bottom:calc(var(--bar) + 50px)}
   #foot{display:none}
   #lensbar{left:8px;right:8px;max-width:none;justify-content:flex-start;top:calc(var(--top) + 30px)}
@@ -3150,7 +3150,7 @@ function hashOf() { const P = [], pan = document.body.classList.contains('pan');
   if (NZS) P.push(nzHash()); else if (tkey) P.push((pan ? 'v=' : 'vp=') + tkey); else if (ekey) P.push((pan ? 'e=' : 'ep=') + ekey); else if (sel && pan) P.push('l=' + sel); else if (spot) P.push('p=' + spot);
   if (lens.on.size) P.push('lens=' + [...lens.on].join(',')); if (lens.n) P.push('n=' + encodeURIComponent(lens.n)); return P.join('&'); }
 var lastHash = null, lastPlace = null, PL = [], curGi = history.state && typeof history.state.gi === 'number' ? history.state.gi : 0, inPop = false, stamp = null;      /* var, not let: choose() may sync before this line has run */
-function placeOf(h) { const f = (h || '').split('&')[0]; if (!f || /^(lens|n|trail)=/.test(f)) return ''; if (/^(p|vp|ep)=/.test(f)) return 'explore';
+function placeOf(h) { const f = (h || '').split('&')[0]; if (!f || /^(lens|n|trail|j|task|g)=/.test(f)) return '';      /* journeys, tasks and shared glossaries are links, not places */ if (/^(p|vp|ep)=/.test(f)) return 'explore';
   return f.startsWith('nursery=') ? h.split('&').filter(x => /^(nursery|stage|ch)=/.test(x)).join('&') : f; }
 function placeName(pl) { const [k, v] = (pl || '').split('='); if (k === 'l' && N[v]) return N[v].t; if (k === 'v' && VOICES[v]) return VOICES[v].name; if (k === 'e' && EVENTS[v]) return EVENTS[v].t; return ''; }
 function isCard(pl) { return /^(l|v|e)=/.test(pl || ''); }
@@ -3191,7 +3191,7 @@ function readHash(h) {
 addEventListener('hashchange', () => { if (location.hash.replace(/^#/, '') !== lastHash) readHash(location.hash); });
 /* ---------- Back steps back (6 Dec 2026) ---------- */
 function goPlace(h) { const pl = placeOf(h); if (NZS && !pl.startsWith('nursery=')) nzEnd(false); if (walking || jpanel) endJourneyPanel();
-  if (!pl) { closePanel(); releasePin(); apply(); } readHash('#' + h); }      /* readHash also applies lens, course and trail links */
+  if (!pl) { closePanel(); releasePin(); apply(); h = h.split('&').filter(x => /^(lens|n|trail)=/.test(x)).join('&'); } if (h) readHash('#' + h); }      /* lens, course and trail still apply; a journey or task is never replayed */
 addEventListener('popstate', () => { const h = location.hash.replace(/^#/, ''), g = histI(), fresh = g == null;      /* fresh: a link or typed address, not Back/Forward; its entry is stamped by the next syncHash */
   const i = fresh ? curGi + 1 : g; if (fresh) { PL.length = i; stamp = i; } curGi = i; lastHash = h; lastPlace = placeOf(h); PL[i] = lastPlace;
   inPop = true; try { if (fresh) readHash('#' + h); else goPlace(h); } finally { inPop = false; }      /* a link behaves as it always has; only Back/Forward clear what is open */ PL[i] = placeOf(hashOf()); backUI(); });
@@ -3199,11 +3199,11 @@ function lastCard() { for (let j = curGi - 1; j >= 0; j--) if (isCard(PL[j]) && 
 function openPlace(pl) { const [k, v] = pl.split('='); if (k === 'l') choose(v, true); else if (k === 'v') showThread(v); else if (k === 'e') showEvent(v); }
 function backUI() { const pan = document.body.classList.contains('pan'), i = curGi;
   panel.querySelectorAll('.cback').forEach(x => x.remove());
-  if (pan && !NZS && isCard(PL[i]) && i > 0 && isCard(PL[i - 1]) && PL[i - 1] !== PL[i] && placeName(PL[i - 1])) { const b = el('button', 'cback', null, '‹ ' + placeName(PL[i - 1])); b.type = 'button'; b.title = 'Back to the card you came from'; b.onclick = () => history.back();
+  if (pan && !NZS && isCard(PL[i]) && i > 0 && isCard(PL[i - 1]) && PL[i - 1] !== PL[i] && placeName(PL[i - 1])) { const b = el('button', 'cback', null, '‹ ' + placeName(PL[i - 1])); b.type = 'button'; b.title = 'Back to the card you came from'; b.setAttribute('aria-label', 'Back to ' + placeName(PL[i - 1])); b.onclick = () => { history.back(); setTimeout(() => { const t = panel.querySelector('h1,h2'); if (t) { t.tabIndex = -1; t.focus(); } }, 350); };
     const at = [...panel.children].find(c => !c.classList.contains('cact') && !c.classList.contains('x')); panel.insertBefore(b, at || null); }
   const r = $('#ret'), pc = !pan && !NZS && !walking && !jpanel ? lastCard() : null; if (!pc) { r.style.display = 'none'; return; }
   r.innerHTML = ''; r.append('Return to '); el('b', '', r, placeName(pc)); r.append(' ›'); r.dataset.pl = pc; r.style.display = 'block'; }
-function retGo() { const r = $('#ret'); if (r.style.display !== 'block' || !r.dataset.pl) return false; openPlace(r.dataset.pl); return true; }
+function retGo() { const r = $('#ret'); if (r.style.display !== 'block' || !r.dataset.pl || NZS || walking || jpanel || document.body.classList.contains('pan')) return false; openPlace(r.dataset.pl); return true; }
 $('#ret').onclick = () => retGo();
 
 /* ---------- F6: keyboard tracing ---------- */
