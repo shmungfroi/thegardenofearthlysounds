@@ -1,6 +1,6 @@
 # Proposal: Back steps back, and a way back to the last card (6 Dec 2026)
 From register row 3.8. Justin, 6 Dec 00:27: "step back, we should also make this explicit as i've found when i click on a carad and then explore it's hard to go back to that card which i think would be useful, assess and feeddbakc for approval".
-Status: **approved 6 Dec 00:59 ("yes!") and built** in `dev/patches/back_steps.py`; suite `dev/tests/backtest.py` (asserted). In the preview; waiting for "push".
+Status: **approved 6 Dec 00:59 ("yes!") and built** in `dev/patches/back_steps.py`; suite `dev/tests/backtest.py` (asserted). Live since 2026.12.06.2 (6 Dec 02:39, "push").
 
 ## Now
 `syncHash()` (template ~1424) rewrites the address with `history.replaceState` every 400 ms and never adds an entry, so the browser's Back leaves the Garden. Esc steps back one layer (card → pin → Garden). Nothing remembers the card you were reading before you explored.

@@ -9,3 +9,4 @@
 - 6 Dec 00:59, Justin: "1 push. 2 yes! 3 definitely".
 - 6 Dec ~01:05: review fixes live as **2026.12.06** (main 251665d, build f1c01f7; verified live by no-store fetch). Release branches `release-2026.12.05` (1b59899) and `release-2026.12.06` (251665d); tag pushes are refused from Claude sessions (HTTP 403), so releases are branches (CLAUDE.md, LOCK.md).
 - 6 Dec: Back built (`dev/patches/back_steps.py`, suite `backtest`). Independent check (Opus agent, `CHECK-back.md`): NOT READY → fixed (pill in walks, phone overlap, hash-link race) → NOT READY (Back trap after lens links; voices with spaces stopped history) → fixed, plus first-entry stamping → **READY** on 3bd8f6d. Suite 16/16 PASS on 3bd8f6d. Preview republished. Waiting for "push".
+- 6 Dec 02:39, Justin: "push". Back live as **2026.12.06.2** (main b3bbd08, build 5819d91; branch `release-2026.12.06.2`); verified live by no-store fetch and a Back/Return smoke test in the built-in browser. Preview synced.

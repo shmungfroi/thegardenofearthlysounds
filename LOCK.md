@@ -3,7 +3,7 @@
 Each approved state is kept on its own branch, so it can be restored with one command.
 
 ## Releases
-Every push to the live site also gets a branch `release-YYYY.MM.DD` (from 6 Dec 2026): `release-2026.12.05` (1b59899, build da15442), `release-2026.12.06` (251665d, build f1c01f7). Restore: `git clone --branch release-2026.12.06 https://github.com/shmungfroi/thegardenofearthlysounds garden-2026-12-06`.
+Every push to the live site also gets a branch `release-YYYY.MM.DD` (from 6 Dec 2026): `release-2026.12.05` (1b59899, build da15442), `release-2026.12.06` (251665d, build f1c01f7), `release-2026.12.06.2` (b3bbd08, build 5819d91: Back steps back). A second release on the same day adds `.2`, `.3` to both VERSION and the branch. Restore: `git clone --branch release-2026.12.06 https://github.com/shmungfroi/thegardenofearthlysounds garden-2026-12-06`.
 
 ## baseline-2 (14 Nov 2026, 15:18): approved by Justin, "this is so much better. lock it again"
 **Restore:**
