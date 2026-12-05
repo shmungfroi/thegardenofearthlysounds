@@ -2,7 +2,7 @@
 Source: `REVIEW-1-chatgpt.md` (ChatGPT, 6 Dec; repository source only, no rendered site, no screenshots).
 Checked by Claude (Opus) against `main` d0a4e15 (site files = live 2026.12.05 · build da15442). Line numbers are `src/template.html` and `card.js`.
 Verdicts: **Confirmed** (true in the code) · **Confirmed, worse** · **In part** · **Already addressed** · **Test** (needs people or devices, not code) · **Contested**.
-Priority: **Must** / **Should** / **Could**. Nothing is changed until Justin approves.
+Priority: **Must** / **Should** / **Could**. **Approved in full by Justin, 6 Dec 00:27 ("approve all").** Built as `dev/patches/garden_review_1.py` (Batches A and B); Batch C (verification and trial) at Justin's discretion.
 
 ## Found by Claude while checking (ChatGPT did not report these)
 | id | Finding | Evidence | Priority |
@@ -21,9 +21,9 @@ Priority: **Must** / **Should** / **Could**. Nothing is changed until Justin app
 | 2.7 | Card says "Borrowed from" where the Guide says "influenced" | **Confirmed** (card.js 415; Guide 1396). Borrowing is a stronger claim | Card label → "Influenced by" (the reverse label "Influenced" already matches) | Should |
 | 2.4 | "Lanterns are the forms" but most are genres, styles, conventions | **Confirmed, worse** (K2) | Guide: "Lanterns are the forms, genres and styles…", with the kind shown on each card (it already is) | Should |
 | 4.4 | Trail × is an `<i role=button>` inside a button: no tab stop, no keyboard | **Confirmed** (template 1213). Also invalid: an interactive element nested inside a button | Separate real `<button>` for removal | Should |
-| 4.5 | Gold (grew from), red (reacted against), green (from the commons) differ by colour only | **Confirmed** (template 29–35). Dotted and paired dots already differ by pattern | A restrained non-colour mark for red and green (e.g. dash pattern); card text already names each relationship | Should (preview first) |
+| 4.5 | Gold (grew from), red (reacted against), green (from the commons) differ by colour only | **In part**: red is already dashed (`build.py`, `stroke-dasharray="4 3"`; ChatGPT read the CSS only). Green commons links were colour-only | Green commons links (not influence) get a dash-dot; the Guide names red dashes and green dash-dots | Should (preview first) |
 | 5.1 | Listen comes after kicker, tags, lineage, notices, brief, routes and styles | **Confirmed** (card.js 288–337). Also runs against Justin's own principle, aural before visual | Lift a compact "Hear this first" line (the ★ core work) to just under the title and any cultural notice; full Listen list stays where it is | Should (preview first) |
-| 1.5 / 4.8 | Phone rail labels 7px, title 10.5px | **Confirmed** (template 306–307) | Larger labels, or fewer labelled buttons on phones. Phone is a secondary target (Justin, Nov), so not Must | Should |
+| 1.5 / 4.8 | Phone rail labels 7px, title 10.5px | **Confirmed** (template 306–307) | Built: two rows of six, 10px labels, 44px targets, every tool on screen | Should |
 | 3.2 | README says search highlights first; it opens the card | **Confirmed** (README 11; template 1292–1293). The Guide is right | Update README line 11 | Could (docs) |
 | 8.5 | `f6test` prints states without asserting | **Confirmed** (K3: true of 11 suites) | Add checks to the older suites, starting with deep links, pin/open and keyboard | Should |
 
@@ -57,7 +57,7 @@ Agreed, with no change: 1.1, 1.4, 2.1–2.3, 2.5, 2.6, 3.1, 3.3, 3.5–3.7, 4.1,
 
 ## Decisions for Justin
 1. Approve this register (all, or by row).
-2. 6.1: the wording of the storey-scale sentence (Claude drafts it for approval).
-3. 3.8: should Back step through the Garden, or leave it as now?
+2. 6.1: "do it" (6 Dec). Wording in the preview Guide: "Storeys are not drawn to one scale of years: each is as tall as the music it holds, so a crowded century takes more room than a quiet one. Read the dates on the left, not the distances."
+3. 3.8: decided 6 Dec 00:27, Back steps back; plus a visible way back to the last card (proposal `BACK-PROPOSAL.md`, awaiting yes).
 4. 5.1: preview the "Hear this first" line before deciding.
-5. The trial (section 10): run it, with whom (student codes only), and when.
+5. The trial (section 10): rolled out at Justin's discretion.

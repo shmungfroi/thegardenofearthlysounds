@@ -13,7 +13,7 @@ WHAT IT IS
 An interactive map of Western art music history drawn as a castle of living spires:
 - Time rises: the ground is the year 800, the top is today. Storeys (periods, Medieval → Now) are named on the left, and are treated as conventions, not walls.
 - Eight spires are the families: Keyboard, Chamber, Concerto, Sacred, The commons (centre), Song, Stage, Orchestra. Minarets inside them are genres.
-- 213 lanterns (small gold points with names) are the forms, placed at the year each began.
+- 213 lanterns (small gold points with names) are the forms, genres and styles, each placed at the year at least two composers were working in it (corrected 6 Dec: "the year each began" was Claude's loose wording).
 - The commons (folk song, dance, work song) rises from one seed at the bottom; its green branches reach the lanterns it fed.
 - Links between lanterns: solid gold = grew from; dotted gold = influenced; paired dots = a later influence; red = reacted against; green = from the commons.
 - Stars in the Now storey: every maker of music since 1980, beside their lantern.
