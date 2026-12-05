@@ -8,7 +8,7 @@
 #        sh dev/run_tests.sh cardtest   only the named suites
 cd "$(dirname "$0")/.." || exit 2
 LOGS="${GARDEN_LOGS:-/tmp/garden-test-logs}"; mkdir -p "$LOGS"
-SUITES="${*:-f2test f3test f4test f5test cardtest clicktest nowtest pintest f6test jtest resettest starkey searchtest myglossarytest nurserytest}"
+SUITES="${*:-f2test f3test f4test f5test cardtest clicktest nowtest pintest f6test jtest resettest starkey searchtest myglossarytest nurserytest backtest}"
 COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)$( [ -n "$(git status --porcelain 2>/dev/null)" ] && echo '+dirty')"
 pass=0; fail=0; failed=""
 echo "Garden suites on $COMMIT"

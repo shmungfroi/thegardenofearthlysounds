@@ -2,6 +2,9 @@
 
 Each approved state is kept on its own branch, so it can be restored with one command.
 
+## Releases
+Every push to the live site also gets a branch `release-YYYY.MM.DD` (from 6 Dec 2026): `release-2026.12.05` (1b59899, build da15442), `release-2026.12.06` (251665d, build f1c01f7). Restore: `git clone --branch release-2026.12.06 https://github.com/shmungfroi/thegardenofearthlysounds garden-2026-12-06`.
+
 ## baseline-2 (14 Nov 2026, 15:18): approved by Justin, "this is so much better. lock it again"
 **Restore:**
 ```

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06 · build f1c01f7"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06 · build 2cba9ae"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Garden of Earthly Sounds · 2D map</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf)}
@@ -79,6 +79,10 @@ body.pan .ladder{right:438px}
 #hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:#15120b;border:1px solid var(--gold);border-radius:18px;padding:7px 16px;font-size:14px;display:none;z-index:6;cursor:pointer;white-space:nowrap}
 #hint .open{color:var(--goldhi);margin-left:4px} #hint .esc{color:var(--muted);font-size:11.5px;margin-left:12px;padding-left:12px;border-left:1px solid #3a3222} #hint:hover .open{text-decoration:underline}
 #hint b{color:var(--goldhi);font-weight:500} #hint:hover{background:#221d13}
+#ret{all:unset;box-sizing:border-box;position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:6;cursor:pointer;white-space:nowrap;background:#0b0906e6;border:1px solid #5d5546;border-radius:18px;padding:6px 15px;font-size:13px;color:var(--ivory)}
+#ret b{color:var(--goldhi);font-weight:500} #ret:hover{border-color:var(--gold);background:#15120b} #ret:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
+body.pinned #ret{bottom:76px} body.trailing #ret{bottom:48px} body.pinned.trailing #ret{bottom:94px}
+aside .cback{all:unset;cursor:pointer;display:inline-block;margin:0 0 10px;font-size:12.5px;color:var(--goldhi);border-bottom:1px solid #5d5546} aside .cback:hover{border-color:var(--gold)} aside .cback:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
 aside{position:absolute;right:0;top:var(--top);bottom:0;width:420px;background:var(--panel);border-left:1px solid var(--line);padding:22px 26px 40px;overflow:auto;z-index:6;display:none;font-size:14.5px;line-height:1.58}
 body.pan aside{display:block}
 aside .x{position:absolute;right:14px;top:14px;all:unset;position:absolute;right:16px;top:14px;width:30px;height:30px;border-radius:50%;border:1px solid #3a3222;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -319,6 +323,7 @@ aside .share{all:unset;position:absolute;right:56px;top:14px;height:30px;padding
   .sheet{left:0;right:0;top:auto;bottom:var(--bar);width:auto;max-height:72dvh;border-radius:16px 16px 0 0;border:1px solid #3a3222;border-bottom:0}
   #hint{bottom:calc(var(--bar) + 12px);left:calc(50% - 26px);white-space:normal;text-align:center;max-width:calc(100vw - 80px);font-size:13px;padding:7px 12px}
   #hint .esc{display:block;border:0;margin:3px 0 0;padding:0}
+  #ret{bottom:calc(var(--bar) + 12px);max-width:calc(100vw - 90px);overflow:hidden;text-overflow:ellipsis} body.pinned #ret{bottom:calc(var(--bar) + 78px)} body.trailing #ret{bottom:calc(var(--bar) + 50px)} body.pinned.trailing #ret{bottom:calc(var(--bar) + 116px)}
   #trail{left:6px;bottom:calc(var(--bar) + 8px);max-width:calc(100vw - 70px)} body.pan #trail{display:none} body.pinned.trailing #hint{bottom:calc(var(--bar) + 50px)}
   #foot{display:none}
   #lensbar{left:8px;right:8px;max-width:none;justify-content:flex-start;top:calc(var(--top) + 30px)}
@@ -2459,7 +2464,7 @@ body.nzon #map .fm.nzt text{opacity:0!important}
   <div class="pm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
   <button class="rung" data-l="0"><i></i>Garden</button><button class="rung" data-l="1"><i></i>Spire</button><button class="rung" data-l="2"><i></i>Storey</button><button class="rung" data-l="3"><i></i>Lantern</button><button class="rung" data-l="4" hidden><i></i>Voice</button>
 </div>
-<div id="hint" role="status"></div><div id="cpop" role="tooltip" aria-hidden="true"></div><div id="tip" role="tooltip"></div>
+<div id="hint" role="status"></div><button id="ret" type="button" style="display:none" title="Open the card you were reading (Backspace)"></button><div id="cpop" role="tooltip" aria-hidden="true"></div><div id="tip" role="tooltip"></div>
 <aside id="panel" aria-live="polite"></aside>
 <div id="trail" role="region" aria-label="Your trail"></div>
 <div id="toast" role="status"></div><div id="say" class="vh" aria-live="polite"></div>
@@ -2583,7 +2588,7 @@ function stepBack() {      // Esc and the card's close button step back one laye
 function clearSpot() { clearTrace(); spot = null; hidePill(); if (!sel) light(null); }
 function choose(id, frame) { quitWalk(); $("#cpop") && $("#cpop").classList.remove("show");
   clearThread(); clearEvent(); hidePill(); spot = null; sel = id; curFam = famAt(LAY.nodes[id].x); curEra = eraOf(id);
-  light(id); card(id); addShare(); document.body.classList.add('pan'); measure(); clamp(view); if (frame) frameNet(id, true); else apply(); }
+  light(id); card(id); addShare(); document.body.classList.add('pan'); measure(); clamp(view); if (frame) frameNet(id, true); else apply(); syncHash(); }
 function closePanel() { if (NZS) return; if (!sel && !tkey && !ekey && !document.body.classList.contains('pan')) return; if (tkey || ekey) { clearThread(); clearEvent(); light(null); } sel = null; document.body.classList.remove('pan'); measure(); clamp(view); light(spot); }
 
 /* ---------- the card ---------- */
@@ -2877,6 +2882,7 @@ $('#hint').onclick = () => openPinned();
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select,[contenteditable]')) return; if (NZS && e.key.startsWith('Arrow') && e.target.closest('aside.nz-read')) return;
   if (e.key === '/') { e.preventDefault(); $('#q').focus(); return; }
+  if (e.key === 'Backspace' && !e.metaKey && !e.ctrlKey && !e.altKey) { if (retGo()) e.preventDefault(); return; }
   if (e.key === '+' || e.key === '=') return goLevel(level() + 1);
   if (e.key === '-' || e.key === '_') return $('#zout').click();
   if (e.key === 'Escape') { if ($('#sheet').classList.contains('open')) return closeSheet(); if (stepBack()) return; return goLevel(level() - 1); }
@@ -3117,7 +3123,7 @@ function openSheet(kind, btn) {
     [['Storeys rise.', ' The ground is the year 800; the top is today. Each storey (period) is named on the left. A storey is a floor you stand on and look through: the period names and dates are conventions, not walls, and forms grow across them. Storeys are not drawn to one scale of years: each is as tall as the music it holds, so a crowded century takes more room than a quiet one. Read the dates on the left, not the distances.'], ['The commons is the central spire.', ' Folk song, dance and work song: ground no one built, that everyone builds on. It stands at the seed because it was there first, not because it stayed simple: it grows through every storey to today, beside the written music it fed. Its roots reach every spire, and its green branches mark the lanterns it fed.'],
      ['Spires are the families.', ' Each grows from a root in the ground and blooms at its oldest lantern. Inside, its minarets (genres) stand side by side.'], ['Lanterns are the forms, genres and styles.', ' A small gold point with its name; its card says which kind it is. A lantern stands at the year at least two composers were working in it; the first experiments usually come a little earlier. Click one to light its links and open its card.'],
      ['Links:', ' solid gold = grew from, dotted gold = influenced, paired dots = a later influence (a younger form shaping an older one as it went on), red dashes = reacted against, green dash-dots = from the commons.'],
-     ['Pin, then open:', ' a click on the map pins a lantern’s web without moving the view; click it again, double-click, press Enter or use the pill to open its card. Choices from search and the sheets open the card straight away. Esc steps back: card, then pin, then the Garden.'],
+     ['Pin, then open:', ' a click on the map pins a lantern’s web without moving the view; click it again, double-click, press Enter or use the pill to open its card. Choices from search and the sheets open the card straight away. Esc steps back: card, then pin, then the Garden. Your browser’s Back button steps back through the cards you opened, and a card you reached from another card shows a ‹ link to it; after exploring, “Return to …” (or Backspace) reopens the last card.'],
      ['Trace:', ' hold Shift to keep a web while you move (tap Shift to pin or release). Run the pointer along any line to read the connection and light its far lantern; follow it to the end and that lantern joins your trail at the foot of the map. Shift-click a lantern to add it directly. Your trail stays in this browser.'],
      ['Journeys ⤳:', ' save your trail as a journey: name it, choose the work you listened to at each stop and add a short note. The journey shows how each stop connects to the last (or where you leapt). Walk it stop by stop, share it as a link, copy it as text, or open its sheet to print or save as PDF. Teachers and guides can set a listening task (a prompt, a number of stops, where to begin and end) and share its link; listeners begin it, collect their stops and send back their journey.'],
      ['My glossary ❧:', ' choose “＋ My glossary” on any definition to keep the term. The tab lists what you have collected, with the Garden’s definition, where you found it and a box for your own words. Add terms of your own, sort A–Z or by the order you collected them, then print it, copy it as text or share it as a link. It stays in this browser, so share or print it to keep it.'],
@@ -3143,8 +3149,15 @@ const HOME = /github\.io$|^localhost$|^127\./.test(location.hostname) ? location
 function hashOf() { const P = [], pan = document.body.classList.contains('pan');
   if (NZS) P.push(nzHash()); else if (tkey) P.push((pan ? 'v=' : 'vp=') + tkey); else if (ekey) P.push((pan ? 'e=' : 'ep=') + ekey); else if (sel && pan) P.push('l=' + sel); else if (spot) P.push('p=' + spot);
   if (lens.on.size) P.push('lens=' + [...lens.on].join(',')); if (lens.n) P.push('n=' + encodeURIComponent(lens.n)); return P.join('&'); }
-let lastHash = null;
-function syncHash() { const h = hashOf(); if (h === lastHash) return; lastHash = h; try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (err) {} }
+var lastHash = null, lastPlace = null, PL = [], curGi = 0;      /* var, not let: choose() may sync before this line has run */
+function placeOf(h) { const f = (h || '').split('&')[0]; if (!f || /^(lens|n|trail)=/.test(f)) return ''; if (/^(p|vp|ep)=/.test(f)) return 'explore';
+  return f.startsWith('nursery=') ? h.split('&').filter(x => /^(nursery|stage|ch)=/.test(x)).join('&') : f; }
+function placeName(pl) { const [k, v] = (pl || '').split('='); if (k === 'l' && N[v]) return N[v].t; if (k === 'v' && VOICES[v]) return VOICES[v].name; if (k === 'e' && EVENTS[v]) return EVENTS[v].t; return ''; }
+function isCard(pl) { return /^(l|v|e)=/.test(pl || ''); }
+function histI() { return history.state && typeof history.state.gi === 'number' ? history.state.gi : 0; }
+function syncHash() { const h = hashOf(); if (h === lastHash) return; const pl = placeOf(h), push = lastHash != null && pl !== lastPlace && (!!pl || isCard(lastPlace));      /* a new place is a step; pins, lenses and the clean Garden replace, but never replace a card */
+  lastHash = h; lastPlace = pl; let i = histI(); if (push) { i++; PL.length = i; } PL[i] = pl; curGi = i;
+  try { history[push ? 'pushState' : 'replaceState']({gi: i}, '', h ? '#' + h : location.pathname + location.search); } catch (err) {} backUI(); }
 setInterval(syncHash, 400);
 function linkFor(extra) { const h = [hashOf(), extra].filter(Boolean).join('&'); return HOME + (h ? '#' + h : ''); }
 function toast(html, ms = 2200) { const t = $('#toast'); t.innerHTML = html; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', ms); }
@@ -3175,6 +3188,22 @@ function readHash(h) {
   else if (shared) { const ps = shared.map(i => LAY.nodes[i]); fitBox(Math.min(...ps.map(p => p.x)) - 40, Math.min(...ps.map(p => p.y)) - 30, Math.max(...ps.map(p => p.x)) + 40, Math.max(...ps.map(p => p.y)) + 30, 6); }
   return true; }
 addEventListener('hashchange', () => { if (location.hash.replace(/^#/, '') !== lastHash) readHash(location.hash); });
+/* ---------- Back steps back (6 Dec 2026) ---------- */
+function goPlace(h) { const pl = placeOf(h); if (NZS && !pl.startsWith('nursery=')) nzEnd(false); if (walking || jpanel) endJourneyPanel();
+  if (!pl) { closePanel(); releasePin(); apply(); return; } readHash('#' + h); }
+addEventListener('popstate', () => { const h = location.hash.replace(/^#/, ''), fresh = !(history.state && typeof history.state.gi === 'number');      /* fresh: a link or typed address, not Back/Forward */
+  lastHash = h; lastPlace = placeOf(h); goPlace(h); lastHash = hashOf(); lastPlace = placeOf(lastHash);
+  const i = fresh ? curGi + 1 : histI(); if (fresh) PL.length = i; PL[i] = lastPlace; curGi = i; try { history.replaceState({gi: i}, '', location.href); } catch (err) {} backUI(); });
+function lastCard() { for (let j = histI() - 1; j >= 0; j--) if (isCard(PL[j]) && placeName(PL[j])) return PL[j]; return null; }
+function openPlace(pl) { const [k, v] = pl.split('='); if (k === 'l') choose(v, true); else if (k === 'v') showThread(v); else if (k === 'e') showEvent(v); }
+function backUI() { const pan = document.body.classList.contains('pan'), i = histI();
+  panel.querySelectorAll('.cback').forEach(x => x.remove());
+  if (pan && !NZS && isCard(PL[i]) && i > 0 && isCard(PL[i - 1]) && PL[i - 1] !== PL[i] && placeName(PL[i - 1])) { const b = el('button', 'cback', null, '‹ ' + placeName(PL[i - 1])); b.type = 'button'; b.title = 'Back to the card you came from'; b.onclick = () => history.back();
+    const at = [...panel.children].find(c => !c.classList.contains('cact') && !c.classList.contains('x')); panel.insertBefore(b, at || null); }
+  const r = $('#ret'), pc = !pan && !NZS && !walking && !jpanel ? lastCard() : null; if (!pc) { r.style.display = 'none'; return; }
+  r.innerHTML = ''; r.append('Return to '); el('b', '', r, placeName(pc)); r.append(' ›'); r.dataset.pl = pc; r.style.display = 'block'; }
+function retGo() { const r = $('#ret'); if (r.style.display !== 'block' || !r.dataset.pl) return false; openPlace(r.dataset.pl); return true; }
+$('#ret').onclick = () => retGo();
 
 /* ---------- F6: keyboard tracing ---------- */
 let kIdx = -1;
@@ -4062,3 +4091,4 @@ window.__map = {spot: () => spot, trail: () => trail, pin, travel, STAR, reachOf
 </script>
 </body></html>
 <!-- garden_review_1:applied -->
+<!-- back_steps:applied -->

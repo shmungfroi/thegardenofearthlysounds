@@ -1,0 +1,76 @@
+"""Back steps back, and the way back to the last card (6 Dec 2026, BACK-PROPOSAL.md). Every expectation is asserted.
+Prints errors []."""
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
+import asyncio, subprocess, time
+from playwright.async_api import async_playwright
+PORT = 8941
+U = f'http://localhost:{PORT}/index.html'
+O = SHOTS + '/back'; _os.makedirs(O, exist_ok=True)
+ST = """(() => ({h1: document.body.classList.contains('pan') ? ((document.querySelector('#panel h1,#panel h2') || {}).textContent || '') : '',
+  pan: document.body.classList.contains('pan'), hash: location.hash, cback: (document.querySelector('#panel .cback') || {}).textContent || '',
+  ret: getComputedStyle(document.getElementById('ret')).display === 'none' ? '' : document.getElementById('ret').textContent, len: history.length,
+  nz: !!document.querySelector('aside.nz-read')}))()"""
+
+async def main():
+    srv = subprocess.Popen(['python3', SERVE, str(PORT), REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+    errs = []
+    def E(*a): errs.append(' '.join(str(x) for x in a))
+    try:
+        async with async_playwright() as p:
+            b = await p.chromium.launch(executable_path=CHROME)
+            for W, H in [(1440, 900), (390, 844)]:
+                ctx = await b.new_context(viewport={'width': W, 'height': H}, **({'is_mobile': True, 'has_touch': True} if W < 700 else {}))
+                pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text))
+                async def st(): await pg.wait_for_timeout(650); return await pg.evaluate(ST)
+                def want(tag, s, **k):
+                    for key, v in k.items():
+                        if (v not in s[key]) if isinstance(v, str) and key in ('h1', 'cback', 'ret', 'hash') else s[key] != v: E(f'{W}: {tag}: {key} = {s[key]!r}, wanted {v!r}')
+                await pg.goto(U); await pg.wait_for_timeout(1800)
+                s = await st(); want('fresh Garden', s, pan=False, ret='', cback='')
+                await pg.evaluate("location.hash = 'l=sonataform'"); s = await st(); want('open Sonata form', s, pan=True, h1='Sonata form', cback='')
+                # a connection inside the card opens another card
+                to = await pg.evaluate("(() => { const b = [...document.querySelectorAll('#panel .conn-g .lk-b')][0]; const t = b.textContent; b.click(); return t; })()")
+                s = await st(); want('connection opens', s, pan=True, h1=to, cback='‹ Sonata form')
+                await pg.screenshot(path=f'{O}/{W}_cback.png')
+                await pg.click('#panel .cback'); s = await st(); want('‹ link steps back', s, h1='Sonata form', cback='')
+                await pg.go_forward(); s = await st(); want('Forward', s, h1=to, cback='‹ Sonata form')
+                # close the card, explore, then the pill
+                await pg.evaluate("document.querySelector('#panel .x').click()"); s = await st(); want('close: pinned', s, pan=False, ret='Return to ' + to)
+                await pg.evaluate("__map.pin('fugue')"); s = await st(); want('pin another', s, pan=False, ret='Return to ' + to)
+                await pg.evaluate("__map.pin('opera')"); s = await st(); want('pin a third', s, pan=False, ret='Return to ' + to)
+                await pg.screenshot(path=f'{O}/{W}_ret.png')
+                await pg.go_back(); s = await st(); want('Back after exploring returns to the card', s, pan=True, h1=to)
+                await pg.go_forward(); s = await st(); want('Forward to exploring', s, pan=False)
+                if W >= 700:
+                    await pg.keyboard.press('Backspace'); s = await st(); want('Backspace opens the last card', s, pan=True, h1=to)
+                else:
+                    await pg.click('#ret'); s = await st(); want('pill opens the last card', s, pan=True, h1=to)
+                await pg.go_back(); s = await st(); want('Back from the reopened card', s, pan=False)
+                # a different card takes over the pill
+                await pg.evaluate("location.hash = 'l=fugue'"); s = await st(); want('open Fugue', s, h1='Fugue')
+                await pg.evaluate("document.querySelector('#panel .x').click()"); await pg.keyboard.press('Escape'); s = await st(); want('clean Garden after Fugue', s, pan=False, ret='Return to Fugue')
+                # Back walks all the way to the first card
+                for _ in range(12):
+                    s = await pg.evaluate(ST)
+                    if s['hash'] in ('', '#'): break
+                    await pg.go_back(); await pg.wait_for_timeout(450)
+                s = await st(); want('Back to the start', s, pan=False, ret='', cback='')
+                # typing a Backspace in a text box must not reopen anything
+                await pg.evaluate("location.hash = 'l=fugue'"); await st(); await pg.evaluate("document.querySelector('#panel .x').click()"); await pg.keyboard.press('Escape'); await st()
+                await pg.focus('#q'); await pg.keyboard.type('ab'); await pg.keyboard.press('Backspace'); s = await st()
+                v = await pg.evaluate("document.getElementById('q').value")
+                if v != 'a': E(f'{W}: Backspace in search: value {v!r}')
+                if s['pan']: E(f'{W}: Backspace in search reopened a card')
+                await pg.evaluate("document.getElementById('q').value=''; document.getElementById('q').blur()")
+                # voices and the Nursery are steps too
+                await pg.evaluate("location.hash = 'nursery=sonata&stage=5'"); s = await st()
+                if not s['nz']: E(f'{W}: Nursery did not open')
+                await pg.evaluate("location.hash = 'l=sonataform'"); s = await st(); want('card after Nursery', s, h1='Sonata form', nz=False)
+                await pg.go_back(); s = await st()
+                if not s['nz']: E(f'{W}: Back did not return to the Nursery: {s}')
+                await ctx.close()
+            await b.close()
+    finally:
+        srv.kill()
+    print('errors', errs)
+asyncio.run(main())
