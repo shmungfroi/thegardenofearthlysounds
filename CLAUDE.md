@@ -17,6 +17,7 @@ Owner: Justin Ossher (music teacher, Sydney). Live: https://shmungfroi.github.io
 - Every framework, spec and outside-review brief lives in the repo at `dev/tests/reports/spec-<name>/`, pushed to a side branch as soon as it is written, so Claude and ChatGPT read the same copy.
 - Keep them current: when a decision, approval or review changes the plan, update the spec in the same session, with the date and Justin's words.
 - Each spec folder holds `framework-vN.md` (or spec), `REVIEW-BRIEF.md` (for an outside reviewer) and `PROMPT-FOR-CHATGPT.md` (a self-contained paste; ChatGPT may not open links), plus the review findings and decisions as they come in.
+- `REVIEWS.md` (repo root) is the Claude ⇄ ChatGPT review queue. When Justin pastes a ChatGPT review ("ChatGPT review"), save it as `REVIEW-n-chatgpt.md`, verify every finding against the code and sources, write `REVIEW-n-register.md`, update `LOG.md` and the queue row, and push. ChatGPT's standing instructions: `dev/tests/reports/CHATGPT-PROJECT-INSTRUCTIONS.md`.
 
 ## Build and test
 - `./build.sh` must print `0 name clashes`. Patches in `dev/patches/` are idempotent; the Nursery runs `nursery.py` after `phone_zoom.py`.
