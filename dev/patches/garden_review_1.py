@@ -12,7 +12,7 @@ Batch B (preview first)
   5.1     Card: a "Hear this first" line (the first core work with a recording) right after the title and notices.
   4.5     Green links from the commons get a dash-dot pattern (red is already dashed), named in the Guide.
   4.4     Trail: the remove x is its own button (keyboard and screen reader), not an <i> inside a button.
-  1.5     Phone rail labels 7px -> 10px, buttons keep a usable width and the rail scrolls; title 10.5px -> 11.5px.
+  1.5     Phone rail: two rows of six, labels 7px -> 10px, every tool on screen; title 10.5px -> 11.5px.
 
 Targeted string edits; idempotent. Run with --base when replaying on the pre-Nursery base (nurserytest):
 there, edits whose target text did not exist yet are skipped.
@@ -20,7 +20,7 @@ there, edits whose target text did not exist yet are skipped.
 import pathlib, sys
 R = pathlib.Path(__file__).resolve().parents[2]
 BASE = '--base' in sys.argv
-MARK = '/* garden_review_1:applied */'
+MARK = '<!-- garden_review_1:applied -->'      # an HTML comment: the template is HTML, so a /* */ marker would show as text
 
 def patch(rel, edits, mark=True):
     p = R / rel; s = p.read_text(encoding='utf-8')
@@ -50,8 +50,6 @@ patch('src/template.html', [
     # 4.5
     ("red = reacted against, green = from the commons.'", "red dashes = reacted against, green dash-dots = from the commons.'"),
     # 5.1
-    ("$('#hint').onclick = () => openPinned();",
-     "$('#hint').onclick = () => openPinned();\n{ const r = document.querySelector('.rail'), f = () => r.classList.toggle('end', r.scrollLeft + r.clientWidth >= r.scrollWidth - 2); r.addEventListener('scroll', f, {passive: true}); addEventListener('resize', f); f(); }      /* phone rail: fade the edge only while more buttons lie beyond it */"),
     ("aside .brief{margin-top:10px}",
      "aside .brief{margin-top:10px}\naside .hearfirst{margin:12px 0 2px;font-size:14px;line-height:1.45} aside .hearfirst small{display:block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1px} aside .hearfirst a{color:var(--goldhi);text-decoration:none;border-bottom:1px solid #5d5546} aside .hearfirst a:hover{border-color:var(--gold)} aside .hearfirst .by{display:block;color:var(--muted);font-size:12.5px}"),
     # 4.4
@@ -63,8 +61,9 @@ patch('src/template.html', [
     ("T.forEach((id, i) => { if (i) el('span', 'tsep', box, '›'); const c = el('button', 'tc' + (id === fresh ? ' new' : ''), box); el('em', '', c, String(i + 1)); c.append(N[id].t); c.title = 'Pin this lantern';\n    if (!shared) { const x = el('i', '', c, '×'); x.title = 'Take it out of the trail'; x.setAttribute('role', 'button'); x.setAttribute('aria-label', 'Take ' + N[id].t + ' out of the trail'); x.onclick = ev => { ev.stopPropagation(); trail = trail.filter(j => j !== id); saveTrail(); }; }",
      "T.forEach((id, i) => { if (i) el('span', 'tsep', box, '›'); const cw = el('span', 'tcw' + (id === fresh ? ' new' : '') + (shared ? ' shared' : ''), box), c = el('button', 'tc', cw); el('em', '', c, String(i + 1)); c.append(N[id].t); c.title = 'Pin this lantern';\n    if (!shared) { const x = el('button', 'tx', cw, '×'); x.type = 'button'; x.title = 'Take it out of the trail'; x.setAttribute('aria-label', 'Take ' + N[id].t + ' out of the trail'); x.onclick = ev => { ev.stopPropagation(); trail = trail.filter(j => j !== id); saveTrail(); }; }"),
     # 1.5
+    (":root{--rail:0px;--gut:0px;--top:50px;--bar:58px}", ":root{--rail:0px;--gut:0px;--top:50px;--bar:90px}"),
     (".rail button{width:auto;min-width:0;padding:8px 0 6px;font-size:15px;flex:1 1 0} .rail button small{font-size:7px;letter-spacing:.1px}",
-     ".rail button{width:auto;min-width:56px;padding:7px 4px 6px;font-size:15px;flex:1 0 auto} .rail button small{font-size:10px;letter-spacing:.2px;white-space:nowrap}\n  .rail{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)} .rail.end{-webkit-mask-image:none;mask-image:none}"),
+     ".rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-content:center;overflow:visible} .rail button{box-sizing:border-box;width:auto;min-width:0;height:44px;gap:2px;padding:4px 0 3px;font-size:15px} .rail button small{font-size:10px;letter-spacing:.2px;white-space:nowrap}      /* two rows of six: every tool on screen, labels readable (review 1.5) */"),
     (".top .t{font-size:10.5px;letter-spacing:1.6px;white-space:normal;width:84px;line-height:1.2}",
      ".top .t{font-size:11.5px;letter-spacing:1.2px;white-space:normal;width:92px;line-height:1.2}"),
 ])
