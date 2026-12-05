@@ -24,7 +24,7 @@ async def main():
                 if W < 700:
                     ov = await pg.evaluate("() => { const r = document.querySelector('.rail'); return r.scrollWidth - r.clientWidth; }")
                     if ov > 2: E(f'phone bar overflows by {ov}px')
-                    cl = await pg.evaluate("() => { const L = [...document.querySelectorAll('.rail button')].filter(b => b.offsetParent).map(b => b.querySelector('small').getBoundingClientRect()); let n = 0; for (let i = 1; i < L.length; i++) if (L[i].left < L[i - 1].right + 1) n++; return n; }")
+                    cl = await pg.evaluate("() => { const L = [...document.querySelectorAll('.rail button')].filter(b => b.offsetParent).map(b => b.querySelector('small').getBoundingClientRect()); let n = 0; for (let i = 1; i < L.length; i++) if (Math.abs(L[i].top - L[i - 1].top) < 2 && L[i].left < L[i - 1].right + 1) n++; return n; }")
                     if cl: E(f'{cl} phone bar labels touch')
                     await pg.screenshot(path=shots + f'bar_{W}.png', clip={'x': 0, 'y': vw[1] - 70, 'width': W, 'height': 70})
                 # empty state

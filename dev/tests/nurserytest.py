@@ -19,7 +19,8 @@ REPO = REPO
 # compare only what the Nursery's code changes, not later data additions (works, composers, stars). 29 Nov 2026.
 import hashlib
 _dh = hashlib.sha256(open(REPO + '/gx_data.js', 'rb').read()).hexdigest()[:12]
-BASE = f'/tmp/nzbase-{_dh}-5'
+_ph = hashlib.sha256(open(REPO + '/dev/patches/garden_review_1.py', 'rb').read()).hexdigest()[:8]      # rebuild the base whenever a replayed patch changes
+BASE = f'/tmp/nzbase-{_dh}-{_ph}-5'
 if not os.path.isfile(BASE + '/.built'):      # marker written only after a successful base build
     subprocess.run(f'rm -rf {BASE}', shell=True); os.makedirs(BASE, exist_ok=True)
     subprocess.run(f'git -C {REPO} archive c288402 | tar -x -C {BASE}', shell=True, check=True)
