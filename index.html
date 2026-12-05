@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06 · build 2cba9ae"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06 · build ecd15ac"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Garden of Earthly Sounds · 2D map</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf)}
@@ -3149,14 +3149,15 @@ const HOME = /github\.io$|^localhost$|^127\./.test(location.hostname) ? location
 function hashOf() { const P = [], pan = document.body.classList.contains('pan');
   if (NZS) P.push(nzHash()); else if (tkey) P.push((pan ? 'v=' : 'vp=') + tkey); else if (ekey) P.push((pan ? 'e=' : 'ep=') + ekey); else if (sel && pan) P.push('l=' + sel); else if (spot) P.push('p=' + spot);
   if (lens.on.size) P.push('lens=' + [...lens.on].join(',')); if (lens.n) P.push('n=' + encodeURIComponent(lens.n)); return P.join('&'); }
-var lastHash = null, lastPlace = null, PL = [], curGi = 0;      /* var, not let: choose() may sync before this line has run */
+var lastHash = null, lastPlace = null, PL = [], curGi = history.state && typeof history.state.gi === 'number' ? history.state.gi : 0, inPop = false, stamp = null;      /* var, not let: choose() may sync before this line has run */
 function placeOf(h) { const f = (h || '').split('&')[0]; if (!f || /^(lens|n|trail)=/.test(f)) return ''; if (/^(p|vp|ep)=/.test(f)) return 'explore';
   return f.startsWith('nursery=') ? h.split('&').filter(x => /^(nursery|stage|ch)=/.test(x)).join('&') : f; }
 function placeName(pl) { const [k, v] = (pl || '').split('='); if (k === 'l' && N[v]) return N[v].t; if (k === 'v' && VOICES[v]) return VOICES[v].name; if (k === 'e' && EVENTS[v]) return EVENTS[v].t; return ''; }
 function isCard(pl) { return /^(l|v|e)=/.test(pl || ''); }
-function histI() { return history.state && typeof history.state.gi === 'number' ? history.state.gi : 0; }
-function syncHash() { const h = hashOf(); if (h === lastHash) return; const pl = placeOf(h), push = lastHash != null && pl !== lastPlace && (!!pl || isCard(lastPlace));      /* a new place is a step; pins, lenses and the clean Garden replace, but never replace a card */
-  lastHash = h; lastPlace = pl; let i = histI(); if (push) { i++; PL.length = i; } PL[i] = pl; curGi = i;
+function histI() { return history.state && typeof history.state.gi === 'number' ? history.state.gi : null; }
+function syncHash() { if (inPop || (lastHash != null && location.hash.replace(/^#/, '') !== lastHash)) return;      /* inside Back/Forward, or the address changed and popstate has not handled it yet: never write over it */
+  const h = hashOf(); if (h === lastHash && stamp == null) return; const pl = placeOf(h), push = lastHash != null && pl !== lastPlace && (!!pl || isCard(lastPlace));      /* a new place is a step; pins, lenses and the clean Garden replace, but never replace a card */
+  lastHash = h; lastPlace = pl; let i = curGi; if (push) { i++; PL.length = i; } PL[i] = pl; curGi = i; stamp = null;
   try { history[push ? 'pushState' : 'replaceState']({gi: i}, '', h ? '#' + h : location.pathname + location.search); } catch (err) {} backUI(); }
 setInterval(syncHash, 400);
 function linkFor(extra) { const h = [hashOf(), extra].filter(Boolean).join('&'); return HOME + (h ? '#' + h : ''); }
@@ -3190,13 +3191,13 @@ function readHash(h) {
 addEventListener('hashchange', () => { if (location.hash.replace(/^#/, '') !== lastHash) readHash(location.hash); });
 /* ---------- Back steps back (6 Dec 2026) ---------- */
 function goPlace(h) { const pl = placeOf(h); if (NZS && !pl.startsWith('nursery=')) nzEnd(false); if (walking || jpanel) endJourneyPanel();
-  if (!pl) { closePanel(); releasePin(); apply(); return; } readHash('#' + h); }
-addEventListener('popstate', () => { const h = location.hash.replace(/^#/, ''), fresh = !(history.state && typeof history.state.gi === 'number');      /* fresh: a link or typed address, not Back/Forward */
-  lastHash = h; lastPlace = placeOf(h); goPlace(h); lastHash = hashOf(); lastPlace = placeOf(lastHash);
-  const i = fresh ? curGi + 1 : histI(); if (fresh) PL.length = i; PL[i] = lastPlace; curGi = i; try { history.replaceState({gi: i}, '', location.href); } catch (err) {} backUI(); });
-function lastCard() { for (let j = histI() - 1; j >= 0; j--) if (isCard(PL[j]) && placeName(PL[j])) return PL[j]; return null; }
+  if (!pl) { closePanel(); releasePin(); apply(); } readHash('#' + h); }      /* readHash also applies lens, course and trail links */
+addEventListener('popstate', () => { const h = location.hash.replace(/^#/, ''), g = histI(), fresh = g == null;      /* fresh: a link or typed address, not Back/Forward; its entry is stamped by the next syncHash */
+  const i = fresh ? curGi + 1 : g; if (fresh) { PL.length = i; stamp = i; } curGi = i; lastHash = h; lastPlace = placeOf(h); PL[i] = lastPlace;
+  inPop = true; try { goPlace(h); } finally { inPop = false; } PL[i] = placeOf(hashOf()); backUI(); });
+function lastCard() { for (let j = curGi - 1; j >= 0; j--) if (isCard(PL[j]) && placeName(PL[j])) return PL[j]; return null; }
 function openPlace(pl) { const [k, v] = pl.split('='); if (k === 'l') choose(v, true); else if (k === 'v') showThread(v); else if (k === 'e') showEvent(v); }
-function backUI() { const pan = document.body.classList.contains('pan'), i = histI();
+function backUI() { const pan = document.body.classList.contains('pan'), i = curGi;
   panel.querySelectorAll('.cback').forEach(x => x.remove());
   if (pan && !NZS && isCard(PL[i]) && i > 0 && isCard(PL[i - 1]) && PL[i - 1] !== PL[i] && placeName(PL[i - 1])) { const b = el('button', 'cback', null, '‹ ' + placeName(PL[i - 1])); b.type = 'button'; b.title = 'Back to the card you came from'; b.onclick = () => history.back();
     const at = [...panel.children].find(c => !c.classList.contains('cact') && !c.classList.contains('x')); panel.insertBefore(b, at || null); }
