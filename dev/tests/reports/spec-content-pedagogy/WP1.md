@@ -12,7 +12,7 @@ Prove the register, the evidence standard and the division of work on a small, m
 | Lantern | Garden id | Works | Journey it serves | CJG today | Integration challenge it tests |
 |---|---|---|---|---|---|
 | Imitative motet | `motet` | 7 | 02 From One Voice to Many | Climb 2 Modal polyphony (species 1–5) | Transfer from foundational contrapuntal exercises to real historical repertoire |
-| Fugue | `fugue` | 6 | 02 From One Voice to Many | Climb 13 Imitation and fugue; Forms › Fugue | Whether the existing dedicated CJG functionality goes deep enough |
+| Fugue | `fugue` | 6 | 02 From One Voice to Many | Climb 13 Imitation and fugue (Forms › Fugue is only a pointer to it, CP-0058) | Whether the existing dedicated CJG functionality goes deep enough |
 | Chaconne & passacaglia | `groundbass` | 7 | 03 The Ground Beneath | no dedicated facility (CP-0007) | Building a pathway from existing facilities where no dedicated sequence exists |
 
 The slice also includes the works these journeys need from other lanterns (e.g. Dido's Lament under English opera), so the mapping is tested at work level. "Finding Home" waits for WP2.

@@ -31,17 +31,17 @@ Nothing in either app was changed. All figures come from scripts in `inventory/`
 A machine extract of every entry, with blank columns for the brief's 14 verification criteria, is in `inventory/repertoire-inventory.csv` (1,449 rows, ids R0001–R1449). It is an extract, not a verification: nothing in it has been checked. It goes to ChatGPT with WP1.
 
 ## 2. What the Composition Jungle Gym holds now (practical layer)
-Claude's inventory only. Review 1 marked every row "Can't tell" and accepted it provisionally for mapping. Counts of rooms and drills say nothing about learning depth. Equivalence between CJG levels and Seed/Shoot/Bloom isn't presumed. **The absence of a dedicated room doesn't mean the capability is absent:** the mapper looks for reusable components, not just named features.
+Claude's inventory only, corrected by the WP1 mapper on 6 Dec (two errors found: levels and the fugue form). Review 1 marked every row "Can't tell" and accepted it provisionally for mapping. Counts of rooms and drills say nothing about learning depth. Equivalence between CJG levels and Seed/Shoot/Bloom isn't presumed. **The absence of a dedicated room doesn't mean the capability is absent:** the mapper looks for reusable components, not just named features.
 
 | Area | What exists (0.50) |
 |---|---|
 | Rooms | seed, keys, voice, climbs, forms, analysis, ear, gym, oracle |
 | Climbs (13) | Drones and modes; Modal polyphony (Fux species 1–5, three voices); Tonal architecture; I–IV–V; Four-chord loop; Cycle of 5ths; Secondary dominants; Borrowed and chromatic chords; ii–V–I; Tritone substitution; Reharmonisation; Beyond function; Imitation and fugue |
-| Forms (11) | Phrase/period/sentence; 12-bar, jazz and minor blues; Rhythm changes; Rag; Rondo; Theme and variations; Sonata form; Sonata-rondo; Fugue |
-| Analysis | 10 engraved scores (3 Bach chorales, Mozart K. 545 i, K. 331 theme and Var. III, Maple Leaf Rag, The Entertainer, Chopin Op. 28 Nos 7 and 20) with form and cadence layers; listening maps for any recording (saved to the journal) |
+| Forms | 10 live forms: Phrase/period/sentence; 12-bar, jazz and minor blues; Rhythm changes; Rag; Rondo; Theme and variations; Sonata form; Sonata-rondo. **Fugue is a pointer card to Climb 13, not a live form** (CP-0058; corrected 6 Dec) |
+| Analysis | Tabs include the **listening map** for any recording (saved to the journal) and 10 engraved scores (3 Bach chorales, Mozart K. 545 i, K. 331 theme and Var. III, Maple Leaf Rag, The Entertainer, Chopin Op. 28 Nos 7 and 20) with form and cadence layers; listening maps for any recording (saved to the journal) |
 | Ear Lab | 7 drills (movable do, Curwen hand signs) |
 | Journal | composer's journal, drafts saved in the learner's browser |
-| Levels | 6 (paired with Garden Seed 1–2, Shoot 3–4, Bloom 5–6; equivalence to be tested) |
+| Levels | **7** (corrected 6 Dec, CP-0057): First steps, Foundation, Developing, Intermediate, Senior, Advanced, Extension. The code pairs 1–2 with Stage 4 (Seed), 3–4 with Stage 5 (Shoot), 5–6 with Stage 6 (Bloom), 7 with Stage 6 Extension (no Garden equivalent). Equivalence of difficulty still to be tested. |
 | Deep links | room only (`#analysis`, `#ear`, `#gym` …), `#climbs/N`, `#forms/<key>`. No link can open a particular score, passage, exercise, drill or level (independent check in WP1 task 6). |
 | Garden references | footer ("a sister to The Garden…") and one teacher note in Climb 1; no link to a lantern |
 
