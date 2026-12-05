@@ -6,9 +6,9 @@ How it works:
 - **Justin** pastes the reply into Claude and says "ChatGPT review".
 - **Claude** saves it as `REVIEW-n-chatgpt.md`, checks every finding against the code and sources, writes `REVIEW-n-register.md`, updates `LOG.md` and this queue, and pushes.
 
-Specs live on the branch named in each row until Justin says "push".
+Specs live on the branch named in each row (`main` once Justin says "push docs").
 
 | Item | Folder | Branch | Status | Next |
 |---|---|---|---|---|
-| Encounters + Encounters lens | `dev/tests/reports/spec-encounters/` | `encounters` | Review 1 done (5 Dec); Claude's register written | **WAITING FOR JUSTIN**: approve the register → framework v3 → ChatGPT review 2 |
-| Whole Garden: function and efficacy | `dev/tests/reports/spec-garden-review/` | `encounters` | Brief and prompt written (6 Dec) | **WAITING FOR CHATGPT**: review 1, save as `REVIEW-1-chatgpt.md` |
+| Encounters + Encounters lens | `dev/tests/reports/spec-encounters/` | `main` | Review 1 done (5 Dec); Claude's register written | **WAITING FOR JUSTIN**: approve the register → framework v3 → ChatGPT review 2 |
+| Whole Garden: function and efficacy | `dev/tests/reports/spec-garden-review/` | `main` | Brief and prompt written (6 Dec) | **WAITING FOR CHATGPT**: review 1, save as `REVIEW-1-chatgpt.md` |
