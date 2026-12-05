@@ -8,7 +8,7 @@ Checks run so far: Claude self-check; one **independent check** by a separate ag
 |---|---|
 | 1 Register and recounts | Approved by Justin (D1–D6). Recounts at 0218cf2 confirmed all of ChatGPT's Part A figures and corrected Claude's elements count (CP-0045). |
 | 3 Workstream A | Prompt ready for ChatGPT (`PROMPT-FOR-CHATGPT-PART-B.md`); not started |
-| 4 Listening, explanations, questions | 11 rows (CP-0046–0056) + cross-cutting results; CP-0035 confirmed in code; CP-0045 closed with no change; CP-0003 closed with no change for the pilot (proposed); three sample question sets |
+| 4 Listening, explanations, questions | 11 rows (CP-0046–0056) + cross-cutting results; CP-0035 confirmed in code; CP-0045 proposed for closure with no change (awaiting ChatGPT); CP-0003 proposed Unresolved pending Justin's Flag 7 decision; three sample question sets |
 | 5 Recording checklist | 22 works × 14 criteria (286 assessed cells plus Justin's decision column): 1 Defect, 33 Not applicable, 252 Unresolved, each with a reason. **Nothing declared verified.** |
 | 6 Mapper | Three lanterns, all 14 fields; two corrections to Claude's own reconciliation (CP-0057 seven CJG levels; CP-0058 Forms › Fugue not live); a shared fugue-answer wording in both apps (CP-0059); CP-0007 narrowed further: ground bass has substantial reusable facilities (Gym loop with Andalusian and Pachelbel presets) |
 | 2 Link sweep | Not started; separate pass (needs the desktop app online) |
@@ -43,4 +43,4 @@ Measured wall time: about 10 minutes (08:52 to 09:03 Sydney, 6 Dec) for Claude's
 - Revisit after Part B returns.
 
 ## 7. Is the method adequate? (provisional answer)
-Yes for text, code and mapping, with the two schema additions in §3. Not yet shown for the musical and listening layers: that needs Part B, Justin's ten-link calibration (task 2) and at least one score inspection round.
+Yes for text, code and mapping, with the two schema additions in §4 and one independent check per batch (§3). Not yet shown for the musical and listening layers: that needs Part B, Justin's ten-link calibration (task 2) and at least one score inspection round.

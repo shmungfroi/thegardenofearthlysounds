@@ -1,4 +1,4 @@
-# Content and Pedagogy Review: reconciliation of the brief with both apps (v2.1)
+# Content and Pedagogy Review: reconciliation of the brief with both apps (v2.2)
 
 Date: 2026-12-06 (Sydney). Author: Claude (Opus 5.5).
 **Independent check:** ChatGPT Review 1 Part A, 6 Dec 2026 (`REVIEW-1-chatgpt.md`): "substantially sound … AGREE subject to amendments". v2 applies its corrections and v2.1 adds the WP1 task 1 recounts. Review 1 didn't inspect CJG 9a1892a itself, so §2 is still Claude's inventory and is accepted provisionally for mapping.
@@ -38,7 +38,7 @@ Claude's inventory only, corrected by the WP1 mapper on 6 Dec (two errors found:
 | Rooms | seed, keys, voice, climbs, forms, analysis, ear, gym, oracle |
 | Climbs (13) | Drones and modes; Modal polyphony (Fux species 1–5, three voices); Tonal architecture; I–IV–V; Four-chord loop; Cycle of 5ths; Secondary dominants; Borrowed and chromatic chords; ii–V–I; Tritone substitution; Reharmonisation; Beyond function; Imitation and fugue |
 | Forms | 10 live forms: Phrase/period/sentence; 12-bar, jazz and minor blues; Rhythm changes; Rag; Rondo; Theme and variations; Sonata form; Sonata-rondo. **Fugue is a pointer card to Climb 13, not a live form** (CP-0058; corrected 6 Dec) |
-| Analysis | Tabs include the **listening map** for any recording (saved to the journal) and 10 engraved scores (3 Bach chorales, Mozart K. 545 i, K. 331 theme and Var. III, Maple Leaf Rag, The Entertainer, Chopin Op. 28 Nos 7 and 20) with form and cadence layers; listening maps for any recording (saved to the journal) |
+| Analysis | Tabs include the **listening map** for any recording (saved to the journal) and 10 engraved scores (3 Bach chorales, Mozart K. 545 i, K. 331 theme and Var. III, Maple Leaf Rag, The Entertainer, Chopin Op. 28 Nos 7 and 20) with form and cadence layers. A second listening map is in Forms (sonata and rondo "Make"). |
 | Ear Lab | 7 drills (movable do, Curwen hand signs) |
 | Journal | composer's journal, drafts saved in the learner's browser |
 | Levels | **7** (corrected 6 Dec, CP-0057): First steps, Foundation, Developing, Intermediate, Senior, Advanced, Extension. The code pairs 1–2 with Stage 4 (Seed), 3–4 with Stage 5 (Shoot), 5–6 with Stage 6 (Bloom), 7 with Stage 6 Extension (no Garden equivalent). Equivalence of difficulty still to be tested. |
@@ -63,7 +63,7 @@ Review 1 agreed with all seven flags. Justin's decisions of 6 Dec are noted.
 2. **CJG links on hold.** Garden → CJG deep links are on hold "until the CJG is done". The brief approves *mapping* only. Any build needs Justin to lift the hold explicitly. **Still on hold.**
 3. **Batch C.** **Decided (D4, 6 Dec):** the content audit moves into this review, and Batch C keeps the technical assertions and the educational trial.
 4. **Syllabus jurisdiction.** The brief says no syllabus sets the limits. The question layer still runs on NSW examination machinery: `ATLAS.keywords` (NSW glossary verbs with stage numbers), the four-band answer ladder and the checklist. This is the root of W06 and W08 (see CP-0001). NSW conventions can stay useful without setting the underlying pedagogy.
-5. **Levels and the nine phases.** Seed/Shoot/Bloom (3) and CJG levels (6) measure *difficulty*. The nine phases (Encounter → Transfer) are *kinds of musical action*. They're two axes, not rival schemes, and every phase is open at every level (REGISTER §5 gives the worked example). The progression framework (deliverable 5) should say so explicitly.
+5. **Levels and the nine phases.** Seed/Shoot/Bloom (3) and CJG levels (7, the last an Extension level) measure *difficulty*. The nine phases (Encounter → Transfer) are *kinds of musical action*. They're two axes, not rival schemes, and every phase is open at every level (REGISTER §5 gives the worked example). The progression framework (deliverable 5) should say so explicitly.
 6. **Lanterns are forms and genres; several journeys cut across them.** "Finding Home" (tonality), "The Dance Through Time" (metre) and "Music and the Word" have no lantern of their own, so the connection mapper has to link at work and passage level. Example: the brief's ground-bass model uses Purcell's "When I am laid in earth", which the Garden files under English opera, not under Chaconne & passacaglia (whose Purcell is "Music for a while").
 7. **Listener questions.** Justin's rule (Nov 2026): things only checkable by ear are posed as research questions, not stated as facts. How far W02 extends this to listening guidance in general is his call. Review 1 warns that turning every explanatory listening statement into a question would be a pedagogical mistake.
 
