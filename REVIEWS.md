@@ -11,4 +11,4 @@ Specs live on the branch named in each row (`main` once Justin says "push docs")
 | Item | Folder | Branch | Status | Next |
 |---|---|---|---|---|
 | Encounters + Encounters lens | `dev/tests/reports/spec-encounters/` | `main` | Review 1 done (5 Dec); Claude's register written | **WAITING FOR JUSTIN**: approve the register → framework v3 → ChatGPT review 2 |
-| Whole Garden: function and efficacy | `dev/tests/reports/spec-garden-review/` | `main` | Brief and prompt written (6 Dec) | **WAITING FOR CHATGPT**: review 1, save as `REVIEW-1-chatgpt.md` |
+| Whole Garden: function and efficacy | `dev/tests/reports/spec-garden-review/` | `main` | Review 1 done (6 Dec); Claude's register written | **WAITING FOR JUSTIN**: approve `REVIEW-1-register.md` → Batch A fixes; screenshots for a visual review 2 |
