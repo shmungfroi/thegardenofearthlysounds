@@ -39,7 +39,7 @@ else:
         "  if (!pl) { closePanel(); releasePin(); apply(); } readHash('#' + h); }      /* readHash also applies lens, course and trail links */\n"
         "addEventListener('popstate', () => { const h = location.hash.replace(/^#/, ''), g = histI(), fresh = g == null;      /* fresh: a link or typed address, not Back/Forward; its entry is stamped by the next syncHash */\n"
         "  const i = fresh ? curGi + 1 : g; if (fresh) { PL.length = i; stamp = i; } curGi = i; lastHash = h; lastPlace = placeOf(h); PL[i] = lastPlace;\n"
-        "  inPop = true; try { goPlace(h); } finally { inPop = false; } PL[i] = placeOf(hashOf()); backUI(); });\n"
+        "  inPop = true; try { if (fresh) readHash('#' + h); else goPlace(h); } finally { inPop = false; }      /* a link behaves as it always has; only Back/Forward clear what is open */ PL[i] = placeOf(hashOf()); backUI(); });\n"
         "function lastCard() { for (let j = curGi - 1; j >= 0; j--) if (isCard(PL[j]) && placeName(PL[j])) return PL[j]; return null; }\n"
         "function openPlace(pl) { const [k, v] = pl.split('='); if (k === 'l') choose(v, true); else if (k === 'v') showThread(v); else if (k === 'e') showEvent(v); }\n"
         "function backUI() { const pan = document.body.classList.contains('pan'), i = curGi;\n"
