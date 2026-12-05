@@ -12,3 +12,4 @@ Specs live on the branch named in each row (`main` once Justin says "push docs")
 |---|---|---|---|---|
 | Encounters + Encounters lens | `dev/tests/reports/spec-encounters/` | `main` | Review 1 done (5 Dec); Claude's register written | **WAITING FOR JUSTIN**: approve the register → framework v3 → ChatGPT review 2 |
 | Whole Garden: function and efficacy | `dev/tests/reports/spec-garden-review/` | `main` | Review 1 done; fixes live 2026.12.06; Back live 2026.12.06.2 | **WAITING FOR JUSTIN**: six screenshots for a visual review 2 (optional); Batch C at his discretion |
+| Content and Pedagogy Review (Garden × Jungle Gym) | `dev/tests/reports/spec-content-pedagogy/` | `content-pedagogy-review` | Brief approved (scope only) 6 Dec; Claude's reconciliation, draft register and WP1 written | **WAITING FOR JUSTIN** (WP1 decisions 1–6) and **WAITING FOR CHATGPT** (review 1, Part A) |
