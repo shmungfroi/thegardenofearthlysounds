@@ -1,0 +1,38 @@
+# WP1 task 7: calibration report (INTERIM: Claude's half of the pilot)
+
+Date: 2026-12-06. Author: Claude (Opus 5.5). Status: **interim**. It will be completed when ChatGPT's Part B (task 3 and its checks of tasks 4–6) and Justin's listening checks come back.
+Checks run so far: Claude self-check; one **independent check** by a separate agent (Fable) that didn't write the work (`CHECK-1-independent.md`). Not yet run: ChatGPT's check, the task 2 link sweep, any listening, any score inspection.
+
+## 1. What was done
+| Task | Result |
+|---|---|
+| 1 Register and recounts | Approved by Justin (D1–D6). Recounts at 0218cf2 confirmed all of ChatGPT's Part A figures and corrected Claude's elements count (CP-0045). |
+| 3 Workstream A | Prompt ready for ChatGPT (`PROMPT-FOR-CHATGPT-PART-B.md`); not started |
+| 4 Listening, explanations, questions | 11 rows (CP-0046–0056) + cross-cutting results; CP-0035 confirmed in code; CP-0045 closed with no change; CP-0003 closed with no change for the pilot (proposed); three sample question sets |
+| 5 Recording checklist | 22 works × 14 criteria: 1 Defect, 13 Gaps, 33 Not applicable, everything else Unresolved with a reason. **Nothing declared verified.** |
+| 6 Mapper | Three lanterns, all 14 fields; two corrections to Claude's own reconciliation (CP-0057 seven CJG levels; CP-0058 Forms › Fugue not live); CP-0007 narrowed further: ground bass has substantial reusable facilities (Gym loop with Andalusian and Pachelbel presets) |
+| 2 Link sweep | Not started; separate pass (needs the desktop app online) |
+
+## 2. What counted as evidence, and what didn't
+- **Counted:** field text at a pinned commit; code at a pinned commit (`card.js` line numbers, CJG `applyRoute`, `FORMS`, `LVN`, `CLRANGE`); script output; one dated web source.
+- **Didn't count, and was sent on instead:** Claude's own musical knowledge. Five musical claims looked doubtful (the fugal answer "a fifth higher", the Handel subject, the "four-note" lament, the Ariadne prelude, Bach's Chaconne as a ground). Each became *Unverified* with a method named (score inspection or listening), not a Defect.
+- **The bottleneck is clear:** 173 of 264 checklist cells (66 %) are Unresolved because they need the link sweep, a person listening, or a score opened. Text and code inspection alone can't move a recording past "Row and URL present".
+
+## 3. What the schema and the mapper missed
+1. **Claims inside a field.** One `elx` paragraph holds 3–5 separately checkable claims. The register has one row per finding, so rows CP-0048 and CP-0055 had to list claims inside the Finding cell. **Proposal:** a small `claims` table (claim id, lantern, field, sentence, method, verdict) that the register points to. Otherwise the full Phase 2 would need ~2,000 claim rows in the main register.
+2. **"To do" methods.** The Method column records how evidence *was* obtained. Several rows need to say how it *will* be (score inspection, listening). **Proposal:** allow "to do: <method>", as used in task 4.
+3. **Checklist granularity.** The 14 criteria work, but "musical_evidence" and "analysis_alignment" depend on whether the card makes a claim or asks a question about that work. Recording that dependency made 33 cells legitimately *Not applicable*. This should be the rule for the full run.
+4. **Mapper.** All 14 fields were fillable. *Prerequisites*, *level mismatch* (not in Review 1's list; added) and *verified gap* carried the most information. Reading facilities **by function** rather than by keyword reversed a finding (CP-0007).
+5. **Inventory errors surface during mapping.** Both CP-0057 and CP-0058 were found by the mapper, not the inventory. The CJG inventory (RECONCILIATION §2) should be treated as Unverified until each line has been mapped once.
+
+## 4. Time (Claude's side)
+Measured wall time: about 10 minutes (08:52 to 09:03 Sydney, 6 Dec) for tasks 1, 4, 5 and 6 on three lanterns, including the recounts and the CJG reading. Claude's text and code work is not the constraint. Checking, scores and listening are.
+
+## 5. Estimate for Phase 2 (provisional)
+- **Claude:** text, code and mapping work runs at minutes per lantern. Batch it by journey (10–15 lanterns), with one independent check per batch as the build method requires. The checks, not the drafting, set the pace.
+- **Justin:** the listening and permission cells can't be delegated. At the pilot's rate (each work has ~3 ear-only cells), the full repertoire is ~4,300 cells. **Recommendation for WP2 decisions:** sample core-starred works first (466), and use listener questions for the rest.
+- **ChatGPT:** Workstream A per batch, as in Part B.
+- Revisit after Part B returns.
+
+## 6. Is the method adequate? (provisional answer)
+Yes for text, code and mapping, with the two schema additions in §3. Not yet shown for the musical and listening layers: that needs Part B, Justin's ten-link calibration (task 2) and at least one score inspection round.
