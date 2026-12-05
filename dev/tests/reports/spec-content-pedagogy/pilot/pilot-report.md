@@ -1,17 +1,17 @@
 # WP1 task 7: calibration report (INTERIM: Claude's half of the pilot)
 
 Date: 2026-12-06. Author: Claude (Opus 5.5). Status: **interim**. It will be completed when ChatGPT's Part B (task 3 and its checks of tasks 4–6) and Justin's listening checks come back.
-Checks run so far: Claude self-check; one **independent check** by a separate agent (Fable) that didn't write the work (`CHECK-1-independent.md`). Not yet run: ChatGPT's check, the task 2 link sweep, any listening, any score inspection.
+Checks run so far: Claude self-check; one **independent check** by a separate agent (Fable) that didn't write the work (`CHECK-1-independent.md`). Not yet run: ChatGPT's check (sent as R007), any listening, any score inspection. The task 2 link sweep ran on 6 Dec (§8).
 
 ## 1. What was done
 | Task | Result |
 |---|---|
 | 1 Register and recounts | Approved by Justin (D1–D6). Recounts at 0218cf2 confirmed all of ChatGPT's Part A figures and corrected Claude's elements count (CP-0045). |
-| 3 Workstream A | Prompt ready for ChatGPT (`PROMPT-FOR-CHATGPT-PART-B.md`); not started |
+| 3 Workstream A | Sent to ChatGPT as relay R007 (6 Dec); awaiting reply |
 | 4 Listening, explanations, questions | 11 rows (CP-0046–0056) + cross-cutting results; CP-0035 confirmed in code; CP-0045 proposed for closure with no change (awaiting ChatGPT); CP-0003 proposed Unresolved pending Justin's Flag 7 decision; three sample question sets |
 | 5 Recording checklist | 22 works × 14 criteria (286 assessed cells plus Justin's decision column): 1 Defect, 33 Not applicable, 252 Unresolved, each with a reason. **Nothing declared verified.** |
 | 6 Mapper | Three lanterns, all 14 fields; two corrections to Claude's own reconciliation (CP-0057 seven CJG levels; CP-0058 Forms › Fugue not live); a shared fugue-answer wording in both apps (CP-0059); CP-0007 narrowed further: ground bass has substantial reusable facilities (Gym loop with Andalusian and Pachelbel presets) |
-| 2 Link sweep | Not started; separate pass (needs the desktop app online) |
+| 2 Link sweep | **Done 6 Dec**: 2,203 of 2,205 links resolve; 1 broken, 1 bot check, 45 restricted (§8). Justin's ten-link spot-check open. |
 
 ## 2. What counted as evidence, and what didn't
 - **Counted:** field text at a pinned commit; code at a pinned commit (`card.js` line numbers, CJG `applyRoute`, `FORMS`, `LVN`, `CLRANGE`); script output; one dated web source.
@@ -44,3 +44,10 @@ Measured wall time: about 10 minutes (08:52 to 09:03 Sydney, 6 Dec) for Claude's
 
 ## 7. Is the method adequate? (provisional answer)
 Yes for text, code and mapping, with the two schema additions in §4 and one independent check per batch (§3). Not yet shown for the musical and listening layers: that needs Part B, Justin's ten-link calibration (task 2) and at least one score inspection round.
+
+## 8. Task 2: what the link sweep showed (6 Dec; `inventory/LINK-SWEEP.md`)
+- **Speed.** All 2,205 links were checked in about 25 minutes from the built-in browser, using each site's own API (YouTube oEmbed, the IMSLP MediaWiki API) rather than opening pages. A full re-sweep is cheap enough to run before every release.
+- **Ceiling.** The machine sweep tops out at "Metadata retrieved". It moved the pilot's 22 works no further on identity or content: those cells stay Unresolved until someone listens or opens a score. This confirms §2: **listening and score inspection set the pace of Phase 2**.
+- **Link health is good.** One broken link (CP-0060). One bot check that wasn't bypassed (CP-0061). 45 restricted, as expected for Australian works in copyright (CP-0063 covers the six recordings that land on store pages).
+- **Missing scores are a bigger job than broken ones.** Of 604, about 176 pre-1900 works probably have a public-domain score somewhere. A search found IMSLP candidates for 24, and a person still has to confirm each (CP-0064).
+- **Schema.** The seven verification categories worked as written. One addition helps: an "embedding off" note (8 links). It's harmless while the Garden links out.
