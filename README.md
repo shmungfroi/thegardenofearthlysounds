@@ -8,7 +8,7 @@ Eight **spires** (families of music) grow from **the commons**: folk song, dance
 - **Move:** drag, scroll or pinch.
 - **Levels:** step Garden › Spire › Storey › Lantern with **+** and **−**, the ladder or the breadcrumb.
 - **Keys:** the arrow keys move to the next spire or storey; `/` searches.
-- **Search:** find a lantern, see its whole web of links, then click it to open its card.
+- **Search:** find a lantern, composer, work, event, route, dance or glossary term; choosing a result opens it straight away (a lantern's card, with its web lit).
 
 ## Build
 Requirements: Python 3 with Pillow, and Node.

@@ -19,14 +19,15 @@ REPO = REPO
 # compare only what the Nursery's code changes, not later data additions (works, composers, stars). 29 Nov 2026.
 import hashlib
 _dh = hashlib.sha256(open(REPO + '/gx_data.js', 'rb').read()).hexdigest()[:12]
-BASE = f'/tmp/nzbase-{_dh}-4'
+BASE = f'/tmp/nzbase-{_dh}-5'
 if not os.path.isfile(BASE + '/.built'):      # marker written only after a successful base build
     subprocess.run(f'rm -rf {BASE}', shell=True); os.makedirs(BASE, exist_ok=True)
     subprocess.run(f'git -C {REPO} archive c288402 | tar -x -C {BASE}', shell=True, check=True)
     # replay the non-Nursery patches made after c288402, so only the Nursery's own changes differ
     subprocess.run(f'cp {REPO}/gx_data.js {BASE}/gx_data.js', shell=True, check=True)
-    for patch in ('later_links.py', 'review_corrections.py', 'review_corrections_2.py'):
-        subprocess.run(f'mkdir -p {BASE}/dev/patches && cp {REPO}/dev/patches/{patch} {BASE}/dev/patches/ && python3 {BASE}/dev/patches/{patch}', shell=True, check=True, stdout=subprocess.DEVNULL)
+    for patch in ('later_links.py', 'review_corrections.py', 'review_corrections_2.py', 'garden_review_1.py --base'):
+        f = patch.split()[0]
+        subprocess.run(f'mkdir -p {BASE}/dev/patches && cp {REPO}/dev/patches/{f} {BASE}/dev/patches/ && python3 {BASE}/dev/patches/{patch}', shell=True, check=True, stdout=subprocess.DEVNULL)
     subprocess.run(f'cd {BASE} && sh build.sh', shell=True, check=True, stdout=subprocess.DEVNULL)
     open(BASE + '/.built', 'w').write('ok')
 SRV = [subprocess.Popen(['python3', SERVE, port, d], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for port, d in (('8971', REPO), ('8972', BASE))]

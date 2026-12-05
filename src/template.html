@@ -112,6 +112,7 @@ aside .cnotice,aside .pnotice{font-size:13px;background:#24120f;border:1px solid
 aside .voice{margin:12px 0;padding:6px 14px;border-left:2px solid var(--green);font-style:italic}
 aside .voice cite{display:block;font-style:normal;font-size:12px;color:var(--muted)}
 aside .brief{margin-top:10px}
+aside .hearfirst{margin:12px 0 2px;font-size:14px;line-height:1.45} aside .hearfirst small{display:block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1px} aside .hearfirst a{color:var(--goldhi);text-decoration:none;border-bottom:1px solid #5d5546} aside .hearfirst a:hover{border-color:var(--gold)} aside .hearfirst .by{display:block;color:var(--muted);font-size:12.5px}
 aside h3{font:400 17px "Poiret One",Outfit,sans-serif;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase;margin:24px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
 aside .plist{padding-left:20px} aside .plist li{margin-bottom:12px}
 aside .plist b{font-weight:500;color:var(--ivory)} aside .plist .core{color:var(--goldhi);font-style:normal}
@@ -252,9 +253,11 @@ aside .living{font-size:12px;color:var(--muted);margin-top:6px} aside .living a{
 #trail{position:absolute;left:calc(var(--rail) + var(--gut) + 12px);bottom:6px;display:none;align-items:center;gap:6px;z-index:5;max-width:calc(100vw - var(--rail) - var(--gut) - 220px);overflow-x:auto;scrollbar-width:thin;background:#0b0906d9;border:1px solid #3a3222;border-radius:16px;padding:3px 6px 3px 12px}
 body.pan #trail{max-width:calc(100vw - var(--rail) - var(--gut) - 640px)} body.trailing #trail{display:flex} body.trailing #foot{bottom:44px} #foot{transition:opacity .25s} body.pinned #foot{opacity:0;pointer-events:none}
 #trail .tl{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);white-space:nowrap;margin-right:4px}
-#trail .tc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12.5px;color:var(--ivory);border:1px solid #3a3222;border-radius:12px;padding:2px 4px 2px 8px}
-#trail .tc:hover{border-color:var(--gold)} #trail .tc em{font-style:normal;color:var(--gold);font-size:11px} #trail .tc.new{border-color:var(--goldhi);box-shadow:0 0 0 2px #f0d48a44}
-#trail .tc i{font-style:normal;color:var(--muted);padding:0 3px;border-radius:50%} #trail .tc i:hover{color:var(--goldhi)} #trail .tsep{color:#5a4f38}
+#trail .tcw{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #3a3222;border-radius:12px} #trail .tcw:hover{border-color:var(--gold)} #trail .tcw.new{border-color:var(--goldhi);box-shadow:0 0 0 2px #f0d48a44}
+#trail .tc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12.5px;color:var(--ivory);border-radius:12px;padding:2px 4px 2px 8px} #trail .tcw.shared .tc{padding-right:8px}
+#trail .tx{all:unset;cursor:pointer;color:var(--muted);font-size:12.5px;line-height:1;padding:3px 8px 3px 3px;border-radius:12px} #trail .tx:hover{color:var(--goldhi)} #trail .tx:focus-visible{outline:2px solid var(--goldhi);outline-offset:-1px}
+#trail .tc em{font-style:normal;color:var(--gold);font-size:11px}
+#trail .tsep{color:#5a4f38}
 #trail .tclr{all:unset;cursor:pointer;font-size:11.5px;color:var(--muted);white-space:nowrap;padding:2px 6px} #trail .tclr:hover{color:var(--ivory)}
 /* journeys */
 aside .cact{position:absolute;right:56px;top:14px;display:flex;gap:6px;z-index:2} aside .cact .share{position:static} aside > .k{padding-right:230px}
@@ -303,9 +306,10 @@ aside .share{all:unset;position:absolute;right:56px;top:14px;height:30px;padding
 @media (max-width:760px){
   :root{--rail:0px;--gut:0px;--top:50px;--bar:58px}
   .rail{top:auto;bottom:0;right:0;width:auto;height:var(--bar);padding:0 2px;display:flex;overflow-x:auto;border-right:0;border-top:1px solid var(--line);z-index:9;scrollbar-width:none}
-  .rail .logo{display:none} .rail button{width:auto;min-width:0;padding:8px 0 6px;font-size:15px;flex:1 1 0} .rail button small{font-size:7px;letter-spacing:.1px}
+  .rail .logo{display:none} .rail button{width:auto;min-width:56px;padding:7px 4px 6px;font-size:15px;flex:1 0 auto} .rail button small{font-size:10px;letter-spacing:.2px;white-space:nowrap}
+  .rail{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)} .rail.end{-webkit-mask-image:none;mask-image:none}
   body.trailing .ladder{bottom:calc(var(--bar) + 52px)}
-  .top{gap:8px;padding:0 8px} .top .t{font-size:10.5px;letter-spacing:1.6px;white-space:normal;width:84px;line-height:1.2} .crumbs{display:none}
+  .top{gap:8px;padding:0 8px} .top .t{font-size:11.5px;letter-spacing:1.2px;white-space:normal;width:92px;line-height:1.2} .crumbs{display:none}
   .search{flex:1;min-width:0} .search input{width:100%;font-size:16px}
   #res{position:fixed;left:6px;right:6px;top:calc(var(--top) + 2px);width:auto;max-height:calc(100dvh - var(--top) - var(--bar) - 12px)}
   #map{left:0;width:100vw;height:calc(100dvh - var(--top) - var(--bar))}
@@ -1151,8 +1155,9 @@ $('#zin').onclick = () => goLevel(level() + 1); $('#zout').onclick = () => { if 
 })();
 document.querySelectorAll('.rung').forEach(r => r.onclick = () => { if (+r.dataset.l === 4) return tkey && showThread(tkey); if (tkey) closePanel(); goLevel(+r.dataset.l); });
 $('#hint').onclick = () => openPinned();
+{ const r = document.querySelector('.rail'), f = () => r.classList.toggle('end', r.scrollLeft + r.clientWidth >= r.scrollWidth - 2); r.addEventListener('scroll', f, {passive: true}); addEventListener('resize', f); f(); }      /* phone rail: fade the edge only while more buttons lie beyond it */
 addEventListener('keydown', e => {
-  if (e.target.closest('input')) return; if (NZS && e.key.startsWith('Arrow') && e.target.closest('aside.nz-read')) return;
+  if (e.target.closest('input,textarea,select,[contenteditable]')) return; if (NZS && e.key.startsWith('Arrow') && e.target.closest('aside.nz-read')) return;
   if (e.key === '/') { e.preventDefault(); $('#q').focus(); return; }
   if (e.key === '+' || e.key === '=') return goLevel(level() + 1);
   if (e.key === '-' || e.key === '_') return $('#zout').click();
@@ -1193,9 +1198,9 @@ function travel(to) {      // follow a connection: with a card open, open the ne
 
 // Shift: hold to keep a web while you trace it, release to let go; tap to toggle the pin on or off
 let shiftAt = 0, shiftMade = false;
-addEventListener('keydown', e => { if (e.key !== 'Shift' || e.repeat || (e.target.closest && e.target.closest('input'))) return; shiftAt = performance.now(); shiftMade = false;
+addEventListener('keydown', e => { if (e.key !== 'Shift' || e.repeat || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return; shiftAt = performance.now(); shiftMade = false;
   if (!spot && !sel && !tkey && !ekey && !NZS && hoverId) { pin(hoverId); shiftMade = true; } });
-addEventListener('keyup', e => { if (e.key !== 'Shift' || !shiftAt || (e.target.closest && e.target.closest('input'))) return; const held = performance.now() - shiftAt > 280; shiftAt = 0;
+addEventListener('keyup', e => { if (e.key !== 'Shift' || !shiftAt || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return; const held = performance.now() - shiftAt > 280; shiftAt = 0;
   if (document.body.classList.contains('pan')) return;
   if (held) { if (shiftMade) releasePin(); }      // held: the pin lasts only as long as the key
   else if (!shiftMade && (spot || tkey || ekey)) releasePin(); });      // tapped: a quick press turns the pin on, the next quick press turns it off
@@ -1210,8 +1215,8 @@ function collect(id, how) { if (!N[id] || !LAY.nodes[id] || id === 'commons') re
 function drawTrail(fresh) {
   const box = $('#trail'), T = walking ? walking.j.stops.map(x => x.id) : (shared || trail); box.innerHTML = ''; gTrail.innerHTML = ''; box.classList.toggle('shared', !!shared); document.body.classList.toggle('trailing', T.length > 0); if (!T.length) return;
   el('span', 'tl', box, shared ? 'A shared trail' : 'Your trail'); if (!shared && task) { const tp = el('span', 'ttask', box, `Task · ${trail.length} of ${task.n}`); tp.title = task.t || 'Listening task'; if (trail.length >= task.n) tp.classList.add('done'); }
-  T.forEach((id, i) => { if (i) el('span', 'tsep', box, '›'); const c = el('button', 'tc' + (id === fresh ? ' new' : ''), box); el('em', '', c, String(i + 1)); c.append(N[id].t); c.title = 'Pin this lantern';
-    if (!shared) { const x = el('i', '', c, '×'); x.title = 'Take it out of the trail'; x.setAttribute('role', 'button'); x.setAttribute('aria-label', 'Take ' + N[id].t + ' out of the trail'); x.onclick = ev => { ev.stopPropagation(); trail = trail.filter(j => j !== id); saveTrail(); }; } c.onclick = () => { clearThread(); clearEvent(); pin(id); const p = LAY.nodes[id]; flyTo(Math.max(view.k, fitK * 2.2), p.x, p.y); };
+  T.forEach((id, i) => { if (i) el('span', 'tsep', box, '›'); const cw = el('span', 'tcw' + (id === fresh ? ' new' : '') + (shared ? ' shared' : ''), box), c = el('button', 'tc', cw); el('em', '', c, String(i + 1)); c.append(N[id].t); c.title = 'Pin this lantern';
+    if (!shared) { const x = el('button', 'tx', cw, '×'); x.type = 'button'; x.title = 'Take it out of the trail'; x.setAttribute('aria-label', 'Take ' + N[id].t + ' out of the trail'); x.onclick = ev => { ev.stopPropagation(); trail = trail.filter(j => j !== id); saveTrail(); }; } c.onclick = () => { clearThread(); clearEvent(); pin(id); const p = LAY.nodes[id]; flyTo(Math.max(view.k, fitK * 2.2), p.x, p.y); };
     if (id === fresh) setTimeout(() => c.scrollIntoView({block: 'nearest', inline: 'nearest'}), 0); });
   if (shared) { const keep = el('button', 'tsh', box, 'Keep as my trail'); keep.onclick = () => { trail = shared.slice(); shared = null; saveTrail(); toast('This trail is now yours, kept in this browser'); };
     const cl = el('button', 'tclr', box, 'Close'); cl.onclick = () => { shared = null; drawTrail(); }; }
@@ -1391,9 +1396,9 @@ function openSheet(kind, btn) {
   if (kind === 'az') { el('h3', '', sheet, 'EVERY LANTERN, A–Z'); D.nodes.filter(n => LAY.nodes[n.id]).sort((a, b) => a.t.localeCompare(b.t)).forEach(n => { const b = el('button', '', sheet, n.t); el('small', '', b, n.d || ''); b.onclick = () => { closeSheet(); choose(n.id, true); }; }); }
   if (kind === 'guide') { el('h3', '', sheet, 'HOW TO READ THE GARDEN');
     el('p', 'gscope', sheet, 'This garden maps Western art music and the music it absorbed. Other traditions are not branches of this tree, and they are not mapped here; where they met it, the garden marks the encounter.');
-    [['Storeys rise.', ' The ground is the year 800; the top is today. Each storey (period) is named on the left. A storey is a floor you stand on and look through: the period names and dates are conventions, not walls, and forms grow across them.'], ['The commons is the central spire.', ' Folk song, dance and work song: ground no one built, that everyone builds on. It stands at the seed because it was there first, not because it stayed simple: it grows through every storey to today, beside the written music it fed. Its roots reach every spire, and its green branches mark the lanterns it fed.'],
-     ['Spires are the families.', ' Each grows from a root in the ground and blooms where its oldest form begins. Inside, its minarets (genres) stand side by side.'], ['Lanterns are the forms.', ' A small gold point with its name. Click one to light its links and open its card.'],
-     ['Links:', ' solid gold = grew from, dotted gold = influenced, paired dots = a later influence (a younger form shaping an older one as it went on), red = reacted against, green = from the commons.'],
+    [['Storeys rise.', ' The ground is the year 800; the top is today. Each storey (period) is named on the left. A storey is a floor you stand on and look through: the period names and dates are conventions, not walls, and forms grow across them. Storeys are not drawn to one scale of years: each is as tall as the music it holds, so a crowded century takes more room than a quiet one. Read the dates on the left, not the distances.'], ['The commons is the central spire.', ' Folk song, dance and work song: ground no one built, that everyone builds on. It stands at the seed because it was there first, not because it stayed simple: it grows through every storey to today, beside the written music it fed. Its roots reach every spire, and its green branches mark the lanterns it fed.'],
+     ['Spires are the families.', ' Each grows from a root in the ground and blooms at its oldest lantern. Inside, its minarets (genres) stand side by side.'], ['Lanterns are the forms, genres and styles.', ' A small gold point with its name; its card says which kind it is. A lantern stands at the year at least two composers were working in it; the first experiments usually come a little earlier. Click one to light its links and open its card.'],
+     ['Links:', ' solid gold = grew from, dotted gold = influenced, paired dots = a later influence (a younger form shaping an older one as it went on), red dashes = reacted against, green dash-dots = from the commons.'],
      ['Pin, then open:', ' a click on the map pins a lantern’s web without moving the view; click it again, double-click, press Enter or use the pill to open its card. Choices from search and the sheets open the card straight away. Esc steps back: card, then pin, then the Garden.'],
      ['Trace:', ' hold Shift to keep a web while you move (tap Shift to pin or release). Run the pointer along any line to read the connection and light its far lantern; follow it to the end and that lantern joins your trail at the foot of the map. Shift-click a lantern to add it directly. Your trail stays in this browser.'],
      ['Journeys ⤳:', ' save your trail as a journey: name it, choose the work you listened to at each stop and add a short note. The journey shows how each stop connects to the last (or where you leapt). Walk it stop by stop, share it as a link, copy it as text, or open its sheet to print or save as PDF. Teachers and guides can set a listening task (a prompt, a number of stops, where to begin and end) and share its link; listeners begin it, collect their stops and send back their journey.'],
@@ -2338,3 +2343,4 @@ window.__map = {spot: () => spot, trail: () => trail, pin, travel, STAR, reachOf
 })();
 </script>
 </body></html>
+/* garden_review_1:applied */
