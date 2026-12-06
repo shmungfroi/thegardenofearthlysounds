@@ -1,7 +1,7 @@
 # Sonata: Follow the growth (1597 to 1740)
 
 **The Nursery**
-*This part of the Garden is still growing, and it grows with you.*
+*Listen, write what you hear and send it in: your work can grow into the Garden.*
 
 Label: ✓ Checked
 Sonata · Follow the growth · 1597 to 1740 · Stages 4, 5 and 6 · A root and three chapters
