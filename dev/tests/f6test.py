@@ -1,9 +1,13 @@
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
-import asyncio, subprocess, time
+from _check import want, check, gt, starts, has
+import asyncio, subprocess, time, json, re, zlib, base64
+def pack(o):      # the page's own link format: '1' + base64url(raw deflate(JSON)); see pack() in index.html
+    c = zlib.compressobj(9, zlib.DEFLATED, -15); z = c.compress(json.dumps(o, separators=(',', ':')).encode()) + c.flush()
+    return '1' + base64.urlsafe_b64encode(z).decode().rstrip('=')
 from playwright.async_api import async_playwright
 srv = subprocess.Popen(['python3',SERVE,'8916',REPO], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 O=SHOTS + '/f6'; U='http://localhost:8916/index.html'
-ST="JSON.stringify({hash:location.hash, spot:__map.spot(), tkey:__map.tkey(), pan:document.body.classList.contains('pan'), h1:document.body.classList.contains('pan')?(document.querySelector('#panel h1')||{}).textContent:'', lens:[...__map.lens.on], n:__map.lens.n, trail:[...document.querySelectorAll('#trail .tc')].map(c=>c.textContent.replace('×','')), tl:(document.querySelector('#trail .tl')||{}).textContent||'', traced:[...document.querySelectorAll('#map .fm.traced')].map(g=>g.dataset.id), say:document.getElementById('say').textContent.slice(0,90)})"
+ST="JSON.stringify({hash:location.hash, spot:__map.spot(), tkey:__map.tkey(), ev:__map.ekey(), jt:document.body.classList.contains('pan')?(document.querySelector('#panel .jr-jt')||{}).textContent||'':'', toast:getComputedStyle(document.getElementById('toast')).display!=='none'?document.getElementById('toast').textContent:'', pan:document.body.classList.contains('pan'), h1:document.body.classList.contains('pan')?(document.querySelector('#panel h1')||{}).textContent:'', lens:[...__map.lens.on], n:__map.lens.n, trail:[...document.querySelectorAll('#trail .tc')].map(c=>c.textContent.replace('×','')), tl:(document.querySelector('#trail .tl')||{}).textContent||'', traced:[...document.querySelectorAll('#map .fm.traced')].map(g=>g.dataset.id), say:document.getElementById('say').textContent.slice(0,90)})"
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME)
@@ -11,30 +15,68 @@ async def main():
         pg = await ctx.new_page(); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
         async def st(label, shot=None, page=None):
-            pp = page or pg; await pp.wait_for_timeout(700); print(label.ljust(26), await pp.evaluate(ST))
+            pp = page or pg; await pp.wait_for_timeout(700); s = json.loads(await pp.evaluate(ST)); print(label.ljust(26), json.dumps(s, ensure_ascii=False))
             if shot: await pp.screenshot(path=f'{O}/{shot}.png')
+            return s
+        clip = lambda: pg.evaluate('navigator.clipboard.readText()')
         # deep links
-        await pg.goto(U+'#l=fugue&lens=w'); await st('link l=fugue lens=w', 'd1_card_link')
-        await pg.click('#panel .share'); await pg.wait_for_timeout(300); print('clipboard:', await pg.evaluate('navigator.clipboard.readText()'))
-        await pg.goto('about:blank'); await pg.goto(U+'#p=opera'); await st('link p=opera')
-        await pg.keyboard.press(']'); await pg.wait_for_timeout(200); await pg.keyboard.press(']'); await st('] ] keyboard trace', 'd2_keytrace')
-        await pg.keyboard.press('Enter'); await st('Enter travels')
-        await pg.keyboard.press('Enter'); await st('Enter opens card')
-        await pg.goto('about:blank'); await pg.goto(U+'#v=c-tan-dun'); await st('link v=c-tan-dun')
-        await pg.goto('about:blank'); await pg.goto(U+'#n=r-t-quartet'); await st('link n=route')
-        await pg.goto('about:blank'); await pg.goto(U+'#trail=zarzuela,opera,quartet,fugue'); await st('link trail', 'd3_shared_trail')
-        await pg.click('#trail .tsh'); await st('keep as my trail')
-        await pg.click('#trail .tsh >> text=Share'); await pg.wait_for_timeout(300); print('trail link:', await pg.evaluate('navigator.clipboard.readText()'))
-        await pg.goto('about:blank'); await pg.goto(U+'#l=nonsense&lens=zz'); await st('bad link (ignored)')
+        await pg.goto(U+'#l=fugue&lens=w'); s = await st('link l=fugue lens=w', 'd1_card_link')
+        want(errs, '#l=fugue&lens=w', s, hash='#l=fugue&lens=w', pan=True, h1='Fugue', spot=None, tkey=None, ev=None, lens=['w'], n='')
+        await pg.click('#panel .share'); await pg.wait_for_timeout(300); s = await st('card ＋ Trail')
+        want(errs, 'card ＋ Trail adds the lantern to the trail', s, trail=['1Fugue'], tl='Your trail', pan=True)
+        await pg.click('#panel .share >> text=Share'); await pg.wait_for_timeout(300); c = await clip(); print('clipboard:', c)
+        check(errs, 'card Share copies the link to this card', c == U + '#l=fugue&lens=w', repr(c))
+        await pg.goto('about:blank'); await pg.goto(U+'#p=opera'); s = await st('link p=opera')
+        want(errs, '#p=opera', s, hash='#p=opera', spot='opera', pan=False, tkey=None, ev=None, lens=[], trail=['1Fugue'])
+        await pg.keyboard.press(']'); await pg.wait_for_timeout(200); await pg.keyboard.press(']'); s = await st('] ] keyboard trace', 'd2_keytrace')
+        want(errs, '] ] keyboard trace', s, spot='opera', pan=False, say=starts('2 of '))
+        check(errs, '] ] keyboard trace: one line traced, named in the announcement', len(s['traced']) == 1 and re.match(r'2 of \d+: Opera ', s['say']) is not None, repr((s['traced'], s['say'])))
+        to = s['traced'][0] if s['traced'] else None
+        await pg.keyboard.press('Enter'); s = await st('Enter travels')
+        want(errs, 'Enter travels along the traced line', s, spot=to, hash=f'#p={to}', pan=False, traced=[])
+        check(errs, 'Enter travels: the lantern joins the trail', len(s['trail']) == 2 and s['trail'][0] == '1Fugue', repr(s['trail']))
+        await pg.keyboard.press('Enter'); s = await st('Enter opens card')
+        want(errs, 'Enter opens the pinned card', s, pan=True, hash=f'#l={to}', spot=None); check(errs, 'Enter opens card: its title', bool(s['h1']) and s['trail'][1].endswith(s['h1']), repr((s['h1'], s['trail'])))
+        await pg.goto('about:blank'); await pg.goto(U+'#v=c-tan-dun'); s = await st('link v=c-tan-dun')
+        want(errs, '#v=c-tan-dun', s, hash='#v=c-tan-dun', tkey='c-tan-dun', pan=True, h1='Tan Dun', spot=None, ev=None)
+        await pg.goto('about:blank'); await pg.goto(U+'#vp=c-tan-dun'); s = await st('link vp=c-tan-dun')
+        want(errs, '#vp=c-tan-dun', s, hash='#vp=c-tan-dun', tkey='c-tan-dun', pan=False, spot=None, ev=None)
+        await pg.goto('about:blank'); await pg.goto(U+'#e=petrucci'); s = await st('link e=petrucci')
+        want(errs, '#e=petrucci', s, hash='#e=petrucci', ev='petrucci', pan=True, h1='Petrucci prints polyphony', tkey=None, spot=None)
+        await pg.goto('about:blank'); await pg.goto(U+'#ep=petrucci'); s = await st('link ep=petrucci')
+        want(errs, '#ep=petrucci', s, hash='#ep=petrucci', ev='petrucci', pan=False, tkey=None, spot=None)
+        await pg.goto('about:blank'); await pg.goto(U+'#n=r-t-quartet'); s = await st('link n=route')
+        want(errs, '#n=r-t-quartet', s, hash='#n=r-t-quartet', n='r-t-quartet', pan=False, spot=None, tkey=None)
+        await pg.goto('about:blank'); await pg.goto(U+'#lens=w,a'); s = await st('link lens=w,a')
+        want(errs, '#lens=w,a', s, lens=['w', 'a'], pan=False, spot=None)
+        await pg.goto('about:blank'); await pg.goto(U+'#trail=zarzuela,opera,quartet,fugue'); s = await st('link trail', 'd3_shared_trail')
+        want(errs, '#trail=', s, trail=['1Zarzuela', '2Opera', '3String quartet', '4Fugue'], tl='A shared trail', pan=False, spot=None)
+        await pg.click('#trail .tsh'); s = await st('keep as my trail')
+        want(errs, 'keep as my trail', s, trail=['1Zarzuela', '2Opera', '3String quartet', '4Fugue'], tl='Your trail')
+        await pg.click('#trail .tsh >> text=Share'); await pg.wait_for_timeout(300); c = await clip(); print('trail link:', c)
+        check(errs, 'trail Share copies the trail link', c == U + '#trail=zarzuela,opera,quartet,fugue', repr(c))
+        jl = pack({'v': 1, 't': 'A deep-link walk', 'b': '', 'd': '6 December 2026', 'k': 0, 's': [['fugue', 'pick', '', -1, ''], ['canzona', 'trace', 'fugue', -1, '']]})
+        await pg.goto('about:blank'); await pg.goto(U+'#j='+jl); s = await st('link j= (journey)')
+        want(errs, '#j= opens the shared journey at its first stop', s, pan=True, jt='A deep-link walk', trail=['1Fugue', '2Canzona & early sonata'], say=starts('Stop 1 of 2: Fugue'))
+        tl_ = pack({'t': 'Deep-link task', 'p': 'Listen for imitation.', 'n': 4, 's': 'fugue', 'e': '', 'r': 0})
+        await pg.goto('about:blank'); await pg.goto(U+'#task='+tl_); s = await st('link task= (task)')
+        want(errs, '#task= opens the listening task', s, pan=True, jt='Deep-link task', trail=['1Zarzuela', '2Opera', '3String quartet', '4Fugue'])
+        await pg.goto('about:blank'); await pg.goto(U+'#j=1garbage'); s = await st('bad journey link')
+        want(errs, 'bad #j= link: a message, nothing opens', s, pan=False, toast='That journey link could not be read')
+        await pg.goto('about:blank'); await pg.goto(U+'#l=nonsense&lens=zz'); s = await st('bad link (ignored)')
+        want(errs, 'bad link is ignored', s, hash='', pan=False, spot=None, tkey=None, ev=None, lens=[], n='', trail=['1Zarzuela', '2Opera', '3String quartet', '4Fugue'])
         # phone
         m = await b.new_context(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True, device_scale_factor=2)
         mp = await m.new_page(); mp.on('pageerror', lambda e: errs.append('M '+str(e)))
         await mp.goto(U); await mp.wait_for_timeout(1500); await mp.screenshot(path=f'{O}/m1_garden.png')
         await mp.evaluate("(()=>{const q=__map.LAY.nodes.opera;__map.fitBox(q.x-25,q.y-40,q.x+25,q.y+40,5)})()"); await mp.wait_for_timeout(1200)
         xy = await mp.evaluate("(()=>{const r=document.querySelector('#map .fm[data-id=opera] circle').getBoundingClientRect();return [r.left+r.width/2+6,r.top+r.height/2+5]})()")
-        await mp.touchscreen.tap(*xy); await st('tap near opera (pin)', 'm2_pinned', mp)
-        await mp.touchscreen.tap(*xy); await st('tap again (card)', 'm3_card', mp)
-        await mp.evaluate("document.querySelector('#panel .x').click()"); await st('close: back to pin', None, mp)
+        await mp.touchscreen.tap(*xy); s = await st('tap near opera (pin)', 'm2_pinned', mp)
+        want(errs, 'phone: tap near opera pins it', s, spot='opera', pan=False, hash='#p=opera')
+        await mp.touchscreen.tap(*xy); s = await st('tap again (card)', 'm3_card', mp)
+        want(errs, 'phone: tap again opens the card', s, pan=True, h1='Opera', hash='#l=opera', spot=None)
+        await mp.evaluate("document.querySelector('#panel .x').click()"); s = await st('close: back to pin', None, mp)
+        want(errs, 'phone: close returns to the pin', s, spot='opera', pan=False, hash='#p=opera')
         # hold then drag along a line
         path = await mp.evaluate("""(()=>{const here0=__map.spot();const ps=[...document.querySelectorAll('#map .lk')].filter(p=>p.dataset.a===here0||p.dataset.b===here0);const p=ps.find(p=>{const L=p.getTotalLength();const M0=p.getScreenCTM(),q=p.getPointAtLength(L*.6),x=M0.a*q.x+M0.c*q.y+M0.e,y=M0.b*q.x+M0.d*q.y+M0.f;return L>20&&x>10&&x<380&&y>60&&y<760})||ps[0];const L=p.getTotalLength(),M=p.getScreenCTM();const pts=[];for(let i=0;i<=24;i++){const q=p.getPointAtLength(L*i/24);pts.push([M.a*q.x+M.c*q.y+M.e,M.b*q.x+M.d*q.y+M.f])}const here=__map.spot();return {to:p.dataset.a===here?p.dataset.b:p.dataset.a,pts,start:p.dataset.a===here}})()""")
         pts = path['pts'] if path['start'] else path['pts'][::-1]
@@ -43,7 +85,9 @@ async def main():
         tp = lambda x,y: [{'x':x,'y':y,'id':1}]
         await cdp.send('Input.dispatchTouchEvent', {'type':'touchStart','touchPoints':tp(*xy)}); await mp.wait_for_timeout(650)
         for x,y in pts[2:23]: await cdp.send('Input.dispatchTouchEvent', {'type':'touchMove','touchPoints':tp(x,y)}); await mp.wait_for_timeout(30)
-        await st('hold + trace to '+path['to'], 'm4_trace', mp)
+        s = await st('hold + trace to '+path['to'], 'm4_trace', mp)
+        nm = await mp.evaluate(f"window.GX.DATA.nodes.find(x=>x.id==={path['to']!r}).t")
+        want(errs, 'phone: hold and trace', s, spot='opera', traced=[path['to']], say=starts('Tracing'), trail=['1' + nm])
         print('DBG', await mp.evaluate("[window.__pm, window.__lastT]"), pts[2], pts[12], xy)
         await cdp.send('Input.dispatchTouchEvent', {'type':'touchEnd','touchPoints':[]})
         # pinch
@@ -51,9 +95,12 @@ async def main():
         await cdp.send('Input.dispatchTouchEvent', {'type':'touchStart','touchPoints':[{'x':150,'y':400,'id':1},{'x':240,'y':400,'id':2}]})
         for i in range(1,8): await cdp.send('Input.dispatchTouchEvent', {'type':'touchMove','touchPoints':[{'x':150-i*12,'y':400,'id':1},{'x':240+i*12,'y':400,'id':2}]}); await mp.wait_for_timeout(20)
         await cdp.send('Input.dispatchTouchEvent', {'type':'touchEnd','touchPoints':[]}); await mp.wait_for_timeout(300)
-        print('pinch k', round(k0,2), '->', round(await mp.evaluate('__map.view.k'),2))
+        k1 = await mp.evaluate('__map.view.k'); print('pinch k', round(k0,2), '->', round(k1,2))
+        check(errs, 'phone: pinch out zooms in', k1 > k0 * 1.5, f'{k0} -> {k1}')
         await mp.click('.rail button[data-sheet="guide"]'); await mp.wait_for_timeout(400); await mp.screenshot(path=f'{O}/m5_guide.png')
-        print('rail visible buttons:', await mp.evaluate("[...document.querySelectorAll('.rail button')].filter(b=>{const r=b.getBoundingClientRect();return r.right<=innerWidth&&r.bottom<=innerHeight}).length"))
+        rv = await mp.evaluate("[...document.querySelectorAll('.rail button')].filter(b=>{const r=b.getBoundingClientRect();return r.right<=innerWidth&&r.bottom<=innerHeight}).length"); rn = await mp.evaluate("document.querySelectorAll('.rail button').length"); print('rail visible buttons:', rv, 'of', rn)
+        check(errs, 'phone: every rail button on screen', rv == rn and rn >= 12, f'{rv} of {rn}')
+        gs = await mp.evaluate("document.getElementById('sheet').classList.contains('open') && document.getElementById('sheet').dataset.kind"); check(errs, 'phone: Guide sheet opens', gs == 'guide', repr(gs))
         print('errors', errs); await b.close()
 try: asyncio.run(main())
 finally: srv.kill()
