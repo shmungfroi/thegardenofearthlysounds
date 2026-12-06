@@ -10,12 +10,13 @@ async def main():
         b = await p.chromium.launch(executable_path=CHROME); pg = await b.new_page(viewport={'width':1600,'height':1000}); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type=='error' and errs.append(m.text))
         await pg.goto('http://localhost:8894/index.html'); await pg.wait_for_timeout(1200)
-        async def st(label, shot=None):
-            await pg.wait_for_timeout(1000); s = json.loads(await pg.evaluate(ST)); print(label.ljust(24), json.dumps(s, ensure_ascii=False))
+        async def st(label, shot=None, wait=1000):
+            await pg.wait_for_timeout(wait); s = json.loads(await pg.evaluate(ST)); print(label.ljust(24), json.dumps(s, ensure_ascii=False))
             if shot: await pg.screenshot(path=f'{O}/{shot}.png')
             return s
         # 1. / focuses search; search a form, open it, follow a composer name in Listen
         await pg.keyboard.press('/'); a = await pg.evaluate("document.activeElement.id"); print('/ focuses:', a); check(errs, '/ key: search box not focused', a == 'q', repr(a))
+        if a != 'q': await pg.click('#q')      # carry on with the rest of the suite
         await pg.keyboard.type('symphony', delay=25); await pg.wait_for_timeout(300)
         await pg.click('#res button:not(.vres) >> text=Symphony'); await pg.wait_for_timeout(1000); await pg.evaluate("(()=>{const h=document.getElementById('hint');if(getComputedStyle(h).display!=='none')h.click()})()"); s = await st('card: Symphony')
         want(errs, 'card: Symphony', s, lvl=3, thread=None, panel=True, h1='Symphony', crumbs=ends(' > Symphony'), on=gt(0), rings=0, rung4=False)
@@ -58,18 +59,18 @@ async def main():
         await pg.click('.rung[data-l="1"]'); s = await st('rung Spire')
         want(errs, 'rung Spire', s, lvl=1, thread=None, panel=False, crumbs=has('Garden > '))
         # 7. arrow keys move across the families and up the storeys; - steps out
-        c0 = s['crumbs']; await pg.keyboard.press('ArrowRight'); s = await st('ArrowRight')
+        c0 = s['crumbs']; await pg.keyboard.press('ArrowRight'); s = await st('ArrowRight', wait=600)
         want(errs, 'ArrowRight', s, lvl=1, panel=False); check(errs, 'ArrowRight: moves to the next family', s['crumbs'] != c0, repr(s['crumbs']))
-        c1 = s['crumbs']; await pg.keyboard.press('ArrowLeft'); s = await st('ArrowLeft')
+        c1 = s['crumbs']; await pg.keyboard.press('ArrowLeft'); s = await st('ArrowLeft', wait=600)
         want(errs, 'ArrowLeft: back to the first family', s, crumbs=c0, lvl=1)
-        await pg.keyboard.press('ArrowUp'); s = await st('ArrowUp')
+        await pg.keyboard.press('ArrowUp'); s = await st('ArrowUp', wait=600)
         want(errs, 'ArrowUp: into a storey', s, lvl=2, panel=False, crumbs=has(c0 + ' > '))
-        e0 = s['crumbs']; await pg.keyboard.press('ArrowUp'); s = await st('ArrowUp again')
+        e0 = s['crumbs']; await pg.keyboard.press('ArrowUp'); s = await st('ArrowUp again', wait=600)
         want(errs, 'ArrowUp again', s, lvl=2); check(errs, 'ArrowUp again: moves to the next storey', s['crumbs'] != e0 and s['crumbs'].startswith(c0), repr(s['crumbs']))
-        await pg.keyboard.press('ArrowDown'); s = await st('ArrowDown')
+        await pg.keyboard.press('ArrowDown'); s = await st('ArrowDown', wait=600)
         want(errs, 'ArrowDown: back down a storey', s, crumbs=e0, lvl=2)
         # 8. keys typed in the search box stay in the box
-        await pg.click('#q'); await pg.keyboard.type('a/+-[]', delay=20); await pg.keyboard.press('ArrowLeft'); await pg.keyboard.press('ArrowRight'); s2 = await st('keys in search box')
+        await pg.click('#q'); await pg.keyboard.type('a/+-[]', delay=20); await pg.keyboard.press('ArrowLeft'); await pg.keyboard.press('ArrowRight'); s2 = await st('keys in search box', wait=300)
         v = await pg.evaluate("document.getElementById('q').value"); a = await pg.evaluate("document.activeElement.id")
         check(errs, 'keys in search box: typed text kept', v == 'a/+-[]', repr(v)); check(errs, 'keys in search box: focus kept', a == 'q', repr(a))
         want(errs, 'keys in search box: the map did not move', s2, lvl=2, crumbs=e0)
