@@ -1,0 +1,41 @@
+# Decisions for the build of 6 Dec 2026
+Justin, 6 Dec 11:06: "All rec". Every draft is approved as recommended. Where a draft offered options with no recommendation, the choice below is the more conservative one, and it is named so Justin can overrule it. Justin, 12:03: "continue".
+
+## Data (gx_data.js; targeted string edits only)
+- **C-1:** fugue works[4] title → "Fugue in G minor, BWV 578, 'Little'"; date → c.1703–07; performers named in the note; the same change in any REACH or example text. BWV 846 not added (an option with no recommendation).
+- **C-2:** Messiah. Replace the recording with the complete Academy of Ancient Music / VOCES8 concert (lFjQ77ol2DI), with a note giving the Hallelujah time stamp, after a play-check confirms it is complete. If it fails the check, use the Royal Melbourne Philharmonic (UJgdmDQAhRQ).
+- **C-3:** Marini. Keep PHsxWDwb0iU (the right work) and add a provenance note (Musica Antiqua Köln).
+- **C-4:** Iberia. Keep the complete Book 1 (Arrau, New York 1947, Columbia) with a provenance note, and fix the third title (Fête-Dieu à Séville).
+- **C-5:** Dutilleux and Takemitsu stay in pwsym, each with a "Not a symphony: it is here because …" purpose note. No move.
+- **C-6:** excerpt notes for Kurtág, Partch, Spohr, Scelsi and Chen Yi, as drafted. Facts not verified today (performer first names, Partch's Exordium being instruments alone) are left out rather than asserted.
+- **C-7:** "Javanese gamelan" (imppiano.deep and why["imppiano>globalfusion"]) → "the gamelan he heard at the Exposition universelle of 1889, played by Sundanese musicians from West Java".
+- **C-8:** impressionism y 1894 → 1898, d "c.1898" (Ravel's Shéhérazade overture, 1898, beside Debussy's Nocturnes). Recheck the link years after the change.
+- **C-9:** motet → tudor stays "influenced".
+- **C-10:** the seven Know It Cold replacement notes, as drafted. Unverified first names are left out.
+- **L-1:** atsistage#6 → https://www.nfsa.gov.au/collection/curated/we-have-survived-no-fixed-address, after a browser check that the audio plays; otherwise keep the link out and put the source in the note.
+- **L-2:** keep the CPDL link.
+- **L-3:** concertonow#3 score → AMC workversion 15093.
+- **L-4:** relabel the five store-page notes ("Recording available to buy or stream from …").
+- **L-5:** ausmodern#0 → Liza Lim's own SoundCloud, after a browser check; otherwise keep the AMC page with its store note.
+- **S-4:** add the 15 confirmed IMSLP scores.
+- **S-5:** Viadana main page (partbooks); Castello (partbooks); Aleotti score, with the card's composer shown as "Raffaella Aleotti (possibly the same person as Vittoria Aleotti)".
+- **S-6:** remove the Toch score link; note "Score in copyright in Australia until 2035."
+- **R-1:** add the 55 high- and medium-confidence recordings, with excerpt labels. **R-2:** leave out the 4 low-confidence ones. **R-3:** leave out the 3 hand-check rows (no recommendation was given).
+- **P-1:** glossary "Baroque pitch", as drafted (source: Haynes 2002); checked before it goes in.
+- **T-5:** glossary "supernature", as drafted.
+- **D-1:** the 14 checked dance challenge lines, as worded in dance-check.md; Minuet data row: upbeat corrected. **D-2:** find verified recordings for the 7 example works missing from their lanterns. **D-3:** Tango and Seguidilla held. **D-4:** a Bolero challenge drafted, then score-checked (Ravel d. 1937, so public domain in Australia).
+
+## Interface and words (src/template.html, Nursery files)
+- **T-1 A:** new Guide first line. **T-2:** the thresholds section at the foot of the Guide. **T-3 A:** Nursery banner. **T-4:** the Commons first sentence. **T-6:** "the commons" stays lower case. **T-7:** not done (no recommendation; search already finds the entry). **T-8:** "supranatura" left out.
+- **N-1, N-2, N-3:** Nursery polish.
+- **G-1:** share toast as two sentences. **G-2:** keep the footer and update the spec copy. **G-3:** phone bar at 320 px; rail on 1280×720. **G-4:** a stray "%" in a link no longer crashes the page.
+- **S-1:** phone star key, a small "★ key" button by the zoom controls.
+
+## Tests
+- Batch C test assertions built (branch batch-c-tests, 484e710); full suite 16/16 PASS on it (logs 11:05–11:15).
+
+## Not today (Justin's approval stands; these follow the checking standard)
+- Encounters (E-1, E-2 approved): framework v3 and the research register with sources first; the gate, lens and strong-evidence cards build next. Cards touching living traditions wait for a specialist Justin names.
+- Now storey (F-1 approved; F-2, F-3, F-4 recommended): cards written and checked next.
+- S-2 younger Australians: a researched list of 8–12 for approval.
+- S-3 art pass: still unclear; asked again.
