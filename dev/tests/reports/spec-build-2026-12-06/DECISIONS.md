@@ -57,3 +57,7 @@ Justin, 6 Dec 11:06: "All rec". Every draft is approved as recommended. Where a 
 - Should 4: the phone star key shows only when the stars are big enough to see (the desktop rule, zoom ≥ 2.4), and closes on zooming out: dev/patches/build_2026_12_06_fixes.py.
 - Open with Justin: ✦ vs ★ on the phone key; the full stop after the e-mail address.
 - Should 5 (regression tests for the new items) and Should 6 (VERSION 2026.12.06.3 and the release branch at the push) remain.
+
+## Encounters: specialist review (Justin, 6 Dec 14:08)
+"don't wait for a specialist for encounters but this is a delicate area and users should be told explicitly"
+- Encounter cards publish without waiting for a specialist. Every encounter card, the Encounters lens and the Guide carry an explicit, plain notice: these cards were written from published sources by the Garden, not yet reviewed by musicians or specialists from the tradition; corrections and objections go to the e-mail address, and an objection hides the card until it is reviewed (protocol 7). The notice wording goes to Justin with the preview.
