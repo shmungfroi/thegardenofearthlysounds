@@ -321,6 +321,7 @@ function nzObstacles(R) { const out = [], W = R.width, Hh = R.height;
     const c = g.querySelector('circle'); if (c) add(c.getBoundingClientRect(), 2, own ? 'pt:' + g.dataset.id : 'pt'); });
   document.querySelectorAll('#lens circle,#lens .rt-b,#trailg .tr-b,#evlayer circle,#reachspots .spot,#stars .st,#thread circle').forEach(e => { if (vis(e)) add(e.getBoundingClientRect(), 1.5, 'mark'); });
   document.querySelectorAll('#stars .stn').forEach(t => { if (vis(t)) add(t.getBoundingClientRect(), 1.5, 'name'); });
+  document.querySelectorAll('#map .famname').forEach(t => { const cs = getComputedStyle(t); if (cs.display === 'none' || +cs.opacity * +(cs.fillOpacity || 1) < .04) return; add(t.getBoundingClientRect(), 2, 'wm'); });      /* a spire's big name (CHAMBER): a mark steps off it when it can, and is never hidden for it */
   NZJ.stops.forEach(st => { const [x, y] = nzScr(LAY.nodes[st.lan]), r = 2.4 * view.k + .6; out.push({l: x - r - 1.5, t: y - r - 1.5, r: x + r + 1.5, b: y + r + 1.5, tag: 'pt:' + st.lan, circ: [x, y, r + 1.5]}); });      /* the thread's rings, from the map itself (a ring that stepped aside in the last layout still counts); a ring is a circle: its corners are free */
   return out; }
 function nzThreadPts(R) { const pts = [], M = NZS.map; M.segs.forEach(s => { const p = s.line, L = p.getTotalLength(), n = Math.min(500, Math.max(8, Math.ceil(L * view.k / 2.5)));
@@ -346,7 +347,7 @@ function nzPlace(R, OB, TP, BOX, mode, allNum) { const M = NZS.map, mk = M.mk, a
   const GARDEN = o => o.tag === 'name' || o.tag === 'pt' || o.tag === 'mark';
   /* cost of a set of rects: [hard, soft]. Soft: the faint points of the Garden's other lanterns, and (isSoft) whatever the caller allows */
   const cost = (rs, lists, skip, isSoft) => { let h = 0, sf = 0; for (const r of rs) { if (r.l < BOX.l || r.t < BOX.t || r.r > BOX.r || r.b > BOX.b) return [1e9, 0];
-      for (const Ls of lists) for (const o of Ls) { if (skip && skip(o)) continue; if (o.l < r.r + 1.5 && o.r > r.l - 1.5 && o.t < r.b + 1.5 && o.b > r.t - 1.5) { if (o.circ) { const [ccx, ccy, cr] = o.circ, ddx = ccx - Math.max(r.l, Math.min(ccx, r.r)), ddy = ccy - Math.max(r.t, Math.min(ccy, r.b)); if (ddx * ddx + ddy * ddy > (cr + 1.5) * (cr + 1.5)) continue; } const a = ov(r, o) + 1; if (o.tag === 'pt' || (isSoft && isSoft(o))) sf += a; else h += o.tag === 'ui' ? a * 40 : a; } } } return [h, sf]; };
+      for (const Ls of lists) for (const o of Ls) { if (skip && skip(o)) continue; if (o.l < r.r + 1.5 && o.r > r.l - 1.5 && o.t < r.b + 1.5 && o.b > r.t - 1.5) { if (o.circ) { const [ccx, ccy, cr] = o.circ, ddx = ccx - Math.max(r.l, Math.min(ccx, r.r)), ddy = ccy - Math.max(r.t, Math.min(ccy, r.b)); if (ddx * ddx + ddy * ddy > (cr + 1.5) * (cr + 1.5)) continue; } const a = ov(r, o) + 1; if (o.tag === 'pt' || o.tag === 'wm' || (isSoft && isSoft(o))) sf += a; else h += o.tag === 'ui' ? a * 40 : a; } } } return [h, sf]; };
   const UI = OB.filter(o => o.tag === 'ui'), seen = i => { const [x, y] = SP[i]; return x > BOX.l + 4 && x < BOX.r - 4 && y > BOX.t + 4 && y < BOX.b - 4 && !UI.some(u => x > u.l && x < u.r && y > u.t && y < u.b); };
   const g0 = NZJ.stops.map((s, i) => { const g = nzS('g', {class: 'nz-st' + (i === cur ? ' cur' : '') + (cur >= 0 && i !== cur ? ' other' : '')}, mk); M.st.push(g); return g; }); nzPos();
   const leapSeg = M.segs.find(s => s.leap);
@@ -356,7 +357,8 @@ function nzPlace(R, OB, TP, BOX, mode, allNum) { const M = NZS.map, mk = M.mk, a
     const nc = fs < 0, f2 = Math.abs(fs), w = Math.max(nc ? 0 : nzW(cap, 'nz-cap'), ...lines.map(t => nzW(t, 'nz-nm f' + f2))) + 2, lh = f2 + 2.5, top = nc ? 0 : 11; return {cap: nc ? '' : cap, lines, w, h: top + lines.length * lh + 2, fs: f2, lh, top}; };
   const placeName = (i, dotsOnly) => { if (!seen(i)) { off.push('name:' + i); return; } const [px, py] = SP[i], lists = [near(px, py, 280), PL]; let best = null;
     const forms = allNum || dotsOnly ? ['num', 'nums'] : mode === 2 && i !== cur ? [-11, -10, -9] : [11, 10, 9, -10, -9]; if (!allNum && (R.width < 320 || R.height < 160)) forms.push('num');
-    for (const fs of forms) { const B2 = nameBlock(i, fs), w = B2.w, h = B2.h, cand = [];
+    for (const fs of forms) { if (fs === 'nums' && best && !best.hd) break;      /* the small dot only when the full-size one cannot be placed clear: a dot is never shrunk just to sit a little further from its neighbours */
+      const B2 = nameBlock(i, fs), w = B2.w, h = B2.h, cand = [];
       (allNum ? [.5, .9, 1.4, 2, 2.8, 3.8, 5, 6.5, 8.5, 11] : [1, 1.6, 2.3, 3.2, 4.4, 5.8, 7.4]).forEach(m => { const g = 6 * m; cand.push([-w / 2, -h - g, 'm'], [g + 2, -h / 2, 's'], [-w - g - 2, -h / 2, 'e'], [-w / 2, g + 1, 'm'], [g, -h - g * .6, 's'], [-w - g, -h - g * .6, 'e'], [g, g * .6, 's'], [-w - g, g * .6, 'e']); });
       for (const [dx, dy, al] of cand) { const r = {l: px + dx, t: py + dy, r: px + dx + w, b: py + dy + h}; let [hd, sf] = cost([r], lists);
         if (B2.num) { const qx = px + dx + w / 2, qy = py + dy + h / 2, dOwn = Math.hypot(qx - px, qy - py); if (SP.some((o, j) => j !== i && seen(j) && Math.hypot(qx - o[0], qy - o[1]) < dOwn * 1.25 + 2)) sf += 300; }      /* a dot sits on the side away from its neighbours */
@@ -401,7 +403,7 @@ function nzPlace(R, OB, TP, BOX, mode, allNum) { const M = NZS.map, mk = M.mk, a
     if (b.withLab && b.lr) nzS('text', {class: 'nz-fl', x: ((b.side > 0 ? b.lr.l : b.lr.r) - px).toFixed(1), y: (b.fy - py + 3.6).toFixed(1), 'text-anchor': b.side > 0 ? 'start' : 'end'}, g).textContent = lab;
     PL.push(...b.rs); };
   /* the root sign, under the root and clear of its ring */
-  const placeRoot = () => { if (!seen(0)) return; const [px, py] = SP[0], lists = [near(px, py, 90), PL], rg = 2.4 * view.k + 2.5; let best = null;
+  const placeRoot = () => { if (allNum || !seen(0)) return;      /* numbered dots: the root's dot carries the seed, so the sign under the root is left out (one seed, not two) */ const [px, py] = SP[0], lists = [near(px, py, 90), PL], rg = 2.4 * view.k + 2.5; let best = null;
     for (const [dx, dy] of [[-6, 0], [-6, 3], [-13, 1], [1, 1], [-6, 7], [-15, 6], [3, 6], [-20, 0], [8, 0], [-6, 13], [-24, -4], [-28, 2], [12, -4], [-34, -6], [-6, 20], [-40, -4], [-40, 3], [-46, -2], [-52, 0]]) { const r = {l: px + dx - 1, t: py + rg + dy - 1, r: px + dx + 13, b: py + rg + dy + 15}, [hd, sf] = cost([r], lists), key = hd * 1e4 + sf;
       if (!best || key < best.key) best = {key, hd, dx, dy: rg + dy, r}; if (!key) break; }
     if (best.hd) { hidden.push('root-sign'); return; }

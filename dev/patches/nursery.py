@@ -36,7 +36,8 @@ HOOKS = [
     ('readHash', "  if (Q.l && N[Q.l] && LAY.nodes[Q.l]) choose(Q.l, true);", "  if (Q.nursery && nzFromHash(Q)) return true;\n  if (Q.l && N[Q.l] && LAY.nodes[Q.l]) choose(Q.l, true);"),
     ('journeySheet top', "function journeySheet() { sheet.innerHTML = ''; el('h3', '', sheet, 'JOURNEYS');", "function journeySheet() { sheet.innerHTML = ''; el('h3', '', sheet, 'JOURNEYS'); nzJump(sheet);"),
     ('journeySheet foot', "  el('p', 'lnote', sheet, 'Kept in this browser: as many as it will hold. A link is the safest copy.'); }", "  el('p', 'lnote', sheet, 'Kept in this browser: as many as it will hold. A link is the safest copy.'); nzSection(sheet); }"),
-    ('keydown', "  if (e.target.closest('input')) return;\n  if (e.key === '/')", "  if (e.target.closest('input')) return; if (NZS && e.key.startsWith('Arrow') && e.target.closest('aside.nz-read')) return;\n  if (e.key === '/')"),
+    # the text-box test before this hook was widened by a later patch (input,textarea,select,[contenteditable]), so the hook anchors on what follows it (6 Dec 2026: a rerun failed here)
+    ('keydown', "')) return;\n  if (e.key === '/')", "')) return; if (NZS && e.key.startsWith('Arrow') && e.target.closest('aside.nz-read')) return;\n  if (e.key === '/')"),
     ('chrome', "lv = level(), f = sel ? famAt(LAY.nodes[sel].x) : (lv >= 1 ? (curFam || famAt(cx)) : null), e = sel ? eraOf(sel) : (lv >= 1 ? eraAt(cy) : null);",
      "lv = level(), zs = sel || nzCrumbLan(), f = zs ? famAt(LAY.nodes[zs].x) : (lv >= 1 ? (curFam || famAt(cx)) : null), e = zs ? eraOf(zs) : (lv >= 1 ? eraAt(cy) : null);"),
     ('chrome storey', "  if (e && (lv >= 2 || sel)) steps.push(", "  if (e && (lv >= 2 || zs)) steps.push("),

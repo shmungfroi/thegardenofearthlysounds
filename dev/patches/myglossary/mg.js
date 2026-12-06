@@ -123,7 +123,7 @@ function glossarySheet(keep) { const st = keep ? sheet.scrollTop : 0; sheet.inne
   const nl = el('label', 'mg-l', kp, 'Your name (optional)'), nm = quiet(el('input', 'mg-in', nl)); nm.maxLength = 40; nm.placeholder = 'A first name is enough'; nm.value = MG.by; nm.oninput = () => { MG.by = nm.value.trim().slice(0, 40); saveMG(); };
   el('p', 'lnote mg-namenote', kp, 'Your name goes into links and sheets you share.');
   const act = el('div', 'mg-act', kp), pr = el('button', 'mg-b gold', act, '▤ Print sheet'), sh = el('button', 'mg-b', act, '⧉ Share link'), cp = el('button', 'mg-b', act, 'Copy as text');
-  pr.onclick = () => glossarySheetPage(MG, false); sh.onclick = async () => shareLink(await mgLink(MG), 'Anyone who opens it can read your glossary.'); cp.onclick = () => mgCopy(MG, false);
+  pr.onclick = () => glossarySheetPage(MG, false); sh.onclick = async () => shareLink(await mgLink(MG), 'Anyone who opens it can read your glossary.', true); cp.onclick = () => mgCopy(MG, false);
   el('p', 'lnote', kp, 'Your glossary lives in this browser only. To keep it, share a link or print it.');
   const clr = el('button', 'mg-rm mg-clear', kp, 'Clear my glossary'); clr.type = 'button'; clr.setAttribute('aria-label', 'Clear my glossary from this browser'); clr.onclick = mgClear;
   sheet.scrollTop = st;
