@@ -12,7 +12,7 @@ N-3  the Nursery: a stop's name steps off a spire's big name (CHAMBER) when it c
 G-1  My glossary's share toast is two sentences (shareLink takes a full-sentence option; other toasts unchanged).
 G-3  phone bar labels at 340 px and under no longer touch; on a short window the rail tightens, then scrolls.
 G-4  nothing to change: readHash has decoded safely since glossary_fixes.py (19 Nov); checked again today.
-S-1  phones: a small "★ key" button by the zoom controls opens the same star key the desktop shows.
+S-1  phones: a small "✦ key" button by the zoom controls opens the same star key the desktop shows (the spec wrote ★; ✦ is the shape of the stars on the map and in the key itself).
 D    Dances guide: a dance with a `challenge` shows it under "Challenge", ending with the e-mail link.
 
 Run from the repo root after the other patches (it runs nursery.py itself), then ./build.sh.
@@ -126,7 +126,7 @@ else:
         "    k.onclick = ev => { ev.stopPropagation(); document.body.classList.remove('starshow'); openSheet('voices', document.querySelector('.rail button[data-sheet=\"voices\"]')); }; } const t = el('div', 'tick', $('#eras'));",
         "  if (e.id === 'contemporary') starKey(d); const t = el('div', 'tick', $('#eras'));")
     rep("/* ---------- F6: deep links and sharing ---------- */",
-        "/* ---------- the star key (one component): under the Now storey on a desktop; on a phone, opened by the “★ key” button beside the zoom controls (6 Dec 2026) ---------- */\n"
+        "/* ---------- the star key (one component): under the Now storey on a desktop; on a phone, opened by the “✦ key” button beside the zoom controls (6 Dec 2026) ---------- */\n"
         "function starKey(parent) { const k = el('button', 'starkey', parent); k.innerHTML = '<i>✦</i> each star is a composer with work here since 1980'; k.title = 'Every composer with a work in this storey (1980 to today) is a small star beside their lantern. Hover a star to meet them; click to follow their thread. Click here for the list of composers.';\n"
         "  k.onmouseenter = () => document.body.classList.add('starshow'); k.onmouseleave = () => { if (!skOpen()) document.body.classList.remove('starshow'); };\n"
         "  k.onclick = ev => { ev.stopPropagation(); skShut(); document.body.classList.remove('starshow'); openSheet('voices', document.querySelector('.rail button[data-sheet=\"voices\"]')); }; return k; }\n"
@@ -140,7 +140,7 @@ else:
         "  if (e.key === 'Escape') { if (skShut()) return; if ($('#sheet').classList.contains('open')) return closeSheet();")
     rep('<div class="ladder" aria-label="Zoom levels">\n  <div class="pm">',
         '<div class="ladder" aria-label="Zoom levels">\n'
-        '  <button id="skb" type="button" aria-expanded="false" aria-controls="skpop" aria-label="Star key: what the stars on the map are"><i aria-hidden="true">★</i> key</button><div id="skpop" hidden></div>\n'
+        '  <button id="skb" type="button" aria-expanded="false" aria-controls="skpop" aria-label="Star key: what the stars on the map are"><i aria-hidden="true">✦</i> key</button><div id="skpop" hidden></div>\n'
         '  <div class="pm">')
 
     # the Dances guide: a challenge line where the data has one

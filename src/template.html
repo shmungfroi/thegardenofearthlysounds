@@ -757,7 +757,7 @@ body.nzon #map .fm.nzt text{opacity:0!important}
 <div class="gut"></div><div id="eras"></div><div id="evs" aria-label="Events in time"></div><div id="tmark" aria-hidden="true"></div><div id="fams"></div><div id="lensbar" aria-label="Lenses on"></div>
 <div class="mm" id="mm" title="The whole garden: click to go there"></div>
 <div class="ladder" aria-label="Zoom levels">
-  <button id="skb" type="button" aria-expanded="false" aria-controls="skpop" aria-label="Star key: what the stars on the map are"><i aria-hidden="true">★</i> key</button><div id="skpop" hidden></div>
+  <button id="skb" type="button" aria-expanded="false" aria-controls="skpop" aria-label="Star key: what the stars on the map are"><i aria-hidden="true">✦</i> key</button><div id="skpop" hidden></div>
   <div class="pm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
   <button class="rung" data-l="0"><i></i>Garden</button><button class="rung" data-l="1"><i></i>Spire</button><button class="rung" data-l="2"><i></i>Storey</button><button class="rung" data-l="3"><i></i>Lantern</button><button class="rung" data-l="4" hidden><i></i>Voice</button>
 </div>
@@ -1450,7 +1450,7 @@ document.querySelectorAll('.rail button').forEach(b => b.onclick = () => openShe
 addEventListener('resize', () => { measure(); clamp(view); apply(); });
 measure(); view.k = fitK; clamp(view); apply();
 
-/* ---------- the star key (one component): under the Now storey on a desktop; on a phone, opened by the “★ key” button beside the zoom controls (6 Dec 2026) ---------- */
+/* ---------- the star key (one component): under the Now storey on a desktop; on a phone, opened by the “✦ key” button beside the zoom controls (6 Dec 2026) ---------- */
 function starKey(parent) { const k = el('button', 'starkey', parent); k.innerHTML = '<i>✦</i> each star is a composer with work here since 1980'; k.title = 'Every composer with a work in this storey (1980 to today) is a small star beside their lantern. Hover a star to meet them; click to follow their thread. Click here for the list of composers.';
   k.onmouseenter = () => document.body.classList.add('starshow'); k.onmouseleave = () => { if (!skOpen()) document.body.classList.remove('starshow'); };
   k.onclick = ev => { ev.stopPropagation(); skShut(); document.body.classList.remove('starshow'); openSheet('voices', document.querySelector('.rail button[data-sheet="voices"]')); }; return k; }
