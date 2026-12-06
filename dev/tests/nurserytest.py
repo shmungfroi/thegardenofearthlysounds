@@ -249,11 +249,11 @@ async def listener(b):
     if 'corelli=An old chapter note.' not in v: err('old per-chapter note not given to the core work', v)
     # deep links
     for h, at, lv in (('#nursery=sonata&stage=4&ch=root', 0, 4), ('#nursery=sonata&stage=6&ch=learned', 'learned', 6), ('#nursery=sonata&stage=5', 'overview', 5), ('#nursery=sonata&stage=6&ch=3', 3, 6)):
-        await pg.goto(U + '#'); await pg.goto(U + h); await pg.reload(); await pg.wait_for_timeout(900)
+        await pg.goto('about:blank'); await pg.goto(U + h); await pg.wait_for_timeout(900)      # a fresh load: back-to-back navigations raced the page's 400 ms address tick (independent check, 6 Dec)
         if [await ev("__nz.open()"), await ev("__nz.state() && __nz.state().lv")] != [at, lv]: err('deep link', h, await ev("__nz.open()"))
         await pg.wait_for_timeout(500)
         if (await ev("location.hash")).lstrip('#') != h.lstrip('#'): err('hash does not follow', h, await ev("location.hash"))
-    await pg.goto(U + '#'); await pg.goto(U + '#nursery=nope&l=canzona'); await pg.reload(); await pg.wait_for_timeout(1000)
+    await pg.goto('about:blank'); await pg.goto(U + '#nursery=nope&l=canzona'); await pg.wait_for_timeout(1000)
     if await ev("__nz.open()") is not None or 'Canzona' not in await ev("(document.querySelector('#panel h1') || {}).textContent || ''"): err('bad journey id does not fall through to the card')
     # Esc: glossary box, chapter -> start -> closed
     await pg.goto(U + '#'); await pg.goto(U + '#nursery=sonata&stage=5&ch=2'); await pg.reload(); await pg.wait_for_timeout(900)

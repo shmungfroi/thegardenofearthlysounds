@@ -49,3 +49,11 @@ Justin, 6 Dec 11:06: "All rec". Every draft is approved as recommended. Where a 
 - Every rail panel has a Close × at its top right (the glossary term pages' ×). Map click or tap closes an open panel; a drag doesn't. Lenses stays open on map clicks. Esc, the rail toggle and choosing an item are unchanged.
 - Built: dev/patches/build_2026_12_06_panels.py. The Nursery jump button moved left so it clears the ×.
 - Self-check (paneltest-scratch.py, 1440×900 and 390×844, every panel): × present and closes, drag keeps the panel, map click closes it (Lenses keeps it), no page errors. A–Z is desktop only.
+
+## After the independent check (READY, no Musts; CHECK-build-2026-12-06.md)
+- Corrections to this file: S-4 is **16** scores (Justin was shown 16 names). R-1 is **52** added (55 less the 3 R-3 hand-check rows).
+- Should 1: six recordings labelled from their watch pages (lengths and descriptions read in the built-in browser): dev/patches/build_2026_12_06_labels.py.
+- Should 2: nurserytest deep links now load fresh (`about:blank` first); the earlier failure was the test racing the page's 400 ms address tick, not the Garden.
+- Should 4: the phone star key shows only when the stars are big enough to see (the desktop rule, zoom ≥ 2.4), and closes on zooming out: dev/patches/build_2026_12_06_fixes.py.
+- Open with Justin: ✦ vs ★ on the phone key; the full stop after the e-mail address.
+- Should 5 (regression tests for the new items) and Should 6 (VERSION 2026.12.06.3 and the release branch at the push) remain.
