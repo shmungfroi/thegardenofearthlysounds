@@ -221,7 +221,7 @@ async def cards(b):
             ok(c['order'][0] == 'P' and c['order'][-1] == 'DETAILS', tag, 'notice first, teacher fold last', c['order'])
             ok(len(c['recs']) == len(e['hear']) and all(r[0] == h['u'] and r[1] == h['label'] and r[2] == h['note'] and r[3] == '_blank' for r, h in zip(c['recs'], e['hear'])), tag, 'recordings, each labelled', c['recs'])
             ok(c['none'] == [x['t'] + (' ' + x['ut'] if x.get('u') else '') for x in e.get('nohear', [])], tag, 'the plain “not located yet” lines', c['none'])
-            ok(e['happened'].replace('**', '') in c['text'] and e['crossed'].replace('**', '') in c['text'], tag, 'parts 2 and 3 text')
+            ok(e['happened'].replace('**', '') in c['text'] and e['crossed'].replace('**', '').replace(' ', '') in c['text'].replace(' ', ''), tag, 'parts 2 and 3 text')
             ws = [w for w in e['works'] if w.get('ring') is not False] + [w for w in e['works'] if w.get('ring') is False]
             ok(len(c['works']) == len(ws), tag, 'then hear: works', len(c['works']), len(ws))
             for row, w in zip(c['works'], ws):

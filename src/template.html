@@ -213,6 +213,7 @@ aside dl.enc-facts dt{font-size:10.5px;letter-spacing:1.6px;text-transform:upper
 aside dl.enc-facts dd{margin:0}
 aside h3.enc-h{display:flex;align-items:center;gap:10px;color:var(--enc)}
 aside h3.enc-h i{flex:none;display:inline-flex;align-items:flex-end;justify-content:center;width:19px;height:23px;padding-bottom:1px;box-sizing:border-box;border:1px solid var(--enc);border-bottom-width:2px;border-radius:10px 10px 0 0;font:500 12px Outfit,sans-serif;letter-spacing:0;font-style:normal;color:var(--enchi)}
+aside p.enc-x{margin:0 0 9px}
 aside .enc-hear{margin:0 0 12px}
 aside .enc-hear a.enc-rec{color:var(--goldhi);text-decoration:none;border-bottom:1px solid #5d5546;font-size:15px} aside .enc-hear a.enc-rec:hover{border-color:var(--gold)}
 aside .enc-lab{display:inline-block;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--enc);border:1px solid #33525e;border-radius:9px;padding:0 8px;margin:5px 0 3px}
@@ -1050,7 +1051,7 @@ function encCard(panel, key, ctx) { const E = EVENTS[key]; if (!E || !E.enc) ret
   (e.hear || []).forEach(r => { const d = el('div', 'enc-hear', panel); encExt(d, r.u, r.t + ' ↗', 'enc-rec'); el('br', '', d); el('span', 'enc-lab', d, r.label); el('p', '', d, r.note); });
   (e.nohear || []).forEach(r => { const p = el('p', 'enc-none', panel, r.t); if (r.u) { p.append(' '); encExt(p, r.u, r.ut || 'Source ↗'); } });
   part(2, 'What happened'); encRich(el('p', '', panel), e.happened);
-  part(3, 'What crossed over, and how'); encRich(el('p', '', panel), e.crossed);
+  part(3, 'What crossed over, and how'); String(e.crossed).replace(/([.”]) \*\*/g, '$1\n**').split('\n').forEach(s => encRich(el('p', 'enc-x', panel), s));      /* each element of music starts its own short paragraph */
   part(4, 'Then hear');
   const row = (ul, w) => { const li = el('li', '', ul), n = w.l && N[w.l], W = n && w.i >= 0 ? n.works[w.i] : null; el('b', '', li, W ? W[0] : w.t); el('span', 'by', li, W ? `${W[1]} · ${W[2]}` : `${w.by} · ${w.d}`); if (w.note) el('p', 'wn', li, w.note);
     const acts = el('div', 'acts', li), med = W ? (((G.ATLAS.full[w.l] || {}).media || [])[w.i] || []) : [w.u];
@@ -1071,7 +1072,7 @@ function encOnCard(id) { if (!ENC_SET.has(id) || panel.querySelector('.enc-on'))
     p.append(' '); el('em', '', p, '(' + E.d + ') shaped a work here: ' + E.src.works.filter(w => w.l === id && w.ring !== false && w.i >= 0).map(w => w.w).join('; ') + '.'); });
   const at = [...panel.querySelectorAll('details.sec')].find(d => d.querySelector('summary') && d.querySelector('summary').textContent === 'Connections') || panel.querySelector('.respect'); if (at) panel.insertBefore(box, at); else panel.appendChild(box); }
 function encSheetList(sheet) { el('h3', 'enc-sh', sheet, 'ENCOUNTERS · ' + ENCL.length); el('p', 'lnote', sheet, 'Gates in the garden wall: where Western art music met another tradition. Each opens at the year of first contact.');
-  ENCL.forEach(E => { const b = el('button', 'enc-b', sheet, '∩ ' + E.t); el('small', '', b, E.d + ' · ' + E.src.kind.toLowerCase()); b.onclick = () => { closeSheet(); showEvent(E.id); }; }); encNotice(sheet); }
+  ENCL.forEach(E => { const b = el('button', 'enc-b', sheet, '∩ ' + E.t); el('small', '', b, E.d); b.onclick = () => { closeSheet(); showEvent(E.id); }; }); encNotice(sheet); }
 window.__enc = {NOTICE: ENC_NOTICE, X: ENCX, list: ENCL, lanterns: ENC_SET, yOfYear};      /* for the suites */
 
 
