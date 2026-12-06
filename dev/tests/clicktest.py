@@ -49,7 +49,8 @@ async def main():
         # route segment hover/click at garden level, nothing selected
         n = await pg.evaluate("document.querySelectorAll('#hit path').length"); print('route segment hits:', n)
         check(errs, 'a segment for every step of the 8-stop thread', n == 7, str(n))
-        xy = await pg.evaluate(MID+"(2)"); await pg.mouse.move(*xy); await pg.wait_for_timeout(300); tip = await pg.evaluate("document.getElementById('tip').textContent"); print('seg tip:', tip)
+        xy = await pg.evaluate(MID.replace("L*.5", "L*.66")+"(2)")      # two thirds along: clearly nearer stop 4 (the exact midpoint is a tie, and it tipped when the map gained the garden wall, 6 Dec 2026)
+        await pg.mouse.move(*xy); await pg.wait_for_timeout(300); tip = await pg.evaluate("document.getElementById('tip').textContent"); print('seg tip:', tip)
         check(errs, 'segment hover: names the step and its stop', tip.startswith('Route step 3 → 4') and 'to stop 4: ' in tip, repr(tip))
         await pg.mouse.click(*xy); s = await st('click segment', '5_seg'); print('DBG', await pg.evaluate("[__map.spot&&__map.spot(), document.body.classList.contains('pan'), document.getElementById('hint').textContent]"))
         nm = await pg.evaluate(f"(window.GX.DATA.nodes.find(x=>x.id==={s['spot']!r})||{{}}).t||''") if s['spot'] else ''
