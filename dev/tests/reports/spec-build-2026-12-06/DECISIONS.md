@@ -39,3 +39,8 @@ Justin, 6 Dec 11:06: "All rec". Every draft is approved as recommended. Where a 
 - Now storey (F-1 approved; F-2, F-3, F-4 recommended): cards written and checked next.
 - S-2 younger Australians: a researched list of 8–12 for approval.
 - S-3 art pass: still unclear; asked again.
+
+## Browser checks before the build (Claude, 6 Dec 12:10, built-in browser)
+- **C-2:** the AAM/VOCES8 concert (lFjQ77ol2DI) is 95 min and abridged: its own chapter list skips movements. It fails the "complete" check. **Use the Royal Melbourne Philharmonic instead** (UJgdmDQAhRQ): 156 min, playability OK, official channel "Royal Melbourne Philharmonic Official". Described as "A complete performance … Melbourne Town Hall, December 2021": Andrew Wailes, conductor; Jacqueline Porter, Dimity Shepherd, Richard Butler, Christopher Hillier. No Hallelujah time stamp is given, so the note says only "the 'Hallelujah' chorus ends Part 2".
+- **L-1:** the proposed NFSA page returns 404, and an NFSA site search finds nothing. **Remove the dead link.** The note gives the source: "The 1981 recording, from the soundtrack of the film Wrong Side of the Road, is held by the National Film and Sound Archive; no public link is available at present." The card then shows its normal "No reliable recording yet" with a search.
+- **L-5:** confirmed: https://soundcloud.com/lizalimcomposer/garden-of-earthly-desire-1988, the composer's own account, "ELISION Ensemble conducted by Sandro Gorli", streams free. Use it.
