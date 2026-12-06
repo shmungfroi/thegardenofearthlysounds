@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06.2 · build 593fb7b"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06.2 · build 21582b0"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Garden of Earthly Sounds · 2D map</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf)}
@@ -589,6 +589,7 @@ button.mg-go:focus-visible,.sheet button.mg-go:focus-visible{outline:2px solid v
 /* the Journeys tab: the jump link and the Nursery at its foot */
 .sheet .nz-jump{all:unset;box-sizing:border-box;position:absolute;right:12px;top:15px;cursor:pointer;font-size:12px;letter-spacing:.4px;color:#a9dc8c;padding:3px 8px;border-radius:12px;border:1px solid transparent;white-space:nowrap}
 .sheet .nz-jump:hover{border-color:#3d5a2c;color:#c4ebad;background:none}
+.sheet .nz-jump{right:46px} /* clear of the panel's Close x */
 .sheet .nz-jump:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
 .sheet .nz-sec{margin:26px 0 2px;padding:16px 6px 4px;border-top:1px dashed #6fbf5a}
 .sheet .nz-sec h3.nz-h{margin:0 0 3px;font-size:18px;letter-spacing:3.4px;color:#a9dc8c}
@@ -3046,6 +3047,16 @@ q.addEventListener('blur', () => setTimeout(() => { if (!res.contains(document.a
 /* ---------- the rail's sheets ---------- */
 const sheet = $('#sheet');
 function closeSheet() { sheet.classList.remove('open'); document.querySelectorAll('.rail button').forEach(b => b.classList.remove('on')); }
+/* panels-x-and-map-close (6 Dec 2026) */
+(() => {      /* every open panel keeps a Close x as its first child, however its builder redraws it */
+  const addX = () => { if (!sheet.classList.contains('open') || sheet.querySelector(':scope > .tp-x')) return;
+    const x = document.createElement('button'); x.className = 'tp-x'; x.type = 'button'; x.textContent = '\u00d7'; x.setAttribute('aria-label', 'Close'); x.title = 'Close';
+    x.onclick = ev => { ev.stopPropagation(); const k = sheet.dataset.kind; closeSheet(); const b = k && document.querySelector('.rail button[data-sheet="' + k + '"]'); if (b) b.focus({preventScroll: true}); };
+    sheet.insertBefore(x, sheet.firstChild); };
+  new MutationObserver(addX).observe(sheet, {childList: true, attributes: true, attributeFilter: ['class']});
+  /* a click or tap on the map (not a drag) closes an open panel; Lenses stays open so lenses can be compared while exploring */
+  svg.addEventListener('click', () => { if (moved) return; if (sheet.classList.contains('open') && sheet.dataset.kind !== 'lenses') closeSheet(); }, true);
+})();
 /* Renders the Dances field guide into the rail sheet.
    sheet: the #sheet element (already emptied and opened by openSheet)
    el: the page helper el(tag, cls, parent, text)
