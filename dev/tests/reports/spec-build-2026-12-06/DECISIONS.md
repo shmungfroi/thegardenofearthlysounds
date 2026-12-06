@@ -61,3 +61,4 @@ Justin, 6 Dec 11:06: "All rec". Every draft is approved as recommended. Where a 
 ## Encounters: specialist review (Justin, 6 Dec 14:08)
 "don't wait for a specialist for encounters but this is a delicate area and users should be told explicitly"
 - Encounter cards publish without waiting for a specialist. Every encounter card, the Encounters lens and the Guide carry an explicit, plain notice: these cards were written from published sources by the Garden, not yet reviewed by musicians or specialists from the tradition; corrections and objections go to the e-mail address, and an objection hides the card until it is reviewed (protocol 7). The notice wording goes to Justin with the preview.
+- Justin, 14:11: "i need to re-write the encounters disclaimer. don't push til i approve". The notice above is a placeholder until Justin's wording arrives. No push to main until he approves.
