@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06.2 · build ee6fe58"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06.2 · build b0a17f0"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Garden of Earthly Sounds · 2D map</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf)}
@@ -2793,6 +2793,7 @@ function encOnCard(id) { if (!ENC_SET.has(id) || panel.querySelector('.enc-on'))
   const at = [...panel.querySelectorAll('details.sec')].find(d => d.querySelector('summary') && d.querySelector('summary').textContent === 'Connections') || panel.querySelector('.respect'); if (at) panel.insertBefore(box, at); else panel.appendChild(box); }
 function encSheetList(sheet) { el('h3', 'enc-sh', sheet, 'ENCOUNTERS · ' + ENCL.length); el('p', 'lnote', sheet, 'Gates in the garden wall: where Western art music met another tradition. Each opens at the year of first contact.');
   ENCL.forEach(E => { const b = el('button', 'enc-b', sheet, '∩ ' + E.t); el('small', '', b, E.d + ' · ' + E.src.kind.toLowerCase()); b.onclick = () => { closeSheet(); showEvent(E.id); }; }); encNotice(sheet); }
+window.__enc = {NOTICE: ENC_NOTICE, X: ENCX, list: ENCL, lanterns: ENC_SET, yOfYear};      /* for the suites */
 
 
 /* ---------- F3 styles and form bands: a style's light falls across the minarets it reached; a form's gold band ties the minarets that use it ---------- */

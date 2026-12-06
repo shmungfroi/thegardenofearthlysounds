@@ -598,6 +598,7 @@ function encOnCard(id) { if (!ENC_SET.has(id) || panel.querySelector('.enc-on'))
   const at = [...panel.querySelectorAll('details.sec')].find(d => d.querySelector('summary') && d.querySelector('summary').textContent === 'Connections') || panel.querySelector('.respect'); if (at) panel.insertBefore(box, at); else panel.appendChild(box); }
 function encSheetList(sheet) { el('h3', 'enc-sh', sheet, 'ENCOUNTERS · ' + ENCL.length); el('p', 'lnote', sheet, 'Gates in the garden wall: where Western art music met another tradition. Each opens at the year of first contact.');
   ENCL.forEach(E => { const b = el('button', 'enc-b', sheet, '∩ ' + E.t); el('small', '', b, E.d + ' · ' + E.src.kind.toLowerCase()); b.onclick = () => { closeSheet(); showEvent(E.id); }; }); encNotice(sheet); }
+window.__enc = {NOTICE: ENC_NOTICE, X: ENCX, list: ENCL, lanterns: ENC_SET, yOfYear};      /* for the suites */
 """
 
 LENS_OLD = "dd: 'drawn from Aboriginal culture by others, now questioned'}];"
