@@ -22,8 +22,8 @@ async def main():
         tg = await pg.evaluate("[...document.querySelectorAll('#sheet .lz')].map(l=>l.textContent)"); print('sheet toggles:', tg)
         nopt = await pg.evaluate("document.querySelectorAll('#sheet select option').length"); grp = await pg.evaluate("[...document.querySelectorAll('#sheet optgroup')].map(g=>g.label)"); print('options:', nopt, 'groups:', grp)
         names = ['Women composers', 'The Americas & Australia', 'Oral & folk sources', 'Aboriginal and Torres Strait Islander music']
-        check(errs, 'lenses sheet: the four lenses', len(tg) == 4 and all(t.startswith(nm) for t, nm in zip(tg, names)), repr(tg))
-        cnt = [int(re.match(r'\d+', t[len(nm):]).group()) if len(tg) == 4 and re.match(r'\d+', t[len(nm):]) else -1 for t, nm in zip(tg, names)]
+        check(errs, 'lenses sheet: the four lenses, then Encounters (6 Dec 2026)', len(tg) == 5 and all(t.startswith(nm) for t, nm in zip(tg, names)) and tg[4].startswith('Encounters'), repr(tg))
+        cnt = [int(re.match(r'\d+', t[len(nm):]).group()) if len(tg) == 5 and re.match(r'\d+', t[len(nm):]) else -1 for t, nm in zip(tg, names)]
         check(errs, 'lenses sheet: course groups', nopt > 10 and 'Course routes' in grp and 'Threads' in grp, f'{nopt} {grp!r}')
         await pg.click('#sheet .lz >> nth=0'); s = await st('women', '1_women'); one_lens('women', s, names[0], cnt[0]); w = s
         await pg.click('#sheet .lz >> nth=3'); s = await st('women + strand', '2_women_strand')

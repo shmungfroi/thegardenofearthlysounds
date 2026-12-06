@@ -541,17 +541,16 @@ const gWall = document.createElementNS(SVGNS, 'g'); gWall.setAttribute('id', 'en
   mk('line', {class: 'enc-wall', x1: ENCX, x2: ENCX, y1: LAY.ground, y2: LAY.present - 6}); mk('path', {class: 'enc-cap', d: `M${ENCX - 2.6},${LAY.present - 6}H${ENCX + 2.6}M${ENCX - 2.6},${LAY.ground}H${ENCX + 2.6}`});
   ENCL.forEach(E => { E.wy = yOfYear(E.y); const g = mk('g', {class: 'encg', tabindex: 0, role: 'button', 'aria-label': `Encounter: ${E.t}, ${E.d}. A gate in the garden wall.`}); g.dataset.enc = E.slug; E.g = g;
     g.innerHTML = '<rect class="hitc" x="-8" y="-9" width="16" height="18"/><path class="enc-arch" d="M-3.6,5.2V-1.6A3.6,3.6 0 0 1 3.6,-1.6V5.2"/><path class="enc-leaf" d="M0,-5V5.2"/><path class="enc-sill" d="M-5.4,5.2H5.4"/>'; }); }
-const ENCC = [];      /* gates that would touch at this zoom stand as one numbered gate; come closer and they part */
+const ENCC = [];      /* gates that would touch at this zoom stand as one numbered gate; come closer and they part. What is drawn depends only on the view and the open gate. */
+for (let i = 0; i < 6; i++) { const z = document.createElementNS(SVGNS, 'g'); z.setAttribute('class', 'encg encc'); z.setAttribute('tabindex', 0); z.setAttribute('role', 'button'); z.style.display = 'none'; gWall.appendChild(z); ENCC.push(z);
+  z.innerHTML = '<rect class="hitc" x="-9" y="-9" width="18" height="18"/><path class="enc-arch" d="M-5.4,5.2V-.6A5.4,5.4 0 0 1 5.4,-.6V5.2"/><path class="enc-sill" d="M-7.2,5.2H7.2"/><text class="enc-n" x="0" y="3.6"></text>'; }
 function encSync() { const k = view.k, m = Math.max(.6, Math.min(1.15, k / .6)), sep = 11.5 * m / k, on = ekey && EVENTS[ekey] && EVENTS[ekey].enc ? EVENTS[ekey] : null, groups = [];
   ENCL.filter(E => E !== on).forEach(E => { const g = groups[groups.length - 1]; if (g && Math.abs(g[g.length - 1].wy - E.wy) < sep) g.push(E); else groups.push([E]); });
-  const put = (g, y) => g.setAttribute('transform', `translate(${ENCX},${y}) scale(${m / k})`); let c = 0;
-  groups.forEach(G => { if (G.length === 1) { G[0].g.style.display = ''; G[0].g.classList.remove('on'); return put(G[0].g, G[0].wy); }
-    G.forEach(E => { E.g.style.display = 'none'; E.g.classList.remove('on'); });
-    let z = ENCC[c++]; if (!z) { z = document.createElementNS(SVGNS, 'g'); z.setAttribute('class', 'encg encc'); z.setAttribute('tabindex', 0); z.setAttribute('role', 'button'); gWall.appendChild(z); ENCC.push(z);
-      z.innerHTML = '<rect class="hitc" x="-9" y="-9" width="18" height="18"/><path class="enc-arch" d="M-5.4,5.2V-.6A5.4,5.4 0 0 1 5.4,-.6V5.2"/><path class="enc-sill" d="M-7.2,5.2H7.2"/><text class="enc-n" x="0" y="3.6"></text>'; }
-    z._m = G; z.style.display = ''; z.lastChild.textContent = G.length; z.setAttribute('aria-label', `${G.length} encounters, ${G[0].y} to ${G[G.length - 1].y}. Come closer to open each gate.`); put(z, G.reduce((a, E) => a + E.wy, 0) / G.length); });
-  for (; c < ENCC.length; c++) { ENCC[c].style.display = 'none'; ENCC[c]._m = null; }
-  if (on) { on.g.style.display = ''; on.g.classList.add('on'); put(on.g, on.wy); gWall.appendChild(on.g); } }
+  const put = (g, y) => g.setAttribute('transform', `translate(${ENCX},${y}) scale(${m / k})`), clear = y => !on || Math.abs(y - on.wy) >= sep; let c = 0;      /* a gate that would touch the open gate steps back until it closes */
+  groups.forEach(G => { const y = G.reduce((a, E) => a + E.wy, 0) / G.length; G.forEach(E => { E.g.style.display = G.length === 1 && clear(y) ? '' : 'none'; E.g.classList.remove('on'); put(E.g, E.wy); });
+    if (G.length === 1 || !clear(y)) return; const z = ENCC[c++]; z._m = G; z.style.display = ''; z.lastChild.textContent = G.length; z.setAttribute('aria-label', `${G.length} encounters, ${G[0].y} to ${G[G.length - 1].y}. Come closer to open each gate.`); put(z, y); });
+  for (; c < ENCC.length; c++) { const z = ENCC[c]; z.style.display = 'none'; z._m = null; z.lastChild.textContent = ''; z.removeAttribute('aria-label'); z.removeAttribute('transform'); }
+  if (on) { on.g.style.display = ''; on.g.classList.add('on'); put(on.g, on.wy); } }
 function encNear(G) { const gap = Math.min(...G.slice(1).map((E, i) => Math.abs(E.wy - G[i].wy))), k = Math.min(KMAX, Math.max(view.k * 1.6, 15 / Math.max(.5, gap))), cy = G.reduce((a, E) => a + E.wy, 0) / G.length;
   nav = null; flyTo(k, ENCX + 16 - (aw / 2) / k, cy); }
 function encOpen(E, ev) { if (ev && ev.shiftKey) return; tip.style.display = 'none'; if (ekey === E.id && !document.body.classList.contains('pan')) showEvent(E.id); else showEvent(E.id, true); }      /* like an event mark: the first click pins, the second opens the card */
