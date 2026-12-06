@@ -47,10 +47,10 @@ async def main():
         e0 = s['ev']; await pg.keyboard.press('Escape'); s = await st('Escape')
         want(errs, 'Escape closes the event card, the event stays pinned', s, panel=False, ev=e0, lvl=3)
         # events sheet and search
-        await pg.click('.rail button[data-sheet="events"]'); await pg.wait_for_timeout(300); n = await pg.evaluate("document.querySelectorAll('#sheet button').length"); print('events sheet rows:', n)
+        await pg.click('.rail button[data-sheet="events"]'); await pg.wait_for_timeout(300); n = await pg.evaluate("document.querySelectorAll('#sheet button:not(.tp-x)').length"); print('events sheet rows:', n)
         check(errs, 'events sheet lists the events', n > 60, str(n))
-        t = await pg.evaluate("document.querySelectorAll('#sheet button')[60].textContent")
-        await pg.click('#sheet button >> nth=60'); s = await st('sheet pick', '4_sheet_pick'); ev_card('sheet pick', s)
+        t = await pg.evaluate("document.querySelectorAll('#sheet button:not(.tp-x)')[60].textContent")
+        await pg.click('#sheet button:not(.tp-x) >> nth=60'); s = await st('sheet pick', '4_sheet_pick'); ev_card('sheet pick', s)
         check(errs, 'sheet pick: opens the event on the row', s['h1'] and s['h1'] in t, f"h1 {s['h1']!r}, row {t!r}")
         await pg.click('#q'); await pg.keyboard.type('phonograph', delay=30); await pg.wait_for_timeout(400); r = await pg.evaluate("[...document.querySelectorAll('#res .eres')].map(b=>b.textContent)"); print('event results:', r)
         check(errs, 'event search finds the phonograph', any('Edison’s phonograph' in x for x in r), repr(r))

@@ -1,6 +1,6 @@
 """Fixes from the independent check of 6 Dec 2026 (Should 4): the phone star key shows only near the Now storey, as the desktop key does. Idempotent."""
-import sys
-P = 'src/template.html'
+import sys, pathlib
+P = pathlib.Path(__file__).resolve().parents[2] / 'src/template.html'
 t = open(P, encoding='utf-8').read()
 MARK = '/* phone star key near the Now storey only (6 Dec 2026) */'
 if MARK in t: print('build_2026_12_06_fixes: already applied'); sys.exit(0)

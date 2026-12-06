@@ -2,8 +2,8 @@
 1. Every open rail panel carries a Close x at its top right (the same x the glossary term pages use).
 2. A click or tap on the map closes an open panel (a drag to pan does not). The Lenses panel stays open.
 Idempotent: asserts its anchor once; skips if already applied."""
-import sys
-P = 'src/template.html'
+import sys, pathlib
+P = pathlib.Path(__file__).resolve().parents[2] / 'src/template.html'
 t = open(P, encoding='utf-8').read()
 MARK = '/* panels-x-and-map-close (6 Dec 2026) */'
 if MARK in t:
@@ -22,7 +22,7 @@ NEW = OLD + "\n" + MARK + """
 })();"""
 t = t.replace(OLD, NEW)
 CSS_OLD = ".sheet .nz-jump:hover{border-color:#3d5a2c;color:#c4ebad;background:none}"
-assert t.count(CSS_OLD) == 1, ('nz-jump css', t.count(CSS_OLD))
-t = t.replace(CSS_OLD, CSS_OLD + "\n.sheet .nz-jump{right:46px} /* clear of the panel's Close x */")
+if t.count(CSS_OLD) == 1:      # the Nursery's jump button exists only after nursery.py; the nurserytest base has none
+  t = t.replace(CSS_OLD, CSS_OLD + "\n.sheet .nz-jump{right:46px} /* clear of the panel's Close x */")
 open(P, 'w', encoding='utf-8').write(t)
 print('build_2026_12_06_panels: applied')

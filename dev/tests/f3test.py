@@ -15,9 +15,9 @@ async def main():
             if shot: await pg.screenshot(path=f'{O}/{shot}.png')
             return s
         await pg.click('.rail button[data-sheet="styles"]'); await pg.wait_for_timeout(300)
-        n = await pg.evaluate("document.querySelectorAll('#sheet button').length"); rows = await pg.evaluate("[...document.querySelectorAll('#sheet button')].slice(0,3).map(b=>b.textContent)"); print('sheet rows', n, rows)
+        n = await pg.evaluate("document.querySelectorAll('#sheet button:not(.tp-x)').length"); rows = await pg.evaluate("[...document.querySelectorAll('#sheet button:not(.tp-x)')].slice(0,3).map(b=>b.textContent)"); print('sheet rows', n, rows)
         check(errs, 'styles sheet: lists the styles', n > 20 and all(r.startswith('☼') for r in rows), f'{n} {rows!r}')
-        await pg.click('#sheet button >> nth=0'); s = await st('first style', '1_style'); style = s['h1']
+        await pg.click('#sheet button:not(.tp-x) >> nth=0'); s = await st('first style', '1_style'); style = s['h1']
         want(errs, 'first style', s, pan=True, h1=nonempty(), glows=gt(0), rib=0)
         check(errs, 'first style: card is the first row', rows[0].startswith('☼ ' + s['h1']), f"h1 {s['h1']!r}, row {rows[0]!r}")
         check(errs, 'first style: a sun and a list entry for every place reached', s['glows'] == s['spots'] == s['list'], repr(s))
