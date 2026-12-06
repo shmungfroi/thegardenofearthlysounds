@@ -833,7 +833,7 @@ const BY = {}; document.querySelectorAll('#map .lk').forEach(p => { [p.dataset.a
 const famOf = id => (LAY.nodes[id] || {}).f || 'commons';
 const eraOf = id => N[id].period;
 const ERA = {}; LAY.eras.forEach(e => ERA[e.id] = e);
-const B = LAY.bounds; B[2] += 30;      /* room for the garden wall and its gates (Encounters) */     // the sheet's edges: the view never leaves them
+const B = LAY.bounds; B[2] += 30;      /* room for the garden wall and its gates (Encounters) */     /* the sheet's edges: the view never leaves them */
 const COARSE = () => matchMedia('(pointer: coarse)').matches;
 const say = t => { const s = document.getElementById('say'); s.textContent = ''; setTimeout(() => s.textContent = t, 30); };
 function nearFm(cx, cy) { const r0 = svg.getBoundingClientRect(); let best = null, bd = 24; for (const id in LAY.nodes) { const q = LAY.nodes[id], d = Math.hypot(r0.left + view.tx + q.x * view.k - cx, r0.top + view.ty + q.y * view.k - cy); if (d < bd && NODE[id]) { bd = d; best = NODE[id]; } } return best; }
@@ -1197,7 +1197,7 @@ function drawLens() {
   const rings = [...LENSES.filter(L => lens.on.has(L.k)).map(L => [L.c, L.set]), ...(lens.n ? [[NSWC, lens.nset]] : [])];
   const count = {}; rings.forEach(([c, set]) => set.forEach(id => { const p = LAY.nodes[id]; if (!p) return; NODE[id] && NODE[id].classList.add('ln'); const i = count[id] = (count[id] || 0) + 1;
     mk('circle', {cx: p.x, cy: p.y, r: 1.9 + i * .75, stroke: c}); }));
-  LENSES.filter(L => lens.on.has(L.k) && L.dash).forEach(L => L.dash.forEach(id => { const p = LAY.nodes[id]; if (!p) return; NODE[id] && NODE[id].classList.add('ln'); const i = count[id] = (count[id] || 0) + 1;      // a dashed ring: about this music, made without its people
+  LENSES.filter(L => lens.on.has(L.k) && L.dash).forEach(L => L.dash.forEach(id => { const p = LAY.nodes[id]; if (!p) return; NODE[id] && NODE[id].classList.add('ln'); const i = count[id] = (count[id] || 0) + 1;      /* a dashed ring: about this music, made without its people */
     mk('circle', {cx: p.x, cy: p.y, r: 1.9 + i * .75, stroke: L.c, 'stroke-dasharray': '.9 .7'}); }));
   if (lens.n.startsWith('r-')) { const c = GC.COURSES[lens.n.slice(2)], pts = c.stops.map(s => LAY.nodes[s.id]).filter(Boolean);      // a route walks its stops in teaching order
     c.stops.forEach(s => NODE[s.id] && NODE[s.id].classList.add('rtn'));

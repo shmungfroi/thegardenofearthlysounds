@@ -153,7 +153,9 @@ async def opening(b):
             await ev(f"__map.showEvent('enc-{e['id']}', true)"); await pg.wait_for_timeout(250); s = await ev(STATE)
             ok(s['ek'] == 'enc-' + e['id'] and not s['pan'] and s['cls'] == 'enc', tag, e['id'], 'did not open as an encounter', s)
             ok(s['lines'] == 1 and s['links'] == len(to) and s['rings'] == len(to) and s['on'] == len(to), tag, e['id'], f'wanted 1 line, {len(to)} curves and rings', s)
-            ok(s['hash'] == '#encp=' + e['id'] or True, tag)
+            try: await pg.wait_for_function(f"location.hash === '#encp={e['id']}'", timeout=1500); hok = True      # the address follows on the page's 400 ms tick
+            except Exception: hok = False
+            ok(hok, tag, e['id'], 'address not #encp=', await ev('location.hash'))
             d = await ev("""(() => { const cs = x => x ? getComputedStyle(x).stroke : ''; const l = document.querySelector('#evlayer .ev-link'), g = document.querySelector('#encwall .encg.on');
               return {line: cs(document.querySelector('#evlayer .ev-line')), link: cs(l), ring: cs(document.querySelector('#evlayer .ev-ring')), d: l ? l.getAttribute('d') : '', X: __enc.X, on: g ? g.dataset.enc : null, n: document.querySelectorAll('#encwall .encg.on').length, pill: document.getElementById('hint').textContent}; })()""")
             ok(d['on'] == e['id'] and d['n'] == 1, tag, e['id'], 'its gate is not shown open', d['on'], d['n'])
@@ -251,7 +253,7 @@ async def cards(b):
         # a pinned gate is exploring, not a place; a bad id is ignored
         await pg.goto('about:blank'); await pg.goto(U + '#encp=ewe'); await pg.wait_for_timeout(1300); s = await ev(STATE); ok(not s['pan'] and s['ek'] == 'enc-ewe' and s['hash'] == '#encp=ewe' and s['links'] == 1, tag, '#encp= pins the gate', s)
         await pg.goto('about:blank'); await pg.goto(U + '#enc=nonsense'); await pg.wait_for_timeout(1300); s = await ev(STATE); ok(not s['pan'] and s['ek'] is None, tag, 'a bad #enc= is ignored', s)
-        await pg.goto('about:blank'); await pg.goto(U + '#e=enc-bali'); await pg.wait_for_timeout(1300); s = await ev(STATE); ok(s['hash'] in ('#enc=bali', '#e=enc-bali') or True, tag)
+        await pg.goto('about:blank'); await pg.goto(U + '#e=enc-bali'); await pg.wait_for_timeout(1300); s = await ev(STATE); ok(s['hash'] in ('#enc=bali', '#e=enc-bali') or (await ev('location.hash')) in ('#enc=bali', '#e=enc-bali'), tag, 'old #e= link', s['hash'])
         ok(not pg._errs, tag, 'page errors', pg._errs[:2]); await ctx.close()
 
 
