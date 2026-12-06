@@ -62,3 +62,9 @@ Justin, 6 Dec 11:06: "All rec". Every draft is approved as recommended. Where a 
 "don't wait for a specialist for encounters but this is a delicate area and users should be told explicitly"
 - Encounter cards publish without waiting for a specialist. Every encounter card, the Encounters lens and the Guide carry an explicit, plain notice: these cards were written from published sources by the Garden, not yet reviewed by musicians or specialists from the tradition; corrections and objections go to the e-mail address, and an objection hides the card until it is reviewed (protocol 7). The notice wording goes to Justin with the preview.
 - Justin, 14:11: "i need to re-write the encounters disclaimer. don't push til i approve". The notice above is a placeholder until Justin's wording arrives. No push to main until he approves.
+
+## 7 Dec 2026
+- 01:21 Justin approved his Encounters disclaimer (tidied, keeping the hiding sentence). Released as **2026.12.07** (main 71ee2ba, branch release-2026.12.07); 17/17 suites PASS on 71ee2ba; verified live by no-store hash and the card text.
+- 01:23 Justin: "Don't let labels or any artefacts run over in any way that reduces the elegance of the design. This is part of the larger art pass which will include a review of all prosaic elements for my own wording." **Standing rule for the art pass:** no label, line or element may overlap, clip or crowd another. All prose is to be listed for Justin's own rewording.
+- 01:31 Justin: "Push to relay". R008 was sent to ChatGPT: an independent review of 2026.12.06.3 and 2026.12.07 (Encounters first), plus an inventory of overlaps and prose for the art pass.
+- Note: re-running `encounters.py` rewrites the encounter data from its own source. Always run `encounters_fixes.py` after it.
