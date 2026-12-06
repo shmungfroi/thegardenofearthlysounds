@@ -184,6 +184,52 @@ aside .thr-w{margin:6px 0 0 2px;font-size:13.5px} aside .thr-w b{font-weight:500
 #map #evlayer .ev-line{stroke:var(--goldhi);stroke-opacity:.55;stroke-width:.5;stroke-dasharray:3 2}
 #map #evlayer .ev-link{fill:none;stroke:var(--goldhi);stroke-opacity:.5;stroke-width:.45;stroke-dasharray:1 1.6}
 #map #evlayer .ev-ring{fill:none;stroke:var(--goldhi);stroke-width:.6}
+/* ---- Encounters (6 Dec 2026): the garden wall, its gates, and the card. One colour means "beyond the wall"; the arch and the words carry the meaning. ---- */
+:root{--enc:#9fd4e8;--enchi:#d9eff7}
+#map #encwall .enc-wall{stroke:#ece2c8;stroke-opacity:.26;stroke-width:2.2px;stroke-dasharray:6 1;vector-effect:non-scaling-stroke;fill:none;pointer-events:none}
+#map #encwall .enc-cap{stroke:#ece2c8;stroke-opacity:.4;stroke-width:1px;vector-effect:non-scaling-stroke;fill:none;pointer-events:none}
+#map #encwall .encg{cursor:pointer;outline:none}
+#map #encwall .encg .hitc{fill:#000;fill-opacity:0}
+#map #encwall .enc-arch{fill:#0b0906;stroke:var(--enc);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+#map #encwall .enc-leaf{stroke:var(--enc);stroke-opacity:.55;stroke-width:.8}
+#map #encwall .enc-sill{stroke:var(--enc);stroke-width:1.3;stroke-linecap:round}
+#map #encwall .enc-n{font:600 7.4px Outfit,sans-serif;fill:var(--enchi);text-anchor:middle;pointer-events:none}
+#map #encwall .encg:hover .enc-arch,#map #encwall .encg:focus-visible .enc-arch{stroke:var(--enchi);fill:#16252b}
+#map #encwall .encg:focus-visible .enc-sill{stroke:var(--enchi)}
+#map #encwall .encg.on .enc-arch{fill:var(--enc);fill-opacity:.9;stroke:var(--enchi)} #map #encwall .encg.on .enc-leaf{display:none} #map #encwall .encg.on .enc-sill{stroke:var(--enchi)}
+#map.focus #encwall .encg:not(.on){opacity:.4} body.nzon #map #encwall{opacity:.25;pointer-events:none}
+#map #evlayer.enc .ev-line{stroke:var(--enc);stroke-opacity:.6}
+#map #evlayer.enc .ev-link{stroke:var(--enc);stroke-opacity:.85;stroke-width:.6;stroke-dasharray:3.2 1.1 .5 1.1}
+#map #evlayer.enc .ev-ring{stroke:var(--enc);stroke-width:.8}
+#res .xres small{color:var(--enc)}
+.enc-note{font-size:12.5px;line-height:1.5;color:var(--ivory);background:#0f171b;border-left:2px solid var(--enc);border-radius:0 8px 8px 0;padding:9px 12px;margin:14px 0}
+.enc-note b{color:var(--enc);font-weight:500} .enc-note a{color:var(--enchi)}
+.sheet .enc-note{margin:10px 0 14px}
+.sheet .enc-b small{color:var(--enc)} .sheet h3.enc-sh{margin-top:4px} .sheet h3.enc-sh + .lnote{margin-top:0}
+aside .enc-k{color:var(--enc)}
+aside .enc-trad{color:var(--ivory);margin:2px 0 10px;font-size:14px}
+aside dl.enc-facts{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;margin:0 0 4px;font-size:13px;line-height:1.45}
+aside dl.enc-facts dt{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);padding-top:2px}
+aside dl.enc-facts dd{margin:0}
+aside h3.enc-h{display:flex;align-items:center;gap:10px;color:var(--enc)}
+aside h3.enc-h i{flex:none;display:inline-flex;align-items:flex-end;justify-content:center;width:19px;height:23px;padding-bottom:1px;box-sizing:border-box;border:1px solid var(--enc);border-bottom-width:2px;border-radius:10px 10px 0 0;font:500 12px Outfit,sans-serif;letter-spacing:0;font-style:normal;color:var(--enchi)}
+aside .enc-hear{margin:0 0 12px}
+aside .enc-hear a.enc-rec{color:var(--goldhi);text-decoration:none;border-bottom:1px solid #5d5546;font-size:15px} aside .enc-hear a.enc-rec:hover{border-color:var(--gold)}
+aside .enc-lab{display:inline-block;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--enc);border:1px solid #33525e;border-radius:9px;padding:0 8px;margin:5px 0 3px}
+aside .enc-hear p,aside .enc-none{font-size:13px;color:var(--muted);margin:2px 0 0}
+aside .enc-none{margin:0 0 8px;padding-left:12px;border-left:1px dotted #5d5546}
+aside ul.enc-works{list-style:none;padding:0;margin:0} aside ul.enc-works li{margin:0 0 13px}
+aside ul.enc-works b{font-weight:500;color:var(--ivory)} aside ul.enc-works .by{display:block;font-size:12.5px;color:var(--muted)}
+aside ul.enc-works .wn{font-size:12.5px;margin:2px 0;color:var(--ivory)}
+aside ul.enc-works .acts button{all:unset;cursor:pointer;font-size:12px;border:1px solid #33525e;border-radius:12px;padding:1px 10px;color:var(--enchi)} aside ul.enc-works .acts button:hover{border-color:var(--enc)}
+aside ul.enc-works .acts button:focus-visible{outline:2px solid var(--enchi);outline-offset:2px}
+aside .enc-also{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+aside .enc-today{margin:16px 0 0;padding:10px 12px;border:1px solid #3a3222;border-radius:10px;background:#15120b;font-size:13.5px} aside .enc-today small{display:block;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+aside details.enc-t ul.src{padding-left:18px;font-size:13px} aside details.enc-t ul.src li{margin-bottom:5px}
+aside details.enc-t p{font-size:13px} aside details.enc-t .enc-rev{color:var(--enc)}
+aside .enc-on{margin:14px 0;padding:9px 12px;border-left:2px solid var(--enc);background:#0f171b;border-radius:0 8px 8px 0;font-size:13.5px}
+aside .enc-on small{display:block;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--enc);margin-bottom:3px} aside .enc-on p{margin:3px 0} aside .enc-on .lk-b{color:var(--enchi)} aside .enc-on em{font-style:normal;color:var(--muted);font-size:12.5px}
+
 aside .ev-b{color:#e8c46a} aside .evto{list-style:none;padding:0} aside .evto li{margin-bottom:8px} aside .evto small{color:var(--muted)}
 /* F5 lenses: matching lanterns keep their light and wear a ring; the rest fall quiet */
 #map.lensed:not(.focus) .fm:not(.ln):not(.soil){opacity:.22}
@@ -786,7 +832,7 @@ const BY = {}; document.querySelectorAll('#map .lk').forEach(p => { [p.dataset.a
 const famOf = id => (LAY.nodes[id] || {}).f || 'commons';
 const eraOf = id => N[id].period;
 const ERA = {}; LAY.eras.forEach(e => ERA[e.id] = e);
-const B = LAY.bounds;     // the sheet's edges: the view never leaves them
+const B = LAY.bounds; B[2] += 30;      /* room for the garden wall and its gates (Encounters) */     // the sheet's edges: the view never leaves them
 const COARSE = () => matchMedia('(pointer: coarse)').matches;
 const say = t => { const s = document.getElementById('say'); s.textContent = ''; setTimeout(() => s.textContent = t, 30); };
 function nearFm(cx, cy) { const r0 = svg.getBoundingClientRect(); let best = null, bd = 24; for (const id in LAY.nodes) { const q = LAY.nodes[id], d = Math.hypot(r0.left + view.tx + q.x * view.k - cx, r0.top + view.ty + q.y * view.k - cy); if (d < bd && NODE[id]) { bd = d; best = NODE[id]; } } return best; }
@@ -873,7 +919,7 @@ function pinPill() {      // the pill names what is pinned, offers the card, and
   const h = $('#hint'); h.innerHTML = ''; let name = '', what = '';
   if (spot && N[spot]) { name = N[spot].t; const n = (BY[spot] || []).length; what = `${n} connection${n === 1 ? '' : 's'}`; }
   else if (tkey && VOICES[tkey]) { name = VOICES[tkey].name; const n = VOICES[tkey].forms.length; what = `${n} lantern${n === 1 ? '' : 's'}`; }
-  else if (ekey && EVENTS[ekey]) { name = EVENTS[ekey].t; const n = (EVENTS[ekey].to || []).length; what = `${EVENTS[ekey].d} · ${n} lantern${n === 1 ? '' : 's'}`; }
+  else if (ekey && EVENTS[ekey]) { name = EVENTS[ekey].t; const n = (EVENTS[ekey].to || []).length; what = `${EVENTS[ekey].enc ? 'encounter · ' : ''}${EVENTS[ekey].d} · ${n} lantern${n === 1 ? '' : 's'}`; }
   const show = !!name && !document.body.classList.contains('pan'); document.body.classList.toggle('pinned', show); if (!show) { h.style.display = 'none'; return; }
   el('b', '', h, name); h.append(` · ${what} ·`); el('span', 'open', h, 'Open card ›'); el('span', 'esc', h, COARSE() ? 'Pinned · tap the map to let go' : 'Pinned · Esc to release'); h.style.display = 'block'; }
 function hidePill() { $('#hint').style.display = 'none'; document.body.classList.remove('pinned'); }
@@ -895,6 +941,7 @@ function card(id) {
   const f = famAt(LAY.nodes[id].x), n = N[id];
   const fams = [famOf(id), ...(n.also || [])].filter((x, i, a) => LAY.fams[x] && a.indexOf(x) === i).map(x => ({name: FN(x), c: FC(x)}));
   window.GardenCard.render(panel, id, {go: o => choose(o, true), close: () => stepBack(), thread: k => showThread(k), event: e => showEvent(e), reachGo: (g, yr) => reachGo(g, yr), route: lens.n && lens.n.startsWith('r-') ? lens.n.slice(2) : null, walk: k => setCourse(k ? 'r-' + k : ''), famName: FN(f), eraName: (ERA[n.period] || {}).name || '', fams, minaret: MINARET[id] || ''});
+  encOnCard(id);
 }
 
 /* ---------- F2 voices: a composer's gold thread through every lantern they wrote in ---------- */
@@ -928,7 +975,7 @@ function showThread(key, quiet) { quitWalk();
 function clearThread() { if (!tkey) return; STAR[tkey] && STAR[tkey].classList.remove('me'); tkey = null; gThread.innerHTML = ''; if (nav === 4) nav = null; }
 
 /* ---------- F4 time: 91 events on the storey gutter, the event card, and a time marker ---------- */
-const EVENTS = window.GardenCard.EVENTS, EVL = Object.values(EVENTS).sort((a, b) => a.y - b.y);
+const EVENTS = Object.assign({}, window.GardenCard.EVENTS), EVL = Object.values(EVENTS).sort((a, b) => a.y - b.y);      /* a copy: encounters join it below, and stay out of the events gutter and the lantern cards’ ‘Made possible by’ */
 const yOfYear = yr => { const e = LAY.eras.find(z => yr >= z.start && yr < z.end) || (yr < LAY.eras[0].start ? LAY.eras[0] : LAY.eras[LAY.eras.length - 1]); const t = Math.max(0, Math.min(1, (yr - e.start) / (e.end - e.start))); return e.bottom - 8 - t * (e.bottom - e.top - 16); };
 const yearOfY = y => { const e = LAY.eras.find(z => y >= z.top && y <= z.bottom); if (!e) return null; const t = Math.max(0, Math.min(1, (e.bottom - 8 - y) / (e.bottom - e.top - 16))); return Math.round(e.start + t * (e.end - e.start)); };
 const gEvent = document.createElementNS(SVGNS, 'g'); gEvent.setAttribute('id', 'evlayer'); cam.insertBefore(gEvent, gThread);
@@ -944,18 +991,89 @@ function showEvent(id, quiet) { quitWalk();
   if (quiet && document.body.classList.contains('pan')) { document.body.classList.remove('pan'); measure(); clamp(view); } hidePill(); spot = null; sel = null; ekey = id; nav = 3; previewYear(null);
   svg.classList.add('focus'); document.querySelectorAll('#map .on,#map .me').forEach(x => { x.classList.remove('on', 'me'); if (x.classList.contains('fm')) x.removeAttribute('transform'); });
   const to = (e.to || []).filter(i => LAY.nodes[i]); to.forEach(i => NODE[i] && NODE[i].classList.add('on'));
-  gEvent.innerHTML = ''; const mk = (t, a) => { const z = document.createElementNS(SVGNS, t); for (const k in a) z.setAttribute(k, a[k]); gEvent.appendChild(z); return z; };
-  mk('line', {x1: B[0], x2: B[2], y1: e.wy, y2: e.wy, class: 'ev-line'});
-  to.forEach(i => { const p = LAY.nodes[i], mx = (B[0] + p.x) / 2; mk('path', {d: `M${B[0] + 4},${e.wy} Q${p.x},${e.wy} ${p.x},${p.y}`, class: 'ev-link'}).dataset.to = i; mk('circle', {cx: p.x, cy: p.y, r: 2.4, class: 'ev-ring'}); });
+  gEvent.innerHTML = ''; gEvent.setAttribute('class', e.enc ? 'enc' : ''); const mk = (t, a) => { const z = document.createElementNS(SVGNS, t); for (const k in a) z.setAttribute(k, a[k]); gEvent.appendChild(z); return z; };
+  mk('line', {x1: B[0], x2: e.enc ? ENCX : B[2], y1: e.wy, y2: e.wy, class: 'ev-line'});
+  to.forEach(i => { const p = LAY.nodes[i], mx = (B[0] + p.x) / 2; mk('path', {d: `M${e.enc ? ENCX - 4 : B[0] + 4},${e.wy} Q${p.x},${e.wy} ${p.x},${p.y}`, class: 'ev-link'}).dataset.to = i; mk('circle', {cx: p.x, cy: p.y, r: 2.4, class: 'ev-ring'}); });
   if (quiet) { hits(); apply(); pinPill(); return; }
-  window.GardenCard.renderEvent(panel, id, {go: o => { clearEvent(); choose(o, true); }, close: () => stepBack(), famName: i => FN(famAt(LAY.nodes[i].x))}); addShare();
+  (e.enc ? encCard : window.GardenCard.renderEvent)(panel, id, {go: o => { clearEvent(); choose(o, true); }, close: () => stepBack(), famName: i => FN(famAt(LAY.nodes[i].x))}); addShare();
   document.body.classList.add('pan'); measure(); clamp(view);
-  const xs = to.map(i => LAY.nodes[i].x).concat([B[0] + 20]), ys = to.map(i => LAY.nodes[i].y).concat([e.wy]);
+  const xs = to.map(i => LAY.nodes[i].x).concat([B[0] + 20]), ys = to.map(i => LAY.nodes[i].y).concat([e.wy]); if (e.enc) { xs.pop(); xs.push(ENCX + 10, ENCX - 150); }
   const x0 = Math.min(...xs) - 40, x1 = Math.max(...xs) + 50, y0 = Math.min(...ys) - 22, y1 = Math.max(...ys) + 16;
   flyTo(Math.max(KMIN(), Math.min(6, aw / (x1 - x0), (ah - 60) / (y1 - y0))), (x0 + x1) / 2, (y0 + y1) / 2 + 6); hits(); apply(); }
-function clearEvent() { if (!ekey) return; ekey = null; gEvent.innerHTML = ''; if (nav === 3) nav = null; hits(); }
+function clearEvent() { if (!ekey) return; ekey = null; gEvent.innerHTML = ''; gEvent.setAttribute('class', ''); if (nav === 3) nav = null; hits(); }
 svg.addEventListener('mousemove', e => { if (ekey || drag) return; if (e.target.closest('#hit')) return previewYear(null); const r = svg.getBoundingClientRect(), wy = (e.clientY - r.top - view.ty) / view.k, yr = yearOfY(wy); if (yr == null) return previewYear(null); previewYear(wy, 'c.' + yr); });
 svg.addEventListener('mouseleave', () => { if (!ekey) previewYear(null); });
+/* encounters (6 Dec 2026) */
+/* ---------- Encounters: gates in the garden wall, where Western art music met another tradition. Every card is written from published sources; the notice below is shown on every card, on the lens and in the Guide. ---------- */
+const ENC_NOTICE = "About these encounters. The Garden wrote these cards from published sources. Musicians and specialists from these traditions have not yet reviewed them. If something here is wrong, or shouldn’t be shown, please e-mail shmungfroi@gmail.com. A card that someone objects to is hidden until it has been reviewed.";
+const ENCX = B[2] - 16, ENCL = (D.encounters || []).filter(e => !e.hidden).map(e => { const key = 'enc-' + e.id;
+  (e.works || []).forEach(w => { if (w.l) w.i = N[w.l] ? (N[w.l].works || []).findIndex(x => x[0] === w.w) : -1; });
+  const to = [...new Set((e.works || []).filter(w => w.l && w.ring !== false && w.i >= 0 && LAY.nodes[w.l]).map(w => w.l))];
+  const E = {id: key, enc: true, slug: e.id, y: e.y, d: e.d, t: e.t, to, src: e, find: [e.t, e.trad, e.kind, e.find || ''].join(' ')}; EVENTS[key] = E; return E; }).sort((a, b) => a.y - b.y);
+const ENC_SET = new Set(); ENCL.forEach(E => E.to.forEach(i => ENC_SET.add(i)));
+const gWall = document.createElementNS(SVGNS, 'g'); gWall.setAttribute('id', 'encwall'); cam.insertBefore(gWall, cam.querySelector(':scope > .fm'));      /* under the lanterns, so a lit lantern’s name is never covered by a gate */
+{ const mk = (t, a, par = gWall) => { const z = document.createElementNS(SVGNS, t); for (const k in a) z.setAttribute(k, a[k]); par.appendChild(z); return z; };
+  mk('line', {class: 'enc-wall', x1: ENCX, x2: ENCX, y1: LAY.ground, y2: LAY.present - 6}); mk('path', {class: 'enc-cap', d: `M${ENCX - 2.6},${LAY.present - 6}H${ENCX + 2.6}M${ENCX - 2.6},${LAY.ground}H${ENCX + 2.6}`});
+  ENCL.forEach(E => { E.wy = yOfYear(E.y); const g = mk('g', {class: 'encg', tabindex: 0, role: 'button', 'aria-label': `Encounter: ${E.t}, ${E.d}. A gate in the garden wall.`}); g.dataset.enc = E.slug; E.g = g;
+    g.innerHTML = '<rect class="hitc" x="-8" y="-9" width="16" height="18"/><path class="enc-arch" d="M-3.6,5.2V-1.6A3.6,3.6 0 0 1 3.6,-1.6V5.2"/><path class="enc-leaf" d="M0,-5V5.2"/><path class="enc-sill" d="M-5.4,5.2H5.4"/>'; }); }
+const ENCC = [];      /* gates that would touch at this zoom stand as one numbered gate; come closer and they part */
+function encSync() { const k = view.k, m = Math.max(.6, Math.min(1.15, k / .6)), sep = 11.5 * m / k, on = ekey && EVENTS[ekey] && EVENTS[ekey].enc ? EVENTS[ekey] : null, groups = [];
+  ENCL.filter(E => E !== on).forEach(E => { const g = groups[groups.length - 1]; if (g && Math.abs(g[g.length - 1].wy - E.wy) < sep) g.push(E); else groups.push([E]); });
+  const put = (g, y) => g.setAttribute('transform', `translate(${ENCX},${y}) scale(${m / k})`); let c = 0;
+  groups.forEach(G => { if (G.length === 1) { G[0].g.style.display = ''; G[0].g.classList.remove('on'); return put(G[0].g, G[0].wy); }
+    G.forEach(E => { E.g.style.display = 'none'; E.g.classList.remove('on'); });
+    let z = ENCC[c++]; if (!z) { z = document.createElementNS(SVGNS, 'g'); z.setAttribute('class', 'encg encc'); z.setAttribute('tabindex', 0); z.setAttribute('role', 'button'); gWall.appendChild(z); ENCC.push(z);
+      z.innerHTML = '<rect class="hitc" x="-9" y="-9" width="18" height="18"/><path class="enc-arch" d="M-5.4,5.2V-.6A5.4,5.4 0 0 1 5.4,-.6V5.2"/><path class="enc-sill" d="M-7.2,5.2H7.2"/><text class="enc-n" x="0" y="3.6"></text>'; }
+    z._m = G; z.style.display = ''; z.lastChild.textContent = G.length; z.setAttribute('aria-label', `${G.length} encounters, ${G[0].y} to ${G[G.length - 1].y}. Come closer to open each gate.`); put(z, G.reduce((a, E) => a + E.wy, 0) / G.length); });
+  for (; c < ENCC.length; c++) { ENCC[c].style.display = 'none'; ENCC[c]._m = null; }
+  if (on) { on.g.style.display = ''; on.g.classList.add('on'); put(on.g, on.wy); gWall.appendChild(on.g); } }
+function encNear(G) { const gap = Math.min(...G.slice(1).map((E, i) => Math.abs(E.wy - G[i].wy))), k = Math.min(KMAX, Math.max(view.k * 1.6, 15 / Math.max(.5, gap))), cy = G.reduce((a, E) => a + E.wy, 0) / G.length;
+  nav = null; flyTo(k, ENCX + 16 - (aw / 2) / k, cy); }
+function encOpen(E, ev) { if (ev && ev.shiftKey) return; tip.style.display = 'none'; if (ekey === E.id && !document.body.classList.contains('pan')) showEvent(E.id); else showEvent(E.id, true); }      /* like an event mark: the first click pins, the second opens the card */
+gWall.addEventListener('click', e => { const g = e.target.closest('.encg'); if (!g) return; e.stopPropagation(); if (moved) return; tip.style.display = 'none'; if (g._m) return encNear(g._m); encOpen(EVENTS['enc-' + g.dataset.enc], e); });
+gWall.addEventListener('keydown', e => { const g = e.target.closest('.encg'); if (!g || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); if (g._m) return encNear(g._m); showEvent('enc-' + g.dataset.enc); });
+gWall.addEventListener('mousemove', e => { const g = e.target.closest('.encg'); if (!g) return; const G = g._m, E = G ? null : EVENTS['enc-' + g.dataset.enc]; if (E && !ekey) previewYear(E.wy, E.d);
+  tip.innerHTML = G ? `<small class="kick">∩ ${G.length} encounters · gates in the garden wall</small>${G.map(X => `<small><b>${X.t}</b> · ${X.d}</small>`).join('')}<small>click to come closer</small>`
+    : `<small class="kick">∩ Encounter · a gate in the garden wall</small><b>${E.t}</b><small>${E.d} · ${E.src.kind}</small><small>${E.to.length ? 'click to see the lantern' + (E.to.length === 1 ? '' : 's') + ' holding a work it shaped; click again for the card' : 'click, then click again for the card'}</small>`;
+  tip.style.display = 'block'; tip.style.left = Math.max(8, Math.min(innerWidth - 310, e.clientX - 300)) + 'px'; tip.style.top = (e.clientY + 16) + 'px'; });
+gWall.addEventListener('mouseout', e => { if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.encg') === e.target.closest('.encg')) return; tip.style.display = 'none'; if (!ekey) previewYear(null); });
+function encNotice(parent, before) { const p = el('p', 'enc-note', null), m = ENC_NOTICE.match(/^(.*?\.)\s+(.*)$/), lead = m ? m[1] : '', rest = m ? m[2] : ENC_NOTICE; if (lead) { el('b', '', p, lead); p.append(' '); }
+  rest.split(/([\w.+-]+@[\w-]+\.[\w.]*\w)/).forEach((s, i) => { if (i % 2) { const a = el('a', '', p, s); a.href = 'mailto:' + s; } else p.append(s); }); if (parent) parent.insertBefore(p, before || null); return p; }
+function encRich(p, text) { String(text || '').split('**').forEach((s, i) => { if (!s) return; if (i % 2) el('b', '', p, s); else p.append(s); }); return p; }
+function encExt(parent, href, text, cls) { const a = el('a', cls || '', parent, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
+function encCard(panel, key, ctx) { const E = EVENTS[key]; if (!E || !E.enc) return; const e = E.src; panel.textContent = ''; panel.scrollTop = 0;
+  const x = el('button', 'x', panel, '×'); x.setAttribute('aria-label', 'Close'); x.addEventListener('click', ctx.close);
+  el('div', 'k enc-k', panel, 'Encounter · beyond the wall'); el('h1', '', panel, e.t); el('p', 'enc-trad', panel, e.trad);
+  const dl = el('dl', 'enc-facts', panel); [['Kind', e.kind], ['Gate', e.d], ['Contact', e.contact], ['Works', e.dates]].forEach(([a, b]) => { el('dt', '', dl, a); el('dd', '', dl, b); });
+  encNotice(panel);
+  const part = (n, t) => { const h = el('h3', 'enc-h', panel); el('i', '', h, n); h.append(t); };
+  part(1, 'Hear it first');
+  (e.hear || []).forEach(r => { const d = el('div', 'enc-hear', panel); encExt(d, r.u, r.t + ' ↗', 'enc-rec'); el('br', '', d); el('span', 'enc-lab', d, r.label); el('p', '', d, r.note); });
+  (e.nohear || []).forEach(r => { const p = el('p', 'enc-none', panel, r.t); if (r.u) { p.append(' '); encExt(p, r.u, r.ut || 'Source ↗'); } });
+  part(2, 'What happened'); encRich(el('p', '', panel), e.happened);
+  part(3, 'What crossed over, and how'); encRich(el('p', '', panel), e.crossed);
+  part(4, 'Then hear');
+  const row = (ul, w) => { const li = el('li', '', ul), n = w.l && N[w.l], W = n && w.i >= 0 ? n.works[w.i] : null; el('b', '', li, W ? W[0] : w.t); el('span', 'by', li, W ? `${W[1]} · ${W[2]}` : `${w.by} · ${w.d}`); if (w.note) el('p', 'wn', li, w.note);
+    const acts = el('div', 'acts', li), med = W ? (((G.ATLAS.full[w.l] || {}).media || [])[w.i] || []) : [w.u];
+    if (W) { const b = el('button', '', acts, 'In the lantern: ' + n.t + ' ›'); b.type = 'button'; b.addEventListener('click', () => ctx.go(w.l)); }
+    if (med[0]) encExt(acts, med[0], 'Listen ↗'); else el('span', 'pending', acts, 'No reliable recording yet'); if (w.x) encExt(acts, w.x[0], w.x[1]); };
+  const main = (e.works || []).filter(w => w.ring !== false && (!w.l || w.i >= 0)), also = (e.works || []).filter(w => w.ring === false && w.i >= 0);
+  if (main.length) { const ul = el('ul', 'enc-works', panel); main.forEach(w => row(ul, w)); }
+  if (also.length) { el('p', 'enc-also', panel, 'Also in the Garden · not ringed for this encounter'); const ul = el('ul', 'enc-works', panel); also.forEach(w => row(ul, w)); }
+  { const d = el('div', 'enc-today', panel); el('small', '', d, 'Today'); d.append(e.today); if (e.todayLink) { d.append(' '); encExt(d, e.todayLink[0], e.todayLink[1]); } }
+  const t = el('details', 'sec enc-t', panel); el('summary', '', t, 'For teachers: sources, protocol and review');
+  el('small', 'tp-k', t, 'Sources'); const ul = el('ul', 'src', t); (e.src || []).forEach(([a, u]) => { const li = el('li', '', ul); if (u) encExt(li, u, a + ' ↗'); else li.append(a); });
+  el('p', '', t, e.inside); { const p = el('p', '', t); el('b', '', p, 'Protocol. '); p.append(e.prot + ' Recordings are linked, never copied or played in the page; each is labelled historical, reconstruction or contemporary practice.'); }
+  el('p', 'enc-rev', t, 'Specialist review: ' + e.review + '.');
+  el('p', 'pnote', panel, 'Links open in a new tab. Recordings belong to their owners and are linked, not copied.');
+  el('p', 'respect', panel, 'This Garden is presented with respect for every musician and culture it includes. To raise a cultural concern or report an incorrect link, contact Justin Ossher, the creator of this Garden, at any time.'); }
+function encOnCard(id) { if (!ENC_SET.has(id) || panel.querySelector('.enc-on')) return; const box = el('div', 'enc-on', null); el('small', '', box, 'Encounters · beyond the wall');
+  ENCL.filter(E => E.to.includes(id)).forEach(E => { const p = el('p', '', box), b = el('button', 'lk-b', p, '∩ ' + E.t); b.type = 'button'; b.addEventListener('click', () => showEvent(E.id));
+    p.append(' '); el('em', '', p, '(' + E.d + ') shaped a work here: ' + E.src.works.filter(w => w.l === id && w.ring !== false && w.i >= 0).map(w => w.w).join('; ') + '.'); });
+  const at = [...panel.querySelectorAll('details.sec')].find(d => d.querySelector('summary') && d.querySelector('summary').textContent === 'Connections') || panel.querySelector('.respect'); if (at) panel.insertBefore(box, at); else panel.appendChild(box); }
+function encSheetList(sheet) { el('h3', 'enc-sh', sheet, 'ENCOUNTERS · ' + ENCL.length); el('p', 'lnote', sheet, 'Gates in the garden wall: where Western art music met another tradition. Each opens at the year of first contact.');
+  ENCL.forEach(E => { const b = el('button', 'enc-b', sheet, '∩ ' + E.t); el('small', '', b, E.d + ' · ' + E.src.kind.toLowerCase()); b.onclick = () => { closeSheet(); showEvent(E.id); }; }); encNotice(sheet); }
+
 
 /* ---------- F3 styles and form bands: a style's light falls across the minarets it reached; a form's gold band ties the minarets that use it ---------- */
 const gReach = document.createElementNS(SVGNS, 'g'); gReach.setAttribute('id', 'reach'); cam.insertBefore(gReach, cam.querySelector(':scope > .fm'));
@@ -1003,7 +1121,7 @@ function hits() { gHit.innerHTML = ''; const here = sel || spot; const add = (sr
   document.querySelectorAll('#lens .rt-line').forEach(p => add(p, ev => { const a = p.dataset.a, b = p.dataset.b, ia = +p.dataset.ia, ib = +p.dataset.ib;
     let to = sel === a ? b : sel === b ? a : null; if (!to && ev) { const r = svg.getBoundingClientRect(), wx = (ev.clientX - r.left - view.tx) / view.k, wy = (ev.clientY - r.top - view.ty) / view.k, A = LAY.nodes[a], B2 = LAY.nodes[b]; to = Math.hypot(A.x - wx, A.y - wy) < Math.hypot(B2.x - wx, B2.y - wy) ? a : b; }
     to = to || b; const n = to === a ? ia : ib; return {to, html: `Route step ${ia + 1} → ${ib + 1}<small>to stop ${n + 1}: ${N[to].t}</small>`}; }));
-  document.querySelectorAll('#evlayer .ev-link').forEach(p => add(p, () => ({to: p.dataset.to, html: `<b>${EVENTS[ekey].t}</b> made possible <b>${N[p.dataset.to].t}</b><small>click to travel there</small>`}))); }
+  document.querySelectorAll('#evlayer .ev-link').forEach(p => add(p, () => ({to: p.dataset.to, html: `<b>${EVENTS[ekey].t}</b> ${EVENTS[ekey].enc ? 'shaped a work in' : 'made possible'} <b>${N[p.dataset.to].t}</b><small>click to travel there</small>`}))); }
 // a lantern's own links are read by the trace, not here
 gHit.addEventListener('mousemove', e => { const z = e.target; if (!z._info || (z._src && z._src.classList.contains('lk'))) return; const info = z._info(e); document.querySelectorAll('#map .hov').forEach(x => x !== z._src && x.classList.remove('hov')); z._src.classList.add('hov');
   tip.innerHTML = info.html; tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 310, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 16) + 'px'; });
@@ -1067,7 +1185,8 @@ const LENSES = [
   {k: 'a', t: 'The Americas & Australia', c: '#8fbf6a', set: formsOf(V => V.region === 'A' || V.region === 'U'), d: 'lanterns with a composer from the Americas or Australia'},
   {k: 'o', t: 'Oral & folk sources', c: '#ece2c8', set: mapIds(['commons', ...D.links.filter(l => l[0] === 'commons').map(l => l[1])]), d: 'the commons and the lanterns it feeds'},
   {k: 'i', t: 'Aboriginal and Torres Strait Islander music', c: '#d9a441', set: mapIds([...GC.STRAND, 'conopera', 'artjazz']), d: 'lanterns led by Aboriginal and Torres Strait Islander artists',
-    dash: mapIds(['newaus', 'pwballet', 'pwopera', 'folksong', 'quartetnow', 'holymin', 'ausorch']), dd: 'drawn from Aboriginal culture by others, now questioned'}];      // option C, approved by Justin 14 Nov 20:49
+    dash: mapIds(['newaus', 'pwballet', 'pwopera', 'folksong', 'quartetnow', 'holymin', 'ausorch']), dd: 'drawn from Aboriginal culture by others, now questioned'},
+  {k: 'x', t: 'Encounters', c: '#9fd4e8', set: mapIds(ENC_SET), d: 'lanterns holding a work shaped by an encounter'}];      /* one ring style; fairness is judged in words on each card */      // option C, approved by Justin 14 Nov 20:49
 const lens = {on: new Set(), n: '', nset: new Set()}; const NSWC = '#f0d48a';
 const nswName = key => (GC.NSW.A.find(a => a.key === key) || {}).t || '';
 function drawLens() {
@@ -1110,7 +1229,7 @@ const mx = x => mox + (x - B[0]) * ms, my = y => moy + (y - B[1]) * ms;
   s += `<rect id="mmv" fill="#f0d48a22" stroke="#f0d48a" stroke-width="1.2" rx="1.5"/></svg>`; $('#mm').innerHTML = s; }
 const mmv = () => $('#mmv');
 $('#mm').addEventListener('click', e => { nav = null; const r = $('#mm').getBoundingClientRect(), x = B[0] + (e.clientX - r.left - mox) / ms, y = B[1] + (e.clientY - r.top - moy) / ms; flyTo(Math.max(view.k, K_FAMILY()), x, y); });
-function placeEvents() {
+function placeEvents() { encSync();
   const oy = svg.getBoundingClientRect().top, lanes = []; const x0 = 64 + 146 - 13;
   EVL.forEach(e => { const b = EVEL[e.id], sy = oy + view.ty + e.wy * view.k, vis = sy > oy + 4 && sy < innerHeight - 110; b.style.display = vis ? '' : 'none'; if (!vis) return;
     let ln = 0; while (lanes[ln] != null && Math.abs(lanes[ln] - sy) < 11) ln++; if (ln > 1 && e.id !== ekey) { b.style.display = 'none'; return; } lanes[ln] = sy; b.style.top = (sy - 4) + 'px'; b.style.left = (x0 - ln * 10) + 'px'; b.classList.toggle('on', e.id === ekey); }); }
@@ -1127,7 +1246,7 @@ function chrome() {
     v.setAttribute('x', mx(x0)); v.setAttribute('y', my(y0)); v.setAttribute('width', Math.max(2, (x1 - x0) * ms)); v.setAttribute('height', Math.max(2, (y1 - y0) * ms)); }
   document.querySelectorAll('.rung').forEach(r => r.classList.toggle('cur', +r.dataset.l === lv));
   const cr = $('#crumbs'); cr.innerHTML = ''; const add = (t, fn, last) => { if (cr.childNodes.length) el('em', '', cr, '›'); const b = el('button', last ? 'last' : '', cr, t); b.onclick = fn; };
-  if (ekey) { const steps = [['Garden', home], ['Events', () => openSheet('events', $('.rail button[data-sheet=events]'))], [EVENTS[ekey].t, () => showEvent(ekey)]]; steps.forEach(([t, fn], i) => add(t, fn, i === steps.length - 1)); $('.rung[data-l="4"]').hidden = true; placeEvents(); return; }
+  if (ekey) { const steps = [['Garden', home], [EVENTS[ekey].enc ? 'Encounters' : 'Events', () => openSheet('events', $('.rail button[data-sheet=events]'))], [EVENTS[ekey].t, () => showEvent(ekey)]]; steps.forEach(([t, fn], i) => add(t, fn, i === steps.length - 1)); $('.rung[data-l="4"]').hidden = true; placeEvents(); return; }
   if (tkey) { const steps = [['Garden', home], ['Voices', () => openSheet('voices', $('.rail button[data-sheet=voices]'))], [VOICES[tkey].name, () => showThread(tkey)]]; steps.forEach(([t, fn], i) => add(t, fn, i === steps.length - 1)); $('.rung[data-l="4"]').hidden = false; placeEvents(); return; }
   $('.rung[data-l="4"]').hidden = true; placeEvents();
   const steps = [['Garden', home]]; if (f) steps.push([FN(f).replace(/^THE /, '').toLowerCase().replace(/^./, c => c.toUpperCase()), () => { closePanel(); clearSpot(); goFamily(f); }]);
@@ -1307,20 +1426,22 @@ q.addEventListener('input', () => { res.innerHTML = ''; const r = results(q.valu
   const es = sv.length < 3 ? [] : EVL.filter(e => fold(e.t).includes(sv)).slice(0, 4); if (es.length) res.style.display = 'flex';
   const rs = sv.length < 3 ? [] : Object.entries(window.GardenCard.COURSES).filter(([k, c]) => fold(c.name).includes(sv)).slice(0, 4); if (rs.length) res.style.display = 'flex';
   rs.forEach(([k, c]) => { const b = el('button', 'rres', res, '⟿ ' + c.name.replace('HSC Preliminary year · ', '').replace('Thread: the ', 'The ').replace('Thread: ', '')); b.setAttribute('role', 'option'); el('small', '', b, `${c.group === 'Threads' ? 'thread' : 'course route'} · ${c.stops.length} stops`); b.onclick = () => { res.style.display = 'none'; q.value = ''; q.blur(); closePanel(); clearSpot(); setCourse('r-' + k); }; });
+  const xs = sv.length < 3 ? [] : ENCL.filter(E => fold(E.find).includes(sv)).slice(0, 4); if (xs.length) res.style.display = 'flex';
+  xs.forEach(E => { const b = el('button', 'xres', res, '∩ ' + E.t); b.setAttribute('role', 'option'); el('small', '', b, `encounter · ${E.d}`); b.onclick = () => { res.style.display = 'none'; q.value = ''; q.blur(); showEvent(E.id); }; });
   es.forEach(e => { const b = el('button', 'eres', res, '◆ ' + e.t); b.setAttribute('role', 'option'); el('small', '', b, `event · ${e.d}`); b.onclick = () => { res.style.display = 'none'; q.value = ''; q.blur(); showEvent(e.id); }; });
   vs.forEach(V => { const b = el('button', 'vres', res, '♪ ' + V.name); b.setAttribute('role', 'option'); el('small', '', b, `composer · ${V.forms.length} lantern${V.forms.length === 1 ? '' : 's'}`); b.onclick = () => { res.style.display = 'none'; q.value = ''; q.blur(); showThread(V.key); }; });
   const ws = []; if (sv.length >= 4) D.nodes.forEach(n => LAY.nodes[n.id] && (n.works || []).forEach(w => { if (ws.length < 4 && fold(w[0]).includes(sv)) ws.push([n, w]); }));      // works by title: "hitchcock" finds the Hitchcock Études
   if (ws.length) res.style.display = 'flex';
   ws.forEach(([n, w]) => { const b = el('button', 'wres', res, '♫ ' + w[0]); b.setAttribute('role', 'option'); el('small', '', b, `work · ${w[1]}${w[2] ? ', ' + w[2] : ''} · in ${n.t}`); b.onclick = () => { res.style.display = 'none'; q.value = ''; q.blur(); choose(n.id, true); }; });
   const xr = extraResults(sv, r); if (xr.d.length || xr.g.length || xr.m.length) res.style.display = 'flex';
-  if (!r.length && !vs.length && !es.length && !rs.length && !ws.length && !xr.d.length && !xr.g.length && !xr.m.length && sv.length >= 3) { res.style.display = 'flex'; const nb = el('div', 'none', res); nb.textContent = `Nothing called “${q.value.trim()}” in the Garden yet.`; }
+  if (!r.length && !vs.length && !es.length && !xs.length && !rs.length && !ws.length && !xr.d.length && !xr.g.length && !xr.m.length && sv.length >= 3) { res.style.display = 'flex'; const nb = el('div', 'none', res); nb.textContent = `Nothing called “${q.value.trim()}” in the Garden yet.`; }
   r.forEach(n => { const b = el('button', '', res, n.t); b.setAttribute('role', 'option'); el('small', '', b, `${n.d || ''} · ${FN(famOf(n.id)).toLowerCase()} · ${(ERA[n.period] || {}).name || ''}`);
     b.onmouseenter = b.onfocus = () => { if (!sel) light(n.id); }; b.onclick = () => { res.style.display = 'none'; q.value = ''; q.blur(); choose(n.id, true); }; });
   const done = () => { res.style.display = 'none'; const v = q.value; q.value = ''; q.blur(); return v; };
   xr.d.forEach(d => { const b = el('button', 'dres', res, '¾ ' + d.dance); b.setAttribute('role', 'option'); el('small', '', b, `dance · ${d.metre}${d.speed ? ' · ' + d.speed : ''}`); b.onclick = () => { done(); openDance(d.dance); }; });
   xr.g.forEach(k => { const h = (sIndex().homes[k] || []).length, b = el('button', 'gres', res, '❧ ' + k.charAt(0).toUpperCase() + k.slice(1)); b.setAttribute('role', 'option'); el('small', '', b, `term${h ? ` · in ${h} lantern${h === 1 ? '' : 's'}` : ''}`); b.onclick = () => { done(); showTerm(k); }; });
   if (xr.m.length) { const b = el('button', 'mres', res, `… mentioned in ${xr.m.length} lantern${xr.m.length === 1 ? '' : 's'}`); b.setAttribute('role', 'option'); el('small', '', b, xr.m.slice(0, 3).map(i => N[i].t).join(', ') + (xr.m.length > 3 ? ', …' : '')); b.onclick = () => { const v = done(); showMentions(v, xr.m); }; } });
-q.addEventListener('keydown', e => { if (e.key === 'Enter' && res.firstChild) (res.querySelector('button:not(.vres):not(.eres):not(.rres):not(.wres):not(.mres)') || res.querySelector('button') || {click() {}}).click(); if (e.key === 'ArrowDown' && res.firstChild) { e.preventDefault(); res.firstChild.focus(); } if (e.key === 'Escape') { q.value = ''; res.style.display = 'none'; q.blur(); if (!sel && !spot && !tkey) light(null); } });
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && res.firstChild) (res.querySelector('button:not(.vres):not(.eres):not(.xres):not(.rres):not(.wres):not(.mres)') || res.querySelector('button') || {click() {}}).click(); if (e.key === 'ArrowDown' && res.firstChild) { e.preventDefault(); res.firstChild.focus(); } if (e.key === 'Escape') { q.value = ''; res.style.display = 'none'; q.blur(); if (!sel && !spot && !tkey) light(null); } });
 res.addEventListener('keydown', e => { const b = document.activeElement; if (e.key === 'ArrowDown' && b.nextSibling) { e.preventDefault(); b.nextSibling.focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (b.previousSibling || q).focus(); } if (e.key === 'Escape') { res.style.display = 'none'; q.focus(); } });
 q.addEventListener('blur', () => setTimeout(() => { if (!res.contains(document.activeElement)) { res.style.display = 'none'; if (!sel && !spot && !tkey && !ekey) light(null); } }, 150));
 
@@ -1405,11 +1526,12 @@ function openSheet(kind, btn) {
       all.filter(V => (!s || fold(V.name).includes(s)) && (!cW.checked || V.woman) && (!cR.checked || V.region === 'A' || V.region === 'U') && (!cM.checked || V.forms.length > 1)).forEach(V => { if (n++ > 400) return; const b = el('button', '', list, V.name); el('small', '', b, `${V.forms.length} lantern${V.forms.length === 1 ? '' : 's'}`); b.onclick = () => { closeSheet(); showThread(V.key); }; });
       if (!list.childNodes.length) el('p', '', list, 'No composer matches.'); };
     [f, cW, cR, cM].forEach(x => x.addEventListener('input', draw)); draw(); setTimeout(() => f.focus(), 30); }
-  if (kind === 'events') { el('h3', '', sheet, 'EVENTS IN TIME · ' + EVL.length); EVL.forEach(e => { const b = el('button', '', sheet, e.t); el('small', '', b, e.d + (e.place ? ' · ' + e.place : '')); b.onclick = () => { closeSheet(); showEvent(e.id); }; }); }
+  if (kind === 'events') { encSheetList(sheet); el('h3', '', sheet, 'EVENTS IN TIME · ' + EVL.length); EVL.forEach(e => { const b = el('button', '', sheet, e.t); el('small', '', b, e.d + (e.place ? ' · ' + e.place : '')); b.onclick = () => { closeSheet(); showEvent(e.id); }; }); }
   if (kind === 'lenses') { el('h3', '', sheet, 'LENSES');
     el('p', 'lnote', sheet, 'A lens lights every lantern that answers a question and quiets the rest. Turn on as many as you like; each wears its own ring.');
     LENSES.forEach(L => { const lb = el('label', 'lz', sheet); lb.style.setProperty('--lc', L.c); const c = el('input', '', lb); c.type = 'checkbox'; c.dataset.k = L.k; c.checked = lens.on.has(L.k); el('i', '', lb); lb.append(L.t); el('small', '', lb, L.dash ? `${L.set.size} + ${L.dash.size}` : L.set.size + ''); lb.title = L.set.size + ' ' + L.d + (L.dash ? `; dashed ring: ${L.dash.size} ${L.dd}` : ''); c.onchange = () => setLens(L.k, c.checked); });
     el('p', 'lnote', sheet, 'Aboriginal and Torres Strait Islander music: a solid ring marks music led by Aboriginal and Torres Strait Islander artists. A dashed ring marks music others made from Aboriginal culture, which its card now questions.');
+    el('p', 'lnote', sheet, 'Encounters: a ring marks a lantern holding a work shaped by an encounter with another tradition. The encounter shaped that work, not the whole form. Each encounter is a gate in the right-hand wall, with its own card; the Events tab lists them.'); encNotice(sheet);
     el('h4', '', sheet, 'NSW course · for teachers'); const s = el('select', '', sheet); s.setAttribute('aria-label', 'NSW course focus area, topic or route'); el('option', '', s, 'Choose a focus area, topic or route…').value = '';
     let og = null, last = ''; GC.NSW.A.forEach(a => { if (a.grp !== last) { og = el('optgroup', '', s); og.label = a.grp; last = a.grp; } const o = el('option', '', og, a.t); o.value = a.key; });
     s.value = lens.n; s.onchange = () => setCourse(s.value); const out = el('div', '', sheet);
@@ -1427,7 +1549,7 @@ function openSheet(kind, btn) {
       ids.filter(i => N[i] && LAY.nodes[i]).sort((a, b) => N[a].y - N[b].y).forEach(i => { const R = reachOf(i), b = el('button', '', sheet, (R.isS ? '☼ ' : '◌ ') + N[i].t); el('small', '', b, `${N[i].d || ''} · ${R.spots.length} place${R.spots.length === 1 ? '' : 's'}`);
         b.onmouseenter = () => { if (!sel) { drawReach(i); } }; b.onmouseleave = () => { if (!sel) drawReach(spot); }; b.onclick = () => { closeSheet(); clearThread(); clearEvent(); choose(i, true); }; }); }); }
   if (kind === 'dances') { dancesSheet(sheet, el, (G.ATLAS && G.ATLAS.dances) || [], id => { closeSheet(); choose(id, true); }); }
-  if (kind === 'az') { el('h3', '', sheet, 'EVERY LANTERN, A–Z'); D.nodes.filter(n => LAY.nodes[n.id]).sort((a, b) => a.t.localeCompare(b.t)).forEach(n => { const b = el('button', '', sheet, n.t); el('small', '', b, n.d || ''); b.onclick = () => { closeSheet(); choose(n.id, true); }; }); }
+  if (kind === 'az') { el('h3', '', sheet, 'EVERY LANTERN, A–Z'); setTimeout(() => { if (sheet.dataset.kind !== 'az' || sheet.querySelector('.enc-sh')) return; el('h3', 'enc-sh', sheet, 'EVERY ENCOUNTER, A–Z'); ENCL.slice().sort((a, b) => a.t.localeCompare(b.t)).forEach(E => { const b = el('button', 'enc-b', sheet, '∩ ' + E.t); el('small', '', b, E.d); b.onclick = () => { closeSheet(); showEvent(E.id); }; }); }, 0); D.nodes.filter(n => LAY.nodes[n.id]).sort((a, b) => a.t.localeCompare(b.t)).forEach(n => { const b = el('button', '', sheet, n.t); el('small', '', b, n.d || ''); b.onclick = () => { closeSheet(); choose(n.id, true); }; }); }
   if (kind === 'guide') { el('h3', '', sheet, 'HOW TO READ THE GARDEN');
     el('p', 'gopen', sheet, 'The Garden is a castle made of plants, trees or living spires: supernature, grown and built at once. Here is how to read it.');
     el('p', 'gscope', sheet, 'This garden maps Western art music and the music it absorbed. Other traditions are not branches of this tree, and they are not mapped here; where they met it, the garden marks the encounter.');
@@ -1441,7 +1563,8 @@ function openSheet(kind, btn) {
      ['Every line is a path:', ' click a traced line, a route step or an event line to travel to the lantern at its other end.'],
      ['Styles ☼:', ' a style is light that falls across every minaret it reached, over its years; a form such as the fugue is a gold band tying together the minarets that use it. Hover a ☼ or a knot to read the example; click to open the nearest lantern.'],
      ['Stars in the Now storey:', ' every maker of music since 1980 in the Garden is a small star beside their lantern. Hover a star to meet them; click to follow their thread through every lantern they wrote in.'],
-     ['Lenses ◎:', ' light the lanterns that answer one question (women composers, the Americas & Australia, oral & folk sources, Aboriginal and Torres Strait Islander music) or serve one NSW course, topic or route. Each wears its own ring; a route also shows its stops in teaching order.'],
+     ['Gates in the wall ∩:', ' the garden wall stands at the right-hand edge of the map. Each small arch in it is an encounter: a time when Western art music met another tradition, set at the year of first contact. Click a gate to see the lanterns holding a work it shaped; click it again, or use the pill, for its card. The card lets you hear the tradition first, then says what happened, what crossed over and how, and which works to hear next. An encounter shaped a work, not a whole form. The wall marks the edge of this map’s subject, not a border between peoples.'],
+     ['Lenses ◎:', ' light the lanterns that answer one question (women composers, the Americas & Australia, oral & folk sources, Aboriginal and Torres Strait Islander music, encounters) or serve one NSW course, topic or route. Each wears its own ring; a route also shows its stops in teaching order.'],
      ['Move:', ' drag, scroll or pinch; + and − or the ladder step Garden › Spire › Storey › Lantern; arrow keys move to the next spire or storey; / searches.'],
      ['On a phone or tablet:', ' tap a lantern to pin its web and tap it again for its card. Touch and hold a lantern (or anywhere on a pinned web) to trace: keep your finger down and run it along the lines. Pinch to zoom; tap the map to let go.'],
      ['Keyboard:', ' with a web pinned or a card open, ] and [ step through its connections, Enter follows the one chosen, Esc steps back.'],
@@ -1453,6 +1576,7 @@ function openSheet(kind, btn) {
     el('p', '', sheet, 'Music is like that. People made every form, and every form grew from an earlier one. So each word in the Garden has two sides, one grown and one built. A threshold is a doorway where you can see both.');
     el('p', '', sheet, 'You can use the Garden without any of this. It is here for when you wonder why a map of music is called a garden.');
     { const dl = el('dl', 'gth', sheet); [['Garden.', 'The whole map. Growing and making meet here, and neither comes first.'], ['Seed.', 'The starting point at the foot of the map, and the first of the three levels. It is the moment before a thing is planted or laid.'], ['Root.', 'Where a spire or a form begins. A root holds, and it feeds.'], ['Spire.', 'One of the eight families of music. Grown upward and built upward: a living wall.'], ['Storey.', 'A period of time, drawn as a floor. You stand in one and look through to the others.'], ['Lantern.', 'A form, genre or style, shown as a gold point. A room with light inside, and a flower that has closed around it.'], ['Link.', 'A line from one lantern to another, showing how they connect. A vine or a beam: something passes along it.'], ['Branch.', 'A lantern, seen as part of the tree it grew on. It is how a thing reaches out, and your way through it.'], ['Fruit.', 'A piece of music. It is finished, and it still carries seed.'], ['Thread.', 'A line you follow, such as one composer’s lanterns or your own trail. The path you walk is the line you draw.'], ['The commons.', 'The central spire: folk song, dance and work song. Ground no one built, that everyone builds on.'], ['The Nursery.', 'The part of the Journeys tab where you listen, write what you hear and send it in. It is the doorway itself: what you hear and make is tended here before it joins the Garden.']].forEach(([a, t]) => { const d = el('div', '', dl); el('dt', '', d, a); d.append(' '); el('dd', '', d, t); }); }
+    { const gp = [...sheet.querySelectorAll('p')].find(p => p.firstChild && p.firstChild.textContent === 'Gates in the wall ∩:'); if (gp) encNotice(sheet, gp.nextSibling); }
     const gf = el('p', 'gfoot', sheet); gf.innerHTML = 'This is a living document in the form of an interactive page. Please e-mail <a href="mailto:shmungfroi@gmail.com">shmungfroi@gmail.com</a> to make any suggestions, comments or corrections.';
     const ver = (document.querySelector('meta[name="garden-version"]') || {}).content; if (ver) el('span', 'gver', gf, 'Version ' + ver + ' (quote this when you report something)'); }
 }
@@ -1473,13 +1597,13 @@ function skShut() { if (!skOpen()) return false; $('#skpop').hidden = true; $('#
 /* ---------- F6: deep links and sharing ---------- */
 const HOME = /github\.io$|^localhost$|^127\./.test(location.hostname) ? location.origin + location.pathname : 'https://shmungfroi.github.io/thegardenofearthlysounds/';
 function hashOf() { const P = [], pan = document.body.classList.contains('pan');
-  if (NZS) P.push(nzHash()); else if (tkey) P.push((pan ? 'v=' : 'vp=') + tkey); else if (ekey) P.push((pan ? 'e=' : 'ep=') + ekey); else if (sel && pan) P.push('l=' + sel); else if (spot) P.push('p=' + spot);
+  if (NZS) P.push(nzHash()); else if (tkey) P.push((pan ? 'v=' : 'vp=') + tkey); else if (ekey) P.push(EVENTS[ekey].enc ? (pan ? 'enc=' : 'encp=') + EVENTS[ekey].slug : (pan ? 'e=' : 'ep=') + ekey); else if (sel && pan) P.push('l=' + sel); else if (spot) P.push('p=' + spot);
   if (lens.on.size) P.push('lens=' + [...lens.on].join(',')); if (lens.n) P.push('n=' + encodeURIComponent(lens.n)); return P.join('&'); }
 var lastHash = null, lastPlace = null, PL = [], curGi = history.state && typeof history.state.gi === 'number' ? history.state.gi : 0, inPop = false, stamp = null;      /* var, not let: choose() may sync before this line has run */
-function placeOf(h) { const f = (h || '').split('&')[0]; if (!f || /^(lens|n|trail|j|task|g)=/.test(f)) return '';      /* journeys, tasks and shared glossaries are links, not places */ if (/^(p|vp|ep)=/.test(f)) return 'explore';
+function placeOf(h) { const f = (h || '').split('&')[0]; if (!f || /^(lens|n|trail|j|task|g)=/.test(f)) return '';      /* journeys, tasks and shared glossaries are links, not places */ if (/^(p|vp|ep|encp)=/.test(f)) return 'explore';
   return f.startsWith('nursery=') ? h.split('&').filter(x => /^(nursery|stage|ch)=/.test(x)).join('&') : f; }
-function placeName(pl) { const [k, v] = (pl || '').split('='); if (k === 'l' && N[v]) return N[v].t; if (k === 'v' && VOICES[v]) return VOICES[v].name; if (k === 'e' && EVENTS[v]) return EVENTS[v].t; return ''; }
-function isCard(pl) { return /^(l|v|e)=/.test(pl || ''); }
+function placeName(pl) { const [k, v] = (pl || '').split('='); if (k === 'l' && N[v]) return N[v].t; if (k === 'v' && VOICES[v]) return VOICES[v].name; if (k === 'e' && EVENTS[v]) return EVENTS[v].t; if (k === 'enc' && EVENTS['enc-' + v]) return EVENTS['enc-' + v].t; return ''; }
+function isCard(pl) { return /^(l|v|e|enc)=/.test(pl || ''); }
 function hnorm(x) { x = (x || '').replace(/^#/, ''); try { return decodeURIComponent(x); } catch (err) { return x; } }      /* the address bar percent-encodes voice keys with spaces */
 function histI() { return history.state && typeof history.state.gi === 'number' ? history.state.gi : null; }
 function syncHash() { if (inPop || (lastHash != null && hnorm(location.hash) !== hnorm(lastHash))) return;      /* inside Back/Forward, or the address changed and popstate has not handled it yet: never write over it */
@@ -1511,6 +1635,8 @@ function readHash(h) {
   else if (Q.p && N[Q.p] && LAY.nodes[Q.p]) spotlight(Q.p);
   else if (Q.v && VOICES[Q.v]) showThread(Q.v);
   else if (Q.vp && VOICES[Q.vp]) { showThread(Q.vp, true); }
+  else if (Q.enc && EVENTS['enc-' + Q.enc]) showEvent('enc-' + Q.enc);
+  else if (Q.encp && EVENTS['enc-' + Q.encp]) showEvent('enc-' + Q.encp, true);
   else if (Q.e && EVENTS[Q.e]) showEvent(Q.e);
   else if (Q.ep && EVENTS[Q.ep]) showEvent(Q.ep, true);
   else if (shared) { const ps = shared.map(i => LAY.nodes[i]); fitBox(Math.min(...ps.map(p => p.x)) - 40, Math.min(...ps.map(p => p.y)) - 30, Math.max(...ps.map(p => p.x)) + 40, Math.max(...ps.map(p => p.y)) + 30, 6); }
@@ -1523,7 +1649,7 @@ addEventListener('popstate', () => { const raw = location.hash.replace(/^#/, '')
   const i = fresh ? curGi + 1 : g; if (fresh) { PL.length = i; stamp = i; } curGi = i; lastHash = h; lastPlace = placeOf(h); PL[i] = lastPlace;
   inPop = true; try { if (fresh) readHash('#' + raw); else goPlace(raw); } finally { inPop = false; }      /* a link behaves as it always has; only Back/Forward clear what is open */ PL[i] = placeOf(hashOf()); backUI(); });
 function lastCard() { for (let j = curGi - 1; j >= 0; j--) if (isCard(PL[j]) && placeName(PL[j])) return PL[j]; return null; }
-function openPlace(pl) { const [k, v] = pl.split('='); if (k === 'l') choose(v, true); else if (k === 'v') showThread(v); else if (k === 'e') showEvent(v); }
+function openPlace(pl) { const [k, v] = pl.split('='); if (k === 'l') choose(v, true); else if (k === 'v') showThread(v); else if (k === 'e') showEvent(v); else if (k === 'enc') showEvent('enc-' + v); }
 function backUI() { const pan = document.body.classList.contains('pan'), i = curGi;
   panel.querySelectorAll('.cback').forEach(x => x.remove());
   if (pan && !NZS && isCard(PL[i]) && i > 0 && isCard(PL[i - 1]) && PL[i - 1] !== PL[i] && placeName(PL[i - 1])) { const b = el('button', 'cback', null, '‹ ' + placeName(PL[i - 1])); b.type = 'button'; b.title = 'Back to the card you came from'; b.setAttribute('aria-label', 'Back to ' + placeName(PL[i - 1])); b.onclick = () => { history.back(); setTimeout(() => { const t = panel.querySelector('h1,h2'); if (t) { t.tabIndex = -1; t.focus(); } }, 350); };
