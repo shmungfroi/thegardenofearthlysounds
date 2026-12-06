@@ -25,9 +25,7 @@ import json, pathlib, sys
 R = pathlib.Path(__file__).resolve().parents[2]
 BASE = '--base' in sys.argv
 
-ENC_NOTICE = ('About these encounters. The Garden wrote these cards from published sources. Musicians and specialists from '
-              'these traditions have not yet reviewed them. If something here is wrong, or shouldn’t be shown, please e-mail '
-              'shmungfroi@gmail.com. A card that someone objects to is hidden until it has been reviewed.')
+ENC_NOTICE = ('About these encounters. The Garden is a map of Western art music. Each encounter marks a moment when that music was shaped by one of the world’s vast musical traditions. They are here to show where Western art music’s influences came from, not to showcase those traditions, which deserve far more than a card can give. If anything here is wrong, or less respectful than it should be, please e-mail shmungfroi@gmail.com. A card that someone objects to is hidden until it has been reviewed.')  # Justin's wording, approved 7 Dec 2026 01:21
 
 YT = 'https://www.youtube.com/watch?v='
 

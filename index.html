@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.06.3 · build 29b3d43"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.07 · build 837f57c"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Garden of Earthly Sounds · 2D map</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf)}
@@ -2726,7 +2726,7 @@ svg.addEventListener('mousemove', e => { if (ekey || drag) return; if (e.target.
 svg.addEventListener('mouseleave', () => { if (!ekey) previewYear(null); });
 /* encounters (6 Dec 2026) */
 /* ---------- Encounters: gates in the garden wall, where Western art music met another tradition. Every card is written from published sources; the notice below is shown on every card, on the lens and in the Guide. ---------- */
-const ENC_NOTICE = "About these encounters. The Garden wrote these cards from published sources. Musicians and specialists from these traditions have not yet reviewed them. If something here is wrong, or shouldn’t be shown, please e-mail shmungfroi@gmail.com. A card that someone objects to is hidden until it has been reviewed.";
+const ENC_NOTICE = "About these encounters. The Garden is a map of Western art music. Each encounter marks a moment when that music was shaped by one of the world’s vast musical traditions. They are here to show where Western art music’s influences came from, not to showcase those traditions, which deserve far more than a card can give. If anything here is wrong, or less respectful than it should be, please e-mail shmungfroi@gmail.com. A card that someone objects to is hidden until it has been reviewed.";
 const ENCX = B[2] - 16, ENCL = (D.encounters || []).filter(e => !e.hidden).map(e => { const key = 'enc-' + e.id;
   (e.works || []).forEach(w => { if (w.l) w.i = N[w.l] ? (N[w.l].works || []).findIndex(x => x[0] === w.w) : -1; });
   const to = [...new Set((e.works || []).filter(w => w.l && w.ring !== false && w.i >= 0 && LAY.nodes[w.l]).map(w => w.l))];
