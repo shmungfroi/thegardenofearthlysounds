@@ -79,9 +79,11 @@ body.pan .ladder{right:438px}
 #hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:#15120b;border:1px solid var(--gold);border-radius:18px;padding:7px 16px;font-size:14px;display:none;z-index:6;cursor:pointer;white-space:nowrap}
 #hint .open{color:var(--goldhi);margin-left:4px} #hint .esc{color:var(--muted);font-size:11.5px;margin-left:12px;padding-left:12px;border-left:1px solid #3a3222} #hint:hover .open{text-decoration:underline}
 #hint b{color:var(--goldhi);font-weight:500} #hint:hover{background:#221d13}
-#ret{all:unset;box-sizing:border-box;position:absolute;left:calc(50% + (var(--rail) + var(--gut)) / 2);top:calc(var(--top) + 38px);transform:translateX(-50%);z-index:6;cursor:pointer;white-space:nowrap;background:#0b0906e6;border:1px solid #5d5546;border-radius:18px;padding:6px 15px;font-size:13px;color:var(--ivory)}
-#ret b{color:var(--goldhi);font-weight:500} #ret:hover{border-color:var(--gold);background:#15120b} #ret:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
-body.walking #ret,body.jmode #ret,body.nzon #ret,body.pan #ret{display:none!important}
+#retw{position:absolute;left:calc(50% + (var(--rail) + var(--gut)) / 2);top:calc(var(--top) + 38px);transform:translateX(-50%);z-index:6;display:flex;align-items:stretch;max-width:calc(100vw - 32px);background:#0b0906e6;border:1px solid #5d5546;border-radius:18px} #retw:has(#ret:hover){border-color:var(--gold);background:#15120b}
+#ret{all:unset;box-sizing:border-box;min-width:0;overflow:hidden;text-overflow:ellipsis;cursor:pointer;white-space:nowrap;border-radius:18px 0 0 18px;padding:6px 6px 6px 15px;font-size:13px;color:var(--ivory)}
+#retx{all:unset;box-sizing:border-box;flex:none;cursor:pointer;border-radius:0 18px 18px 0;padding:0 12px 0 7px;font-size:15px;line-height:1;display:flex;align-items:center;color:#8a8170;transition:color .15s} #retx:hover{color:var(--goldhi)} #retx:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
+#ret b{color:var(--goldhi);font-weight:500} #ret:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
+body.walking #retw,body.jmode #retw,body.nzon #retw,body.pan #retw,body.walking #ret,body.jmode #ret,body.nzon #ret,body.pan #ret{display:none!important}
 aside .cback{all:unset;cursor:pointer;display:inline-block;margin:0 0 10px;font-size:12.5px;color:var(--goldhi);border-bottom:1px solid #5d5546} aside .cback:hover{border-color:var(--gold)} aside .cback:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
 aside{position:absolute;right:0;top:var(--top);bottom:0;width:420px;background:var(--panel);border-left:1px solid var(--line);padding:22px 26px 40px;overflow:auto;z-index:6;display:none;font-size:14.5px;line-height:1.58}
 body.pan aside{display:block}
@@ -370,7 +372,7 @@ aside .share{all:unset;position:absolute;right:56px;top:14px;height:30px;padding
   .sheet{left:0;right:0;top:auto;bottom:var(--bar);width:auto;max-height:72dvh;border-radius:16px 16px 0 0;border:1px solid #3a3222;border-bottom:0}
   #hint{bottom:calc(var(--bar) + 12px);left:calc(50% - 26px);white-space:normal;text-align:center;max-width:calc(100vw - 80px);font-size:13px;padding:7px 12px}
   #hint .esc{display:block;border:0;margin:3px 0 0;padding:0}
-  #ret{top:calc(var(--top) + 34px);max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+  #retw{top:calc(var(--top) + 34px)} #retx{padding:0 14px 0 9px;font-size:17px}      /* a bigger target for a finger */
   #trail{left:6px;bottom:calc(var(--bar) + 8px);max-width:calc(100vw - 70px)} body.pan #trail{display:none} body.pinned.trailing #hint{bottom:calc(var(--bar) + 50px)}
   #foot{display:none}
   #lensbar{left:8px;right:8px;max-width:none;justify-content:flex-start;top:calc(var(--top) + 30px)}
@@ -809,7 +811,7 @@ body.nzon #map .fm.nzt text{opacity:0!important}
   <div class="pm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
   <button class="rung" data-l="0"><i></i>Garden</button><button class="rung" data-l="1"><i></i>Spire</button><button class="rung" data-l="2"><i></i>Storey</button><button class="rung" data-l="3"><i></i>Lantern</button><button class="rung" data-l="4" hidden><i></i>Voice</button>
 </div>
-<div id="hint" role="status"></div><button id="ret" type="button" style="display:none" title="Open the card you were reading (Backspace)"></button><div id="cpop" role="tooltip" aria-hidden="true"></div><div id="tip" role="tooltip"></div>
+<div id="hint" role="status"></div><div id="retw" style="display:none"><button id="ret" type="button" style="display:none" title="Open the card you were reading (Backspace)"></button><button id="retx" type="button" title="Close (Esc)" aria-label="Close the Return pill">×</button></div><div id="cpop" role="tooltip" aria-hidden="true"></div><div id="tip" role="tooltip"></div>
 <aside id="panel" aria-live="polite"></aside>
 <div id="trail" role="region" aria-label="Your trail"></div>
 <div id="toast" role="status"></div><div id="say" class="vh" aria-live="polite"></div>
@@ -1301,7 +1303,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Backspace' && !e.metaKey && !e.ctrlKey && !e.altKey) { if (retGo()) e.preventDefault(); return; }
   if (e.key === '+' || e.key === '=') return goLevel(level() + 1);
   if (e.key === '-' || e.key === '_') return $('#zout').click();
-  if (e.key === 'Escape') { if (skShut()) return; if ($('#sheet').classList.contains('open')) return closeSheet(); if (stepBack()) return; return goLevel(level() - 1); }
+  if (e.key === 'Escape') { if (skShut()) return; if ($('#sheet').classList.contains('open')) return closeSheet(); if (stepBack()) return; if (retShut()) return; return goLevel(level() - 1); }
   if ((e.key === ']' || e.key === '[') && (spot || sel) && !tkey && !ekey) { e.preventDefault(); return keyTrace(e.key === ']' ? 1 : -1); }
   if (e.key === 'Enter' && trace && (spot || sel) && !e.target.closest('button,a')) { e.preventDefault(); return travel(trace.to); }
   if (e.key === 'Enter' && (spot || tkey || ekey) && !document.body.classList.contains('pan') && !e.target.closest('button,a')) { openPinned(); return setTimeout(() => { const h = panel.querySelector('h1,h2'); if (h) { h.tabIndex = -1; h.focus(); } }, 60); }
@@ -1557,7 +1559,7 @@ function openSheet(kind, btn) {
     [['Storeys rise.', ' The ground is the year 800; the top is today. Each storey (period) is named on the left. A storey is a floor you stand on and look through: the period names and dates are conventions, not walls, and forms grow across them. Storeys are not drawn to one scale of years: each is as tall as the music it holds, so a crowded century takes more room than a quiet one. Read the dates on the left, not the distances.'], ['The commons is the central spire.', ' Folk song, dance and work song, made by ordinary people and passed on by ear. This is ground no one built, that everyone builds on. It stands at the seed because it was there first, not because it stayed simple: it grows through every storey to today, beside the written music it fed. Its roots reach every spire, and its green branches mark the lanterns it fed.'],
      ['Spires are the families.', ' Each grows from a root in the ground and blooms at its oldest lantern. Inside, its minarets (genres) stand side by side.'], ['Lanterns are the forms, genres and styles.', ' A small gold point with its name; its card says which kind it is. A lantern stands at the year at least two composers were working in it; the first experiments usually come a little earlier. Click one to light its links and open its card.'],
      ['Links:', ' solid gold = grew from, dotted gold = influenced, paired dots = a later influence (a younger form shaping an older one as it went on), red dashes = reacted against, green dash-dots = from the commons.'],
-     ['Pin, then open:', ' a click on the map pins a lantern’s web without moving the view; click it again, double-click, press Enter or use the pill to open its card. Choices from search and the sheets open the card straight away. Esc steps back: card, then pin, then the Garden. Your browser’s Back button steps back through the cards you opened, and a card you reached from another card shows a ‹ link to it; after exploring, “Return to …” (or Backspace) reopens the last card.'],
+     ['Pin, then open:', ' a click on the map pins a lantern’s web without moving the view; click it again, double-click, press Enter or use the pill to open its card. Choices from search and the sheets open the card straight away. Esc steps back: card, then pin, then the Garden. Your browser’s Back button steps back through the cards you opened, and a card you reached from another card shows a ‹ link to it; after exploring, “Return to …” (or Backspace) reopens the last card, and its × (or Esc) puts it away.'],
      ['Trace:', ' hold Shift to keep a web while you move (tap Shift to pin or release). Run the pointer along any line to read the connection and light its far lantern; follow it to the end and that lantern joins your trail at the foot of the map. Shift-click a lantern to add it directly. Your trail stays in this browser.'],
      ['Journeys ⤳:', ' save your trail as a journey: name it, choose the work you listened to at each stop and add a short note. The journey shows how each stop connects to the last (or where you leapt). Walk it stop by stop, share it as a link, copy it as text, or open its sheet to print or save as PDF. Teachers and guides can set a listening task (a prompt, a number of stops, where to begin and end) and share its link; listeners begin it, collect their stops and send back their journey.'],
      ['My glossary ❧:', ' choose “＋ My glossary” on any definition to keep the term. The tab lists what you have collected, with the Garden’s definition, where you found it and a box for your own words. Add terms of your own, sort A–Z or by the order you collected them, then print it, copy it as text or share it as a link. It stays in this browser, so share or print it to keep it.'],
@@ -1651,14 +1653,19 @@ addEventListener('popstate', () => { const raw = location.hash.replace(/^#/, '')
   inPop = true; try { if (fresh) readHash('#' + raw); else goPlace(raw); } finally { inPop = false; }      /* a link behaves as it always has; only Back/Forward clear what is open */ PL[i] = placeOf(hashOf()); backUI(); });
 function lastCard() { for (let j = curGi - 1; j >= 0; j--) if (isCard(PL[j]) && placeName(PL[j])) return PL[j]; return null; }
 function openPlace(pl) { const [k, v] = pl.split('='); if (k === 'l') choose(v, true); else if (k === 'v') showThread(v); else if (k === 'e') showEvent(v); else if (k === 'enc') showEvent('enc-' + v); }
+let retOff = null;      /* the card whose Return pill was closed with × or Esc */
 function backUI() { const pan = document.body.classList.contains('pan'), i = curGi;
   panel.querySelectorAll('.cback').forEach(x => x.remove());
   if (pan && !NZS && isCard(PL[i]) && i > 0 && isCard(PL[i - 1]) && PL[i - 1] !== PL[i] && placeName(PL[i - 1])) { const b = el('button', 'cback', null, '‹ ' + placeName(PL[i - 1])); b.type = 'button'; b.title = 'Back to the card you came from'; b.setAttribute('aria-label', 'Back to ' + placeName(PL[i - 1])); b.onclick = () => { history.back(); setTimeout(() => { const t = panel.querySelector('h1,h2'); if (t) { t.tabIndex = -1; t.focus(); } }, 350); };
     const at = [...panel.children].find(c => !c.classList.contains('cact') && !c.classList.contains('x')); panel.insertBefore(b, at || null); }
-  const r = $('#ret'), pc = !pan && !NZS && !walking && !jpanel ? lastCard() : null; if (!pc) { r.style.display = 'none'; return; }
-  r.innerHTML = ''; r.append('Return to '); el('b', '', r, placeName(pc)); r.append(' ›'); r.dataset.pl = pc; r.style.display = 'block'; }
+  if (pan) retOff = null;      /* a card opened since the pill was closed: it may come back */
+  const r = $('#ret'), pc = !pan && !NZS && !walking && !jpanel ? lastCard() : null; if (!pc || pc === retOff) { r.style.display = 'none'; $('#retw').style.display = 'none'; return; }
+  r.innerHTML = ''; r.append('Return to '); el('b', '', r, placeName(pc)); r.append(' ›'); r.dataset.pl = pc; r.style.display = 'block'; $('#retw').style.display = 'flex'; }
 function retGo() { const r = $('#ret'); if (r.style.display !== 'block' || !r.dataset.pl || NZS || walking || jpanel || document.body.classList.contains('pan')) return false; openPlace(r.dataset.pl); return true; }
 $('#ret').onclick = () => retGo();
+/* the pill's × (Justin, 7 Dec 2026): closes it without opening the card; Back and Backspace history are untouched */
+function retShut() { const r = $('#ret'); if (r.style.display !== 'block') return false; retOff = r.dataset.pl; r.style.display = 'none'; $('#retw').style.display = 'none'; return true; }
+$('#retx').onclick = () => retShut();
 
 /* ---------- F6: keyboard tracing ---------- */
 let kIdx = -1;

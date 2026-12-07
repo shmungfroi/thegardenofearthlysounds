@@ -13,7 +13,7 @@ ST = """(() => ({h1: document.body.classList.contains('pan') ? ((document.queryS
 
 SEED = "localStorage.setItem('garden.journeys', JSON.stringify([{id: 'bt1', title: 'A back test walk', by: '', made: '6 December 2026', task: null, stops: [{id: 'fugue', how: {k: 'pick'}, w: 0, note: ''}, {id: 'canzona', how: {k: 'trace', from: 'fugue'}, w: 1, note: ''}]}]))"
 CLEAR = """(() => { const a = id => { const e = document.getElementById(id); if (!e || getComputedStyle(e).display === 'none') return null; return e.getBoundingClientRect(); };
-  const r = a('ret'); if (!r) return 'no pill'; const hit = [];
+  const r = a('retw'); if (!r) return 'no pill';      /* the whole capsule, × included (7 Dec 2026) */ const hit = [];
   for (const [n, q] of [['pinned pill', a('hint')], ['zoom +', a('zin')], ['zoom -', a('zout')], ['trail', a('trail')]]) if (q && q.width && !(r.right <= q.left || q.right <= r.left || r.bottom <= q.top || q.bottom <= r.top)) hit.push(n);
   if (r.left < 0 || r.right > innerWidth) hit.push('off screen'); return hit.join(', '); })()"""
 
@@ -60,6 +60,14 @@ async def main():
                 # a different card takes over the pill
                 await pg.evaluate("location.hash = 'l=fugue'"); s = await st(); want('open Fugue', s, h1='Fugue')
                 await pg.evaluate("document.querySelector('#panel .x').click()"); await pg.keyboard.press('Escape'); s = await st(); want('clean Garden after Fugue', s, pan=False, ret='Return to Fugue')
+                # the pill's × and Esc put it away without opening the card (Justin, 7 Dec 2026)
+                await pg.screenshot(path=f'{O}/{W}_retx.png')
+                await pg.click('#retx'); s = await st(); want('× closes the pill', s, pan=False, ret='')
+                await pg.keyboard.press('Backspace'); s = await st(); want('Backspace after × opens nothing', s, pan=False, ret='')
+                await pg.evaluate("location.hash = 'l=fugue'"); await st(); await pg.evaluate("document.querySelector('#panel .x').click()"); await pg.keyboard.press('Escape'); s = await st(); want('the pill comes back after a card', s, pan=False, ret='Return to Fugue')
+                await pg.keyboard.press('Escape'); s = await st(); want('Esc closes the pill', s, pan=False, ret='')
+                await pg.go_back(); s = await st(); want('Back still reaches the card after Esc', s, pan=True, h1='Fugue')
+                await pg.go_forward(); s = await st(); want('Forward after the pill check', s, pan=False)
                 # walking a journey: no pill, and Backspace does nothing
                 await pg.evaluate("document.querySelector('.rail button[data-sheet=journeys]').click()"); await pg.wait_for_timeout(300)
                 await pg.evaluate("[...document.querySelectorAll('#sheet .jrow > button')].find(x => x.textContent.startsWith('A back test walk')).click()"); s = await st()
