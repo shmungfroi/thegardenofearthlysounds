@@ -1653,7 +1653,7 @@ addEventListener('popstate', () => { const raw = location.hash.replace(/^#/, '')
   inPop = true; try { if (fresh) readHash('#' + raw); else goPlace(raw); } finally { inPop = false; }      /* a link behaves as it always has; only Back/Forward clear what is open */ PL[i] = placeOf(hashOf()); backUI(); });
 function lastCard() { for (let j = curGi - 1; j >= 0; j--) if (isCard(PL[j]) && placeName(PL[j])) return PL[j]; return null; }
 function openPlace(pl) { const [k, v] = pl.split('='); if (k === 'l') choose(v, true); else if (k === 'v') showThread(v); else if (k === 'e') showEvent(v); else if (k === 'enc') showEvent('enc-' + v); }
-let retOff = null;      /* the card whose Return pill was closed with × or Esc */
+var retOff = null;      /* var, not let: backUI may run before this line; the card whose Return pill was closed with × or Esc */
 function backUI() { const pan = document.body.classList.contains('pan'), i = curGi;
   panel.querySelectorAll('.cback').forEach(x => x.remove());
   if (pan && !NZS && isCard(PL[i]) && i > 0 && isCard(PL[i - 1]) && PL[i - 1] !== PL[i] && placeName(PL[i - 1])) { const b = el('button', 'cback', null, '‹ ' + placeName(PL[i - 1])); b.type = 'button'; b.title = 'Back to the card you came from'; b.setAttribute('aria-label', 'Back to ' + placeName(PL[i - 1])); b.onclick = () => { history.back(); setTimeout(() => { const t = panel.querySelector('h1,h2'); if (t) { t.tabIndex = -1; t.focus(); } }, 350); };
