@@ -62,3 +62,16 @@ Justin, 6 Dec 11:06: "All rec". Every draft is approved as recommended. Where a 
 "don't wait for a specialist for encounters but this is a delicate area and users should be told explicitly"
 - Encounter cards publish without waiting for a specialist. Every encounter card, the Encounters lens and the Guide carry an explicit, plain notice: these cards were written from published sources by the Garden, not yet reviewed by musicians or specialists from the tradition; corrections and objections go to the e-mail address, and an objection hides the card until it is reviewed (protocol 7). The notice wording goes to Justin with the preview.
 - Justin, 14:11: "i need to re-write the encounters disclaimer. don't push til i approve". The notice above is a placeholder until Justin's wording arrives. No push to main until he approves.
+
+## 7 Dec 2026
+- 01:21 Justin approved his Encounters disclaimer (tidied, keeping the hiding sentence). Released as **2026.12.07** (main 71ee2ba, branch release-2026.12.07); 17/17 suites PASS on 71ee2ba; verified live by no-store hash and the card text.
+- 01:23 Justin: "Don't let labels or any artefacts run over in any way that reduces the elegance of the design. This is part of the larger art pass which will include a review of all prosaic elements for my own wording." **Standing rule for the art pass:** no label, line or element may overlap, clip or crowd another. All prose is to be listed for Justin's own rewording.
+- 01:31 Justin: "Push to relay". R008 was sent to ChatGPT: an independent review of 2026.12.06.3 and 2026.12.07 (Encounters first), plus an inventory of overlaps and prose for the art pass.
+- Note: re-running `encounters.py` rewrites the encounter data from its own source. Always run `encounters_fixes.py` after it.
+- 13:27 Justin, on the "Return to …" pill: "this display/ pill saying 'return to...' should also have an x to close shouldn't it?" 13:27: "add as a fix now". Built on branch `ret-close`: the pill is one capsule (`#retw`) holding the Return button and a quiet × (`#retx`, gold on hover, larger on phones). × closes the pill without opening the card; Esc does the same after the card and pin (before its zoom-out). A closed pill stays away until another card is opened; Backspace then does nothing; Back/Forward history is unchanged. Guide help text updated. `backtest` gained six steps (×, Backspace after ×, the pill coming back, Esc, Back, Forward) and its overlap check now measures the whole capsule.
+- Checks: focused independent check of the diff READY (no Musts); its Could 1 taken (`var retOff`, as the file's own comment advises). Full suite 17/17 PASS (nurserytest after fetching c288402 into the shallow clone).
+- 13:57 Justin: "push". Released as **2026.12.07.2** (main bc85bc4, branch `release-2026.12.07.2`, build 2f51b55); live footer confirmed "2026.12.07.2 · build 2f51b55". Preview republished to match.
+- Art-pass list (from Justin's screenshot): the pill sits over the Chamber and Sacred domes, and its tooltip runs off the right edge. Both break the no-overlap rule.
+
+## 9 Dec 2026
+- 08:11 Justin: "update add the latest push to docs and registry and push live". This log, the project handoff and Register row P02 updated; docs pushed to main (no app files changed).
