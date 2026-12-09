@@ -19,14 +19,14 @@ REPO = REPO
 # compare only what the Nursery's code changes, not later data additions (works, composers, stars). 29 Nov 2026.
 import hashlib
 _dh = hashlib.sha256(open(REPO + '/gx_data.js', 'rb').read()).hexdigest()[:12]
-_ph = hashlib.sha256(open(REPO + '/dev/patches/garden_review_1.py', 'rb').read() + open(REPO + '/dev/patches/build_2026_12_06_panels.py', 'rb').read() + open(REPO + '/dev/patches/encounters.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_phone.py', 'rb').read()).hexdigest()[:8]      # rebuild the base whenever a replayed patch changes
+_ph = hashlib.sha256(open(REPO + '/dev/patches/garden_review_1.py', 'rb').read() + open(REPO + '/dev/patches/build_2026_12_06_panels.py', 'rb').read() + open(REPO + '/dev/patches/encounters.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_phone.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_sheet.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_fit.py', 'rb').read()).hexdigest()[:8]      # rebuild the base whenever a replayed patch changes
 BASE = f'/tmp/nzbase-{_dh}-{_ph}-6'
 if not os.path.isfile(BASE + '/.built'):      # marker written only after a successful base build
     subprocess.run(f'rm -rf {BASE}', shell=True); os.makedirs(BASE, exist_ok=True)
     subprocess.run(f'git -C {REPO} archive c288402 | tar -x -C {BASE}', shell=True, check=True)
     # replay the non-Nursery patches made after c288402, so only the Nursery's own changes differ
     subprocess.run(f'cp {REPO}/gx_data.js {BASE}/gx_data.js', shell=True, check=True)
-    for patch in ('later_links.py', 'review_corrections.py', 'review_corrections_2.py', 'garden_review_1.py --base', 'build_2026_12_06_panels.py', 'encounters.py --base', 'art_pass_phone.py'):      # encounters.py draws the garden wall and its gates on the map at rest
+    for patch in ('later_links.py', 'review_corrections.py', 'review_corrections_2.py', 'garden_review_1.py --base', 'build_2026_12_06_panels.py', 'encounters.py --base', 'art_pass_phone.py', 'art_pass_sheet.py', 'art_pass_fit.py'):      # encounters.py draws the garden wall and its gates on the map at rest
         f = patch.split()[0]
         subprocess.run(f'mkdir -p {BASE}/dev/patches && cp {REPO}/dev/patches/{f} {BASE}/dev/patches/ && python3 {BASE}/dev/patches/{patch}', shell=True, check=True, stdout=subprocess.DEVNULL)
     subprocess.run(f'cd {BASE} && sh build.sh', shell=True, check=True, stdout=subprocess.DEVNULL)

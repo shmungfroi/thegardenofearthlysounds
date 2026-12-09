@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.10 · build 3f75790"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.10 · build 14a12da"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Garden of Earthly Sounds · 2D map</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf)}
@@ -48,7 +48,8 @@ body.pan #map{width:calc(100vw - var(--rail) - var(--gut) - 420px)}
 .rail button:hover,.rail button.on{color:var(--goldhi)} .rail button:focus-visible{outline:1px solid var(--gold)}
 .top{position:absolute;left:var(--rail);right:0;top:0;height:var(--top);display:flex;align-items:center;gap:24px;padding:0 20px;background:#0d0b07;border-bottom:1px solid var(--line);z-index:8}
 .top .t{letter-spacing:4px;font-size:15px;white-space:nowrap;color:var(--ivory)}
-.crumbs{display:flex;align-items:center;gap:2px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.crumbs{display:flex;align-items:center;gap:2px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;flex:1 1 0;min-width:0}
+.crumbs.cut::before{content:"\2026";color:#5d5546;padding:0 4px 0 2px} .crumbs button.last{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis} .crumbs.m button{flex:none!important;max-width:none!important;overflow:visible!important}
 .crumbs button{all:unset;cursor:pointer;padding:3px 5px;border-radius:5px} .crumbs button:hover{color:var(--ivory);background:#1d1910}
 .crumbs button.last{color:var(--goldhi)} .crumbs em{font-style:normal;color:#5d5546}
 .search{margin-left:auto;position:relative}
@@ -79,7 +80,7 @@ body.pan .ladder{right:438px}
 #hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:#15120b;border:1px solid var(--gold);border-radius:18px;padding:7px 16px;font-size:14px;display:none;z-index:6;cursor:pointer;white-space:nowrap}
 #hint .open{color:var(--goldhi);margin-left:4px} #hint .esc{color:var(--muted);font-size:11.5px;margin-left:12px;padding-left:12px;border-left:1px solid #3a3222} #hint:hover .open{text-decoration:underline}
 #hint b{color:var(--goldhi);font-weight:500} #hint:hover{background:#221d13}
-#retw{position:absolute;left:calc(50% + (var(--rail) + var(--gut)) / 2);top:calc(var(--top) + 38px);transform:translateX(-50%);z-index:6;display:flex;align-items:stretch;max-width:calc(100vw - 32px);background:#0b0906e6;border:1px solid #5d5546;border-radius:18px} #retw:has(#ret:hover){border-color:var(--gold);background:#15120b}
+#retw{position:absolute;left:calc(50% + (var(--rail) + var(--gut)) / 2);top:calc(var(--top) + 38px);transform:translateX(-50%);z-index:6;display:flex;align-items:stretch;max-width:calc(100vw - 32px - var(--rail) - var(--gut));background:#0b0906e6;border:1px solid #5d5546;border-radius:18px} #retw:has(#ret:hover){border-color:var(--gold);background:#15120b}
 #ret{all:unset;box-sizing:border-box;min-width:0;overflow:hidden;text-overflow:ellipsis;cursor:pointer;white-space:nowrap;border-radius:18px 0 0 18px;padding:6px 6px 6px 15px;font-size:13px;color:var(--ivory)}
 #retx{all:unset;box-sizing:border-box;flex:none;cursor:pointer;border-radius:0 18px 18px 0;padding:0 12px 0 7px;font-size:15px;line-height:1;display:flex;align-items:center;color:#8a8170;transition:color .15s} #retx:hover{color:var(--goldhi)} #retx:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
 #ret b{color:var(--goldhi);font-weight:500} #ret:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
@@ -97,7 +98,7 @@ aside .chips button{all:unset;display:inline-block;border:1px solid #3a3222;bord
 aside .chips button:hover{border-color:var(--gold);color:var(--goldhi)}
 aside ol{padding-left:18px;margin:0} aside li{margin-bottom:6px} aside li small{color:var(--muted)}
 aside b{color:var(--goldhi);font-weight:500}
-.sheet{position:absolute;left:var(--rail);top:var(--top);width:300px;max-height:calc(100% - var(--top) - 20px);overflow:auto;background:var(--panel);border:1px solid #3a3222;border-left:0;border-radius:0 12px 12px 0;z-index:7;display:none;padding:12px}
+.sheet{position:absolute;left:var(--rail);top:calc(var(--top) + 34px);width:300px;max-height:calc(100% - var(--top) - 54px);overflow:auto;background:var(--panel);border:1px solid #3a3222;border-left:0;border-radius:0 12px 12px 0;z-index:7;display:none;padding:12px}
 .sheet.open{display:block}
 .sheet h3{font:400 15px "Poiret One",sans-serif;letter-spacing:2px;color:var(--gold);margin:4px 6px 10px}
 .sheet button{all:unset;display:block;width:100%;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:14px}
@@ -384,6 +385,10 @@ aside .share{all:unset;position:absolute;right:56px;top:14px;height:30px;padding
 .era .starkey:hover{opacity:1;color:var(--goldhi)} .era .starkey:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
 body.starshow #map #stars .st path{fill:var(--goldhi)!important;fill-opacity:1!important;transform-box:fill-box;transform-origin:center;animation:stpulse 1.2s ease-in-out infinite} @keyframes stpulse{0%,100%{transform:scale(1.6)}50%{transform:scale(1.15)}}
 #map .fm.stpre text{opacity:1!important;fill:var(--goldhi)} #map .fm.stpre circle{stroke:var(--goldhi);stroke-width:.6} #tip .kick{color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;font-size:10px;margin:0 0 2px}
+/* narrow desktop and tablet windows: the title and the search box give the breadcrumbs room (art pass, 10 Dec 2026) */
+@media (min-width:761px) and (max-width:1180px){.top{gap:16px} .top .t{font-size:13px;letter-spacing:2.6px} .search input{width:200px}}
+/* the footer: with a card open on a narrow window it would be a sliver, and on a short narrow window it sits on the spires */
+@media (max-width:1049px){body.pan #foot{display:none}} @media (max-width:899px) and (max-height:760px){#foot{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ---- definition box: Listen for / Hear it in / Then and now ---- */
@@ -2562,20 +2567,23 @@ function nearFm(cx, cy) { const r0 = svg.getBoundingClientRect(); let best = nul
 
 /* ---------- camera: map units to screen ---------- */
 const view = {k: 1, tx: 0, ty: 0}; let aw = 0, ah = 0, fitK = 1, anim = null;
-function measure() { const r = svg.getBoundingClientRect(); aw = r.width; ah = r.height; fitK = Math.min(aw / (B[2] - B[0]), ah / (B[3] - B[1])); }
+function measure() { const r = svg.getBoundingClientRect(); aw = r.width; ah = r.height; const W = B[2] - B[0], H = B[3] - B[1]; fitK = Math.min(aw / W, ah / H);
+  const zr = innerWidth < 760 ? 0 : zoomRoom(); if (zr && (aw + W * fitK) / 2 > aw - zr && (ah - H * fitK) / 2 - B[1] * fitK + LAY.ground * fitK > ladderTop()) fitK = Math.min(fitK, (aw - zr) / W); }      /* the wall's foot would stand behind the zoom box: the garden fits to the left of it (art pass, 10 Dec 2026) */
 /* a lantern name near the wall steps left so it never runs over the wall or a gate, however much a lit name is enlarged (art pass, 9 Dec 2026) */
 let WL = null;
-function wallLabels(s) { try { if (!WL) { WL = []; document.querySelectorAll('#map .fm').forEach(g => { const p = LAY.nodes[g.dataset.id], ts = [...g.querySelectorAll('text')]; if (!p || !ts.length || p.x < ENCX - 90) return; let r = -1e9; ts.forEach(t => { const q = t.getBBox(); r = Math.max(r, q.x + q.width); }); WL.push({g, p, ts, r}); }); }
+function wallLabels(s) { try { if (!WL) { WL = []; document.querySelectorAll('#map .fm').forEach(g => { const p = LAY.nodes[g.dataset.id], ts = [...g.querySelectorAll('text')]; if (!p || !ts.length || (p.x < ENCX - 300 && p.x > B[0] + 300)) return; let r = -1e9, l = 1e9; ts.forEach(t => { const q = t.getBBox(); r = Math.max(r, q.x + q.width); l = Math.min(l, q.x); }); WL.push({g, p, ts, r, l}); }); }
   const k = view.k, m = innerWidth < 760 ? Math.max(1.3, Math.min(1.5, k / .6)) : Math.max(.6, Math.min(1.15, k / .6)), room = ENCX - 7.5 * m / k - 4;
-  WL.forEach(o => { const lit = o.g.classList.contains('on') || o.g.classList.contains('me') || o.g.classList.contains('rtn') ? s : 1, over = o.p.x + (o.r - o.p.x) * lit - room; o.ts.forEach(t => { if (over > 0) t.setAttribute('transform', 'translate(' + (-over / lit).toFixed(2) + ',0)'); else t.removeAttribute('transform'); }); }); } catch (e) { /* labels stay where the map put them */ } }
+  WL.forEach(o => { const lit = o.g.classList.contains('on') || o.g.classList.contains('me') || o.g.classList.contains('rtn') ? s : 1, over = o.p.x + (o.r - o.p.x) * lit - room, under = B[0] + 3 / k - (o.p.x + (o.l - o.p.x) * lit); const tr = over > 0 ? 'translate(' + (-over / lit).toFixed(2) + ',0)' : under > 0 ? 'translate(' + (under / lit).toFixed(2) + ',0)' : ''; if (o.tr === tr) return; o.tr = tr; o.ts.forEach(t => { if (tr) t.setAttribute('transform', tr); else t.removeAttribute('transform'); }); }); } catch (e) { /* labels stay where the map put them */ } }
 const KMAX = 14, KMIN = () => fitK * .9;
 /* when zoomed in, the right-hand edge of the map (the garden wall) can be brought clear of the zoom box (art pass, 9 Dec 2026) */
 function zoomRoom() { const z = document.getElementById('zin'), b = z && z.closest('.pm'), r = svg.getBoundingClientRect(); const q = b && (b.parentElement || b).getBoundingClientRect(); return q && q.width && q.left > r.left ? Math.max(0, Math.round(r.right - q.left + 8)) : 0; }
+function ladderTop() { const l = document.querySelector('.ladder'), r = svg.getBoundingClientRect(); return l && l.getClientRects().length ? l.getBoundingClientRect().top - r.top - 8 : Infinity; }
 function clamp(v) {
   v.k = Math.max(KMIN(), Math.min(KMAX, v.k));
   const mw = (B[2] - B[0]) * v.k, mh = (B[3] - B[1]) * v.k;
-  v.tx = mw <= aw ? (aw - mw) / 2 - B[0] * v.k : Math.min(-B[0] * v.k, Math.max(aw - B[2] * v.k - zoomRoom(), v.tx));
   v.ty = mh <= ah ? (ah - mh) / 2 - B[1] * v.k : Math.min(-B[1] * v.k, Math.max(ah - B[3] * v.k, v.ty));
+  if (mw <= aw) { const c = (aw - mw) / 2 - B[0] * v.k, zr = innerWidth < 760 ? 0 : zoomRoom(); v.tx = zr && c + B[2] * v.k > aw - zr && v.ty + LAY.ground * v.k > ladderTop() ? Math.max(-B[0] * v.k, aw - zr - B[2] * v.k) : c; }      /* the wall's foot stays clear of the zoom box */
+  else v.tx = Math.min(-B[0] * v.k, Math.max(aw - B[2] * v.k - zoomRoom(), v.tx));
   return v; }
 function apply() {
   cam.setAttribute('transform', `translate(${view.tx},${view.ty}) scale(${view.k})`);
@@ -2639,9 +2647,10 @@ function light(id) { if (NZS) return nzLight();
 function web(id) { const s = new Set([id]); (BY[id] || []).forEach(p => { s.add(p.dataset.a); s.add(p.dataset.b); }); return [...s].filter(j => LAY.nodes[j]); }
 function frameNet(id, withPanel) {           // the form with every form it connects to, as large as fits
   const ids = web(id), pr = reachPts(id), xs = ids.map(j => LAY.nodes[j].x).concat(pr.map(p => p[0])), ys = ids.map(j => LAY.nodes[j].y).concat(pr.map(p => p[1]));
-  const x0 = Math.min(...xs) - 45, x1 = Math.max(...xs) + 45, y0 = Math.min(...ys) - 18, y1 = Math.max(...ys) + 14;
-  const avail = withPanel ? aw : aw; const k = Math.max(KMIN(), Math.min(6, avail / (x1 - x0), (ah - 60) / (y1 - y0)));
-  flyTo(k, (x0 + x1) / 2, (y0 + y1) / 2 + 6); }
+  let x0 = Math.min(...xs) - 45, x1 = Math.max(...xs) + 45; const y0 = Math.min(...ys) - 18, y1 = Math.max(...ys) + 14;
+  const avail = withPanel ? aw : aw, STRIP = 30, K = (a, b) => Math.max(KMIN(), Math.min(6, avail / (b - a), (ah - 60 - STRIP) / (y1 - y0))); let k = K(x0, x1);
+  const bx0 = x0, bx1 = x1; for (let i = 0; i < 2; i++) { const ex = Math.min(90, Math.max(0, 70 / k - 45)); x0 = bx0 - ex; x1 = bx1 + ex; k = K(x0, x1); }      /* a lit name reaches about 70 px either side: far out, 45 map units is less than that; the spire-name strip covers the top 28 px of the map */
+  flyTo(k, (x0 + x1) / 2, (y0 + y1) / 2 + 6 - STRIP / (2 * k)); }
 function spotlight(id) {      // search: highlight, connect, frame the whole web; a click then opens it
   pin(id); frameNet(id, false); }
 function pin(id) { quitWalk();      // a click on the map pins a web quietly: no card, no camera move; click again (or the pill) to open the card
@@ -2964,15 +2973,22 @@ function placeEvents() { encSync();
   const oy = svg.getBoundingClientRect().top, lanes = []; const x0 = 64 + 146 - 13;
   EVL.forEach(e => { const b = EVEL[e.id], sy = oy + view.ty + e.wy * view.k, vis = sy > oy + 4 && sy < innerHeight - 110; b.style.display = vis ? '' : 'none'; if (!vis) return;
     let ln = 0; while (lanes[ln] != null && Math.abs(lanes[ln] - sy) < 11) ln++; if (ln > 1 && e.id !== ekey) { b.style.display = 'none'; return; } lanes[ln] = sy; b.style.top = (sy - 4) + 'px'; b.style.left = (x0 - ln * 10) + 'px'; b.classList.toggle('on', e.id === ekey); }); }
+const FW = {}; function famW(F, n) { const k = F + (n ? 1 : 0); if (FW[k] == null) { const d = FAMEL[F], was = d.classList.contains('n'); d.classList.toggle('n', n); const g = document.createRange(); g.selectNodeContents(d); FW[k] = g.getBoundingClientRect().width; d.classList.toggle('n', was); } return FW[k]; }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const k in FW) delete FW[k]; chrome(); });
 function chrome() {
   const sx = x => view.tx + x * view.k, sy = y => view.ty + y * view.k, ox = svg.getBoundingClientRect().left, oy = svg.getBoundingClientRect().top;
   const [cx, cy] = centre(), lv = level(), zs = sel || nzCrumbLan(), f = zs ? famAt(LAY.nodes[zs].x) : (lv >= 1 ? (curFam || famAt(cx)) : null), e = zs ? eraOf(zs) : (lv >= 1 ? eraAt(cy) : null);
   LAY.eras.forEach(E => { const [d, t] = ERAEL[E.id], top = oy + sy(E.top), bot = oy + sy(E.bottom), vis = bot > oy + 4 && top < innerHeight - 4;
     d.style.display = t.style.display = vis && top < innerHeight - 110 ? '' : 'none'; if (!vis || top >= innerHeight - 110) return;
     const mid = Math.max(oy + 30, Math.min(innerHeight - 124, (Math.max(top, oy) + Math.min(bot, innerHeight)) / 2)); d.style.top = (mid - 15) + 'px'; t.style.top = top + 'px'; t.style.display = top > oy + 2 ? '' : 'none'; d.classList.toggle('cur', E.id === e); });
+  const taken = []; LAY.eras.filter(E => ERAEL[E.id][0].style.display !== 'none').sort((p, q) => (q.id === e) - (p.id === e)).forEach(E => { const d = ERAEL[E.id][0], t0 = parseFloat(d.style.top), h = d.offsetHeight || 34;      /* art pass, 10 Dec 2026: no two names on top of each other */
+    if (taken.some(r => t0 < r[1] + 3 && t0 + h > r[0] - 3)) d.style.display = 'none'; else taken.push([t0, t0 + h]); });
   const right = ox + aw;
-  FAMS.forEach(F => { const d = FAMEL[F], a = Math.max(ox, ox + sx(LAY.fams[F].x0)), b = Math.min(right, ox + sx(LAY.fams[F].x1)); if (b - a < 24) { d.style.display = 'none'; return; }
-    d.style.display = ''; d.style.left = a + 'px'; d.style.width = (b - a) + 'px'; d.classList.toggle('n', b - a < 9.5 * FN(F).length); d.classList.toggle('cur', F === f); });
+  let lastR = -1e9; FAMS.forEach(F => { const d = FAMEL[F], a = Math.max(ox, ox + sx(LAY.fams[F].x0)), b = Math.min(right, ox + sx(LAY.fams[F].x1)); if (b - a < 24) { d.style.display = 'none'; return; }
+    d.style.display = ''; d.style.left = a + 'px'; d.style.width = (b - a) + 'px'; d.classList.toggle('cur', F === f);
+    const mid = (a + b) / 2, fit = n => { const w = famW(F, n); return mid - w / 2 >= ox + 2 && mid + w / 2 <= right - 2 && mid - w / 2 >= lastR + 5 ? mid + w / 2 : null; };      /* art pass, 10 Dec 2026 */
+    let n = b - a < 9.5 * FN(F).length, r = fit(n); if (r == null && !n) { n = true; r = fit(true); }
+    d.classList.toggle('n', n); if (r == null) { d.style.display = 'none'; return; } lastR = r; });
   const v = mmv(); if (v) { const x0 = Math.max(B[0], -view.tx / view.k), y0 = Math.max(B[1], -view.ty / view.k), x1 = Math.min(B[2], (aw - view.tx) / view.k), y1 = Math.min(B[3], (ah - view.ty) / view.k);
     v.setAttribute('x', mx(x0)); v.setAttribute('y', my(y0)); v.setAttribute('width', Math.max(2, (x1 - x0) * ms)); v.setAttribute('height', Math.max(2, (y1 - y0) * ms)); }
   document.querySelectorAll('.rung').forEach(r => r.classList.toggle('cur', +r.dataset.l === lv));
@@ -3128,7 +3144,7 @@ function extraResults(sv, lanterns) { const out = {d: [], g: [], m: []}; if (sv.
   return out; }
 function openDance(name) { const b = document.querySelector('.rail button[data-sheet="dances"]'); closeSheet(); if (b) openSheet('dances', b);
   const row = [...sheet.querySelectorAll('.dn-row')].find(r => { const n = r.querySelector('.dn-n'); return n && n.textContent === name; }); if (row) { row.click(); row.focus(); } }
-function bareSheet(kind) { closeSheet(); sheet.innerHTML = ''; sheet.dataset.kind = kind; sheet.classList.add('open'); sheet.scrollTop = 0;
+function bareSheet(kind) { closeSheet(); sheet.innerHTML = ''; sheet.dataset.kind = kind; sheet.classList.add('open'); fitSheet(); sheet.scrollTop = 0;
   const x = el('button', 'tp-x', sheet, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = closeSheet; }
 /* the term page: definition, example, Listen for / Hear it in / Then and now, and the lanterns it lives in */
 function showTerm(key) { const X = sIndex(), M = GMT[key] || {}, homes = X.homes[key] || []; bareSheet('term');
@@ -3178,6 +3194,10 @@ q.addEventListener('blur', () => setTimeout(() => { if (!res.contains(document.a
 
 /* ---------- the rail's sheets ---------- */
 const sheet = $('#sheet');
+function fitSheet() { if (!sheet.classList.contains('open')) return; if (innerWidth < 760) { sheet.style.maxHeight = ''; return; }      /* art pass, 10 Dec 2026: the sheet stops above the footer and the minimap */
+  const sr = sheet.getBoundingClientRect(); let low = 20; ['#foot', '.mm'].forEach(q => { const e = document.querySelector(q); if (!e || !e.getClientRects().length || getComputedStyle(e).display === 'none') return; const r = e.getBoundingClientRect(); if (r.left < sr.right && r.right > sr.left) low = Math.max(low, innerHeight - r.top + 8); });
+  sheet.style.maxHeight = Math.max(160, innerHeight - sr.top - low) + 'px'; }
+addEventListener('resize', () => fitSheet());
 function closeSheet() { sheet.classList.remove('open'); document.querySelectorAll('.rail button').forEach(b => b.classList.remove('on')); }
 /* panels-x-and-map-close (6 Dec 2026) */
 (() => {      /* every open panel keeps a Close x as its first child, however its builder redraws it */
@@ -3243,7 +3263,7 @@ function dancesSheet(sheet, el, rows, openLantern) {
 function openSheet(kind, btn) {
   if (sheet.classList.contains('open') && sheet.dataset.kind === kind) return closeSheet();
   closeSheet(); if (kind === 'search') { q.focus(); return; }
-  sheet.innerHTML = ''; sheet.dataset.kind = kind; sheet.classList.add('open'); btn.classList.add('on');
+  sheet.innerHTML = ''; sheet.dataset.kind = kind; sheet.classList.add('open'); btn.classList.add('on'); fitSheet();
   if (kind === 'journeys') return journeySheet();
   if (kind === 'glossary') return glossarySheet();
   if (kind === 'families') { el('h3', '', sheet, 'THE SPIRES'); FAMS.forEach(f => { const b = el('button', '', sheet, FN(f)); b.style.color = FC(f); b.onclick = () => { closeSheet(); closePanel(); clearSpot(); goFamily(f); }; }); }
@@ -3395,8 +3415,12 @@ function backUI() { const pan = document.body.classList.contains('pan'), i = cur
 function placeRet() { const w = $('#retw'); if (!w || w.style.display === 'none') return; ['left', 'right', 'top', 'maxWidth', 'transform', 'zIndex'].forEach(k => w.style[k] = '');
   if (innerWidth < 760) return; const cr = $('#crumbs'), last = cr.lastElementChild, sr = document.querySelector('.search').getBoundingClientRect(), from = last ? last.getBoundingClientRect().right : cr.getBoundingClientRect().left, avail = sr.left - from - 40; if (avail < 150) return;
   w.style.zIndex = 9; w.style.transform = 'none'; w.style.left = 'auto'; w.style.right = Math.round(innerWidth - sr.left + 16) + 'px'; w.style.top = '13px'; w.style.maxWidth = Math.min(avail, 420) + 'px'; }
-addEventListener('resize', () => placeRet());
-new MutationObserver(() => placeRet()).observe($('#crumbs'), {childList: true});
+function fitCrumbs() { const cr = $('#crumbs'); if (!cr) return; const kids = [...cr.children]; kids.forEach(k => k.style.display = ''); cr.classList.remove('cut'); const cw = cr.clientWidth; if (!cw || kids.length < 3) return;      /* art pass, 10 Dec 2026 */
+  cr.classList.add('m'); let i = 0; const need = () => kids.slice(i).reduce((a, k) => a + k.getBoundingClientRect().width + 2, 0);
+  while (i + 2 < kids.length && need() > cw - 18) { kids[i].style.display = kids[i + 1].style.display = 'none'; i += 2; }
+  cr.classList.remove('m'); if (i) cr.classList.add('cut'); }
+addEventListener('resize', () => { fitCrumbs(); placeRet(); });
+new MutationObserver(() => { fitCrumbs(); placeRet(); }).observe($('#crumbs'), {childList: true});
 function retGo() { const r = $('#ret'); if (r.style.display !== 'block' || !r.dataset.pl || NZS || walking || jpanel || document.body.classList.contains('pan')) return false; openPlace(r.dataset.pl); return true; }
 $('#ret').onclick = () => retGo();
 /* the pill's × (Justin, 7 Dec 2026): closes it without opening the card; Back and Backspace history are untouched */
@@ -3837,7 +3861,7 @@ async function glossarySheetPage(g, ro) {
 
 /* someone else's glossary, opened from a #g= link: read only, never written to storage until kept */
 function showSharedGlossary(o) { const S = mgFromPack(o); if (!S || !S.items.length) { toast('That glossary link could not be read', 4000); return; } mgShared = S; const n = S.items.length, b = document.querySelector('.rail button[data-sheet="glossary"]');
-  closeSheet(); sheet.innerHTML = ''; sheet.dataset.kind = 'glossary-shared'; sheet.classList.add('open'); if (b) b.classList.add('on'); sheet.scrollTop = 0; mgShared = S;
+  closeSheet(); sheet.innerHTML = ''; sheet.dataset.kind = 'glossary-shared'; sheet.classList.add('open'); fitSheet(); if (b) b.classList.add('on'); sheet.scrollTop = 0; mgShared = S;
   el('h3', '', sheet, (S.by ? S.by.toUpperCase() + '’S GLOSSARY' : 'A SHARED GLOSSARY') + ' · ' + n);
   const box = el('div', 'mg-shared', sheet); el('span', 'mg-k', box, 'Shared' + (S.d ? ' · ' + S.d : '')); el('p', '', box, 'You are reading a shared glossary. You can’t change it here.'); if (S.lost > 0) el('p', 'mg-lost', box, `${S.lost} ${S.lost === 1 ? 'term is' : 'terms are'} no longer in the Garden and ${S.lost === 1 ? 'is' : 'are'} not shown.`);
   const act = el('div', 'mg-act', box), kp = el('button', 'mg-b gold', act, 'Keep a copy'), pr = el('button', 'mg-b', act, '▤ Print sheet'), bk = el('button', 'mg-b', act, 'Back to mine');
