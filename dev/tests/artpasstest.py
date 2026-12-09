@@ -53,6 +53,9 @@ PILLFIT = """(() => { const w = document.getElementById('retw'); if (getComputed
   const top = document.querySelector('.top').getBoundingClientRect(); if (r.top >= top.top - 1 && r.bottom <= top.bottom + 1) { const q = document.querySelector('.search').getBoundingClientRect(); if (r.right > q.left) bad.push('over the search box'); const c = document.getElementById('crumbs').lastElementChild; if (c && c.style.display !== 'none' && r.left < c.getBoundingClientRect().right) bad.push('over the crumbs'); }
   const e = document.elementFromPoint(Math.min(innerWidth - 2, r.left + 20), r.top + r.height / 2); if (!e || !e.closest('#retw')) bad.push('covered by ' + (e && (e.id || e.className || e.tagName)));
   return bad.join(', '); })()"""
+HINT = """(() => { const h = document.getElementById('hint'); if (getComputedStyle(h).display === 'none') return ''; const r = h.getBoundingClientRect(), bad = [], hit = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+  document.querySelectorAll('.mm,.ladder,.rail,#foot,#trail').forEach(e => { if (e.getClientRects().length && getComputedStyle(e).display !== 'none' && hit(r, e.getBoundingClientRect())) bad.push('hint over ' + (e.id || e.className)); });
+  if (r.left < 0 || r.right > innerWidth) bad.push('hint off the screen'); return bad.join('; '); })()"""
 SIZES = [(761, 700, False), (768, 1024, True), (820, 1180, True), (1024, 768, True), (1180, 820, True), (1194, 834, True), (1366, 1024, True), (390, 844, True), (360, 740, True), (430, 932, True)]
 
 async def main():
@@ -103,8 +106,8 @@ async def main():
                 await pg.evaluate(f"__map.choose({lid!r}, true)"); await pg.wait_for_timeout(1400); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(1300)
                 c = await pg.evaluate(PILLFIT)
                 if c not in ('', 'no pill'): E(f'{T}: Return pill with the longest name: {c}')
-                if not mob or W >= 760:
-                    pass
+                c = await pg.evaluate(HINT)
+                if c: E(f'{T}: pinned-lantern bar: {c}')
                 await ctx.close()
             for W, H, mob in [(1440, 900, False), (390, 844, True)]:      # a spread of lantern cards: names clear of the gates, the strip and the card edge
                 ctx = await b.new_context(viewport={'width': W, 'height': H}, is_mobile=mob, has_touch=mob); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
