@@ -80,3 +80,8 @@ Justin, 6 Dec 11:06: "All rec". Every draft is approved as recommended. Where a 
 - 23:00 Justin: "why do the voices only go alphabetically up to H". Cause: the Voices sheet capped its list at 401 names (`if (n++ > 400) return;`) and the default "2+ lanterns" tick hid 631 of 838 composers; unticked, the list stopped at Hildegard of Bingen.
 - 23:04 Justin: "remove cap plus 2 changes". Cap removed; "2+ lanterns" now starts unticked; a "Showing N of 838" count line added (`.vcount`). No other change.
 - 23:07 Justin: "push". Released as **2026.12.09** (main e191f77, branch `release-2026.12.09`, build 946a653); 17/17 suites PASS (nurserytest after fetching c288402); live footer confirmed "2026.12.09 · build 946a653". Preview republished to match.
+
+## 10 Dec 2026
+- 09 Dec 23:29 Justin: "fix the 4 art pass points, i don't need to re-word anything". Built on branch `art-pass` (framework decisions 1-18 not waited for; Justin's instruction): names kept clear of the wall and gates (`wallLabels`), wall reachable clear of the zoom box (`zoomRoom` in `clamp`), phone gates 1.3-1.5x with room (`WROOM`), Return pill in the header on a desktop (`placeRet`). New suite `artpasstest`; `nurserytest` replays `art_pass_phone.py`.
+- 10 Dec 08:02 Justin: "push". Released as **2026.12.10** (main and branch `release-2026.12.10`, commit 1007025, build 3f75790); 18/18 suites PASS (the four suites touching the change re-run after the version bump); live footer confirmed "2026.12.10 · build 3f75790" by a no-store fetch in the built-in browser. Preview republished (1796850820-ab4a).
+- Open from the pass: pill overflow at a 761 px window; left sheet over the KEYBOARD header and footer; phone name touching ORCHESTRA and STAGE; iPad sizes; no independent check of the diff yet.
