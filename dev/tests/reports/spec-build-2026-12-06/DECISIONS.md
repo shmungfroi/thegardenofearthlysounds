@@ -75,3 +75,8 @@ Justin, 6 Dec 11:06: "All rec". Every draft is approved as recommended. Where a 
 
 ## 9 Dec 2026
 - 08:11 Justin: "update add the latest push to docs and registry and push live". This log, the project handoff and Register row P02 updated; docs pushed to main (no app files changed).
+
+## 9 Dec 2026 (evening)
+- 23:00 Justin: "why do the voices only go alphabetically up to H". Cause: the Voices sheet capped its list at 401 names (`if (n++ > 400) return;`) and the default "2+ lanterns" tick hid 631 of 838 composers; unticked, the list stopped at Hildegard of Bingen.
+- 23:04 Justin: "remove cap plus 2 changes". Cap removed; "2+ lanterns" now starts unticked; a "Showing N of 838" count line added (`.vcount`). No other change.
+- 23:07 Justin: "push". Released as **2026.12.09** (main e191f77, branch `release-2026.12.09`, build 946a653); 17/17 suites PASS (nurserytest after fetching c288402); live footer confirmed "2026.12.09 · build 946a653". Preview republished to match.
