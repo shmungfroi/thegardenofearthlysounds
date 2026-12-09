@@ -1,0 +1,3180 @@
+{
+ "1": {
+  "static": {
+   "ENCX": 1554,
+   "labels": []
+  },
+  "desktop": [
+   {
+    "open": "intercultural",
+    "wallx": 1010.2,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "concertjazz",
+      "text": "CONCERT JAZZ",
+      "box": [
+       953.6969604492188,
+       358.0247497558594,
+       1016.0718383789062,
+       368.0247802734375
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "sinfonia",
+    "wallx": 1051.3,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": true
+   },
+   {
+    "open": "symphony",
+    "wallx": 1012.4,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "neoclassicism",
+      "text": "NEOCLASSICISM",
+      "box": [
+       959.2172241210938,
+       351.2165832519531,
+       1026.42041015625,
+       361.21661376953125
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "romsym",
+    "wallx": 1012.4,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       976.3880615234375,
+       423.9599304199219,
+       1060.347900390625,
+       442.70001220703125
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "progsym",
+    "wallx": 975.6,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": false
+   },
+   {
+    "open": "postromsym",
+    "wallx": 1012.4,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       976.3880615234375,
+       423.9599304199219,
+       1060.347900390625,
+       442.70001220703125
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "sovietsym",
+    "wallx": 1012.4,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       976.3880615234375,
+       423.9599304199219,
+       1060.347900390625,
+       442.70001220703125
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "ausorch",
+    "wallx": 1010.5,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       969.4716796875,
+       447.58258056640625,
+       1053.431396484375,
+       466.32257080078125
+      ]
+     },
+     {
+      "id": "soundmass",
+      "text": "SOUND MASS AND TEXTURE",
+      "box": [
+       974.5379638671875,
+       287.0633239746094,
+       1033.147216796875,
+       306.0333251953125
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "atsicomposers",
+    "wallx": 1076.8,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": true
+   },
+   {
+    "open": "pwsym",
+    "wallx": 1007.9,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": false
+   },
+   {
+    "open": "overture",
+    "wallx": 1034.1,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": true
+   },
+   {
+    "open": "concertov",
+    "wallx": 1138.4,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": true
+   },
+   {
+    "open": "sympoem",
+    "wallx": 986.7,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": false
+   },
+   {
+    "open": "newaus",
+    "wallx": 1010.9,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "neoclassicism",
+      "text": "NEOCLASSICISM",
+      "box": [
+       953.7371826171875,
+       341.0094909667969,
+       1020.9402465820312,
+       351.0094909667969
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "divertimento",
+    "wallx": 1016.0,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": false
+   },
+   {
+    "open": "harmonie",
+    "wallx": 1031.8,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": true
+   },
+   {
+    "open": "band",
+    "wallx": 1004.8,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "harmonie",
+      "text": "HARMONIEMUSIK & WIND BAND",
+      "box": [
+       933.4144897460938,
+       508.5924377441406,
+       1004.9144287109375,
+       527.3324584960938
+      ]
+     },
+     {
+      "id": "ultramodern",
+      "text": "ULTRAMODERNISM & EXPERIMENT",
+      "box": [
+       947.4763793945312,
+       363.5348815917969,
+       1025.679443359375,
+       382.27496337890625
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "artjazz",
+    "wallx": 1010.2,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "concertjazz",
+      "text": "CONCERT JAZZ",
+      "box": [
+       953.6969604492188,
+       280.2984619140625,
+       1016.0718383789062,
+       290.2984619140625
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "thirdstream",
+    "wallx": 962.7,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": false
+   },
+   {
+    "open": "nationalorch",
+    "wallx": 1004.8,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       969.0298461914062,
+       426.2308654785156,
+       1055.2242431640625,
+       444.9708557128906
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "impressionism",
+    "wallx": 1012.5,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "impressionism",
+      "text": "IMPRESSIONISM",
+      "box": [
+       959.1124877929688,
+       379.60662841796875,
+       1026.8468017578125,
+       389.6066589355469
+      ]
+     },
+     {
+      "id": "neoclassicism",
+      "text": "NEOCLASSICISM",
+      "box": [
+       959.3780517578125,
+       351.8920593261719,
+       1026.5811767578125,
+       361.89208984375
+      ]
+     },
+     {
+      "id": "spectral",
+      "text": "SPECTRALISM",
+      "box": [
+       964.432861328125,
+       250.9482879638672,
+       1021.5266723632812,
+       260.9482727050781
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "neoclassicism",
+    "wallx": 1004.8,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "impressionism",
+      "text": "IMPRESSIONISM",
+      "box": [
+       954.0309448242188,
+       385.1249694824219,
+       1019.124755859375,
+       395.125
+      ]
+     },
+     {
+      "id": "neoclassicism",
+      "text": "NEOCLASSICISM",
+      "box": [
+       951.8042602539062,
+       359.1949157714844,
+       1021.3511352539062,
+       369.1949462890625
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "concertjazz",
+    "wallx": 1004.8,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "thirdstream",
+      "text": "THIRD STREAM AND JAZZ\u2013ART CROSSOVER",
+      "box": [
+       922.0003662109375,
+       294.1063537597656,
+       1016.3284301757812,
+       312.8463134765625
+      ]
+     },
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       970.1470336914062,
+       426.2308654785156,
+       1054.1070556640625,
+       444.9708557128906
+      ]
+     },
+     {
+      "id": "concertjazz",
+      "text": "CONCERT JAZZ",
+      "box": [
+       954.5621948242188,
+       355.3363952636719,
+       1018.5935668945312,
+       365.33642578125
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "amsym",
+    "wallx": 1011.8,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       974.174072265625,
+       421.3188781738281,
+       1058.1341552734375,
+       440.0588684082031
+      ]
+     },
+     {
+      "id": "amsym",
+      "text": "AMERICAN SYMPHONIC VOICE",
+      "box": [
+       950.260986328125,
+       318.24041748046875,
+       1030.9486083984375,
+       336.9803771972656
+      ]
+     },
+     {
+      "id": "postmin",
+      "text": "POSTMINIMALISM",
+      "box": [
+       954.1128540039062,
+       226.25347900390625,
+       1027.09716796875,
+       236.25347900390625
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "ultramodern",
+    "wallx": 1012.7,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "impressionism",
+      "text": "IMPRESSIONISM",
+      "box": [
+       961.0946044921875,
+       381.52862548828125,
+       1026.078857421875,
+       391.52862548828125
+      ]
+     },
+     {
+      "id": "ultramodern",
+      "text": "ULTRAMODERNISM & EXPERIMENT",
+      "box": [
+       953.3211059570312,
+       359.357177734375,
+       1033.852294921875,
+       378.09716796875
+      ]
+     },
+     {
+      "id": "spectral",
+      "text": "SPECTRALISM",
+      "box": [
+       965.0946655273438,
+       255.76104736328125,
+       1022.0791625976562,
+       265.76104736328125
+      ]
+     },
+     {
+      "id": "soundmass",
+      "text": "SOUND MASS AND TEXTURE",
+      "box": [
+       982.2769775390625,
+       305.71527099609375,
+       1040.7769775390625,
+       324.685302734375
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "english",
+    "wallx": 1011.2,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       971.790771484375,
+       417.46795654296875,
+       1055.7508544921875,
+       436.20794677734375
+      ]
+     },
+     {
+      "id": "english",
+      "text": "ENGLISH PASTORAL",
+      "box": [
+       965.8231811523438,
+       366.46820068359375,
+       1010.6515502929688,
+       385.208251953125
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "spectral",
+    "wallx": 1011.6,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "impressionism",
+      "text": "IMPRESSIONISM",
+      "box": [
+       957.304443359375,
+       369.6985778808594,
+       1022.398193359375,
+       379.6986083984375
+      ]
+     },
+     {
+      "id": "ultramodern",
+      "text": "ULTRAMODERNISM & EXPERIMENT",
+      "box": [
+       950.749755859375,
+       345.6142883300781,
+       1028.952880859375,
+       364.3543395996094
+      ]
+     },
+     {
+      "id": "spectral",
+      "text": "SPECTRALISM",
+      "box": [
+       960.3512573242188,
+       226.13917541503906,
+       1019.351318359375,
+       236.13917541503906
+      ]
+     },
+     {
+      "id": "soundmass",
+      "text": "SOUND MASS AND TEXTURE",
+      "box": [
+       978.4867553710938,
+       281.1517333984375,
+       1037.095947265625,
+       300.121826171875
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "postmin",
+    "wallx": 1012.8,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "concertjazz",
+      "text": "CONCERT JAZZ",
+      "box": [
+       962.9796142578125,
+       352.9237365722656,
+       1025.3544921875,
+       362.9237976074219
+      ]
+     },
+     {
+      "id": "postmin",
+      "text": "POSTMINIMALISM",
+      "box": [
+       956.3233642578125,
+       255.2246551513672,
+       1032.0107421875,
+       265.22467041015625
+      ]
+     },
+     {
+      "id": "minimalism",
+      "text": "MINIMALISM",
+      "box": [
+       968.7059936523438,
+       290.2998046875,
+       1019.6278076171875,
+       300.2998046875
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "soundmass",
+    "wallx": 1011.0,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "ultramodern",
+      "text": "ULTRAMODERNISM & EXPERIMENT",
+      "box": [
+       948.4383544921875,
+       347.8665771484375,
+       1026.500732421875,
+       366.6065673828125
+      ]
+     },
+     {
+      "id": "soundmass",
+      "text": "SOUND MASS AND TEXTURE",
+      "box": [
+       975.3237915039062,
+       276.50689697265625,
+       1035.4957275390625,
+       295.4769287109375
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   },
+   {
+    "open": "minimalism",
+    "wallx": 1012.7,
+    "panel": [
+     1020,
+     56,
+     1440,
+     900
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "postmin",
+      "text": "POSTMINIMALISM",
+      "box": [
+       957.1569213867188,
+       250.50535583496094,
+       1030.0162353515625,
+       260.5053405761719
+      ]
+     },
+     {
+      "id": "minimalism",
+      "text": "MINIMALISM",
+      "box": [
+       967.1571044921875,
+       286.368408203125,
+       1020.016357421875,
+       296.368408203125
+      ]
+     }
+    ],
+    "wall_under_panel": false
+   }
+  ],
+  "phone390": [
+   {
+    "open": "intercultural",
+    "wallx": 385.3,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "atsicomposers",
+      "text": "ABORIGINAL AND TORRES STRAIT ISLANDER COMPOSERS in art music",
+      "box": [
+       268.72845458984375,
+       94.6263427734375,
+       407.5721435546875,
+       120.72635650634766
+      ]
+     },
+     {
+      "id": "concertjazz",
+      "text": "CONCERT JAZZ",
+      "box": [
+       341.9052429199219,
+       188.7548065185547,
+       404.28009033203125,
+       198.7548370361328
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "sinfonia",
+    "wallx": 405.1,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": true
+   },
+   {
+    "open": "symphony",
+    "wallx": 386.4,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "neoclassicism",
+      "text": "NEOCLASSICISM",
+      "box": [
+       343.3108215332031,
+       128.43798828125,
+       410.5139465332031,
+       138.43801879882812
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "romsym",
+    "wallx": 386.4,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "postromsym",
+      "text": "POST-ROMANTIC SYMPHONY",
+      "box": [
+       314.4047546386719,
+       134.6402587890625,
+       385.3658752441406,
+       153.38026428222656
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "progsym",
+    "wallx": 377.1,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": true
+   },
+   {
+    "open": "postromsym",
+    "wallx": 386.4,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "postromsym",
+      "text": "POST-ROMANTIC SYMPHONY",
+      "box": [
+       313.3502197265625,
+       143.35055541992188,
+       386.42095947265625,
+       162.09054565429688
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "sovietsym",
+    "wallx": 386.4,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       360.48162841796875,
+       177.82879638671875,
+       444.44146728515625,
+       196.56881713867188
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "ausorch",
+    "wallx": 385.4,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "ausorch",
+      "text": "AUSTRALIAN ORCHESTRAL VOICES",
+      "box": [
+       294.1933898925781,
+       112.7586441040039,
+       385.115234375,
+       131.4986114501953
+      ]
+     },
+     {
+      "id": "soundmass",
+      "text": "SOUND MASS AND TEXTURE",
+      "box": [
+       362.2184143066406,
+       161.97036743164062,
+       420.8277587890625,
+       180.94041442871094
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "atsicomposers",
+    "wallx": 417.4,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "atsicomposers",
+      "text": "ABORIGINAL AND TORRES STRAIT ISLANDER COMPOSERS in art music",
+      "box": [
+       303.14459228515625,
+       87.67778015136719,
+       446.25390625,
+       113.77778625488281
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "pwsym",
+    "wallx": 384.2,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "english",
+      "text": "ENGLISH PASTORAL",
+      "box": [
+       347.4291687011719,
+       240.50975036621094,
+       390.6947937011719,
+       259.24981689453125
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "overture",
+    "wallx": 396.8,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "overture",
+      "text": "FRENCH OVERTURE & ORCHESTRAL SUITE",
+      "box": [
+       324.716796875,
+       199.3587646484375,
+       415.4581298828125,
+       218.0987548828125
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "concertov",
+    "wallx": 387.7,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": true
+   },
+   {
+    "open": "sympoem",
+    "wallx": 380.3,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "impressionism",
+      "text": "IMPRESSIONISM",
+      "box": [
+       328.1667785644531,
+       210.45542907714844,
+       393.2606201171875,
+       220.45545959472656
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "newaus",
+    "wallx": 385.6,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "ausorch",
+      "text": "AUSTRALIAN ORCHESTRAL VOICES",
+      "box": [
+       297.5712585449219,
+       109.20619201660156,
+       385.9775085449219,
+       127.94615936279297
+      ]
+     },
+     {
+      "id": "neoclassicism",
+      "text": "NEOCLASSICISM",
+      "box": [
+       340.67254638671875,
+       180.5503692626953,
+       407.87567138671875,
+       190.55039978027344
+      ]
+     },
+     {
+      "id": "english",
+      "text": "ENGLISH PASTORAL",
+      "box": [
+       352.6961669921875,
+       205.39175415039062,
+       395.9618225097656,
+       224.13182067871094
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "divertimento",
+    "wallx": 388.1,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "divertimento",
+      "text": "DIVERTIMENTO & SERENADE",
+      "box": [
+       337.6077575683594,
+       180.35194396972656,
+       403.54156494140625,
+       199.0920867919922
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "harmonie",
+    "wallx": 395.7,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "harmonie",
+      "text": "HARMONIEMUSIK & WIND BAND",
+      "box": [
+       339.12176513671875,
+       161.10218811035156,
+       413.26251220703125,
+       179.84219360351562
+      ]
+     },
+     {
+      "id": "band",
+      "text": "BRASS & MILITARY BAND",
+      "box": [
+       343.942138671875,
+       117.35855102539062,
+       408.4421081542969,
+       136.09848022460938
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "band",
+    "wallx": 382.7,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "harmonie",
+      "text": "HARMONIEMUSIK & WIND BAND",
+      "box": [
+       329.7735900878906,
+       206.123291015625,
+       401.27349853515625,
+       224.86329650878906
+      ]
+     },
+     {
+      "id": "band",
+      "text": "BRASS & MILITARY BAND",
+      "box": [
+       332.1485900878906,
+       167.55615234375,
+       398.8985595703125,
+       186.2960205078125
+      ]
+     },
+     {
+      "id": "ultramodern",
+      "text": "ULTRAMODERNISM & EXPERIMENT",
+      "box": [
+       334.8061218261719,
+       136.30471801757812,
+       413.0092468261719,
+       155.0447235107422
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "artjazz",
+    "wallx": 366.8,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "artjazz",
+      "text": "JAZZ\u2013ART CROSSOVER",
+      "box": [
+       325.0302734375,
+       73.09613037109375,
+       377.1865234375,
+       91.83615112304688
+      ]
+     },
+     {
+      "id": "thirdstream",
+      "text": "THIRD STREAM AND JAZZ\u2013ART CROSSOVER",
+      "box": [
+       304.0301513671875,
+       96.21722412109375,
+       398.1864013671875,
+       114.95719146728516
+      ]
+     },
+     {
+      "id": "concertjazz",
+      "text": "CONCERT JAZZ",
+      "box": [
+       327.65850830078125,
+       128.02938842773438,
+       389.9084167480469,
+       138.0294189453125
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "thirdstream",
+    "wallx": 373.4,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [],
+    "wall_under_panel": true
+   },
+   {
+    "open": "nationalorch",
+    "wallx": 374.3,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "postromsym",
+      "text": "POST-ROMANTIC SYMPHONY",
+      "box": [
+       306.4379577636719,
+       124.42218780517578,
+       377.3990783691406,
+       143.1621856689453
+      ]
+     },
+     {
+      "id": "ausorch",
+      "text": "AUSTRALIAN ORCHESTRAL VOICES",
+      "box": [
+       297.6958923339844,
+       66.18482971191406,
+       386.1021423339844,
+       84.92478942871094
+      ]
+     },
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       348.3818054199219,
+       147.32699584960938,
+       434.57623291015625,
+       166.06700134277344
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "impressionism",
+    "wallx": 386.4,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "impressionism",
+      "text": "IMPRESSIONISM",
+      "box": [
+       343.1230773925781,
+       169.14553833007812,
+       410.8573913574219,
+       179.14556884765625
+      ]
+     },
+     {
+      "id": "neoclassicism",
+      "text": "NEOCLASSICISM",
+      "box": [
+       343.3887023925781,
+       155.77764892578125,
+       410.591796875,
+       165.77767944335938
+      ]
+     },
+     {
+      "id": "spectral",
+      "text": "SPECTRALISM",
+      "box": [
+       348.4435119628906,
+       107.21085357666016,
+       405.5372619628906,
+       117.21084594726562
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "neoclassicism",
+    "wallx": 382.7,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "impressionism",
+      "text": "IMPRESSIONISM",
+      "box": [
+       341.36077880859375,
+       155.4937744140625,
+       406.4545593261719,
+       165.49380493164062
+      ]
+     },
+     {
+      "id": "neoclassicism",
+      "text": "NEOCLASSICISM",
+      "box": [
+       339.1343688964844,
+       142.98501586914062,
+       408.6812744140625,
+       152.98504638671875
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "concertjazz",
+    "wallx": 366.8,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "artjazz",
+      "text": "JAZZ\u2013ART CROSSOVER",
+      "box": [
+       325.8034973144531,
+       73.09613037109375,
+       376.41278076171875,
+       91.83615112304688
+      ]
+     },
+     {
+      "id": "thirdstream",
+      "text": "THIRD STREAM AND JAZZ\u2013ART CROSSOVER",
+      "box": [
+       304.0301513671875,
+       96.21722412109375,
+       398.1864013671875,
+       114.95719146728516
+      ]
+     },
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       342.4307556152344,
+       154.37777709960938,
+       426.2502136230469,
+       173.11785888671875
+      ]
+     },
+     {
+      "id": "concertjazz",
+      "text": "CONCERT JAZZ",
+      "box": [
+       326.82269287109375,
+       128.02938842773438,
+       390.7445373535156,
+       138.0294189453125
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "amsym",
+    "wallx": 386.1,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "nationalorch",
+      "text": "NATIONALIST ORCHESTRAL MUSIC",
+      "box": [
+       359.4161071777344,
+       199.89593505859375,
+       443.376220703125,
+       218.6359405517578
+      ]
+     },
+     {
+      "id": "amsym",
+      "text": "AMERICAN SYMPHONIC VOICE",
+      "box": [
+       335.5030822753906,
+       150.31332397460938,
+       416.19061279296875,
+       169.05325317382812
+      ]
+     },
+     {
+      "id": "postmin",
+      "text": "POSTMINIMALISM",
+      "box": [
+       339.3548278808594,
+       110.60287475585938,
+       412.3391418457031,
+       120.60287475585938
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "ultramodern",
+    "wallx": 386.5,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "band",
+      "text": "BRASS & MILITARY BAND",
+      "box": [
+       336.3344421386719,
+       183.6831512451172,
+       400.7094421386719,
+       202.4232177734375
+      ]
+     },
+     {
+      "id": "ultramodern",
+      "text": "ULTRAMODERNISM & EXPERIMENT",
+      "box": [
+       337.0167541503906,
+       151.02157592773438,
+       417.54791259765625,
+       169.76156616210938
+      ]
+     },
+     {
+      "id": "spectral",
+      "text": "SPECTRALISM",
+      "box": [
+       348.7902526855469,
+       105.63800048828125,
+       405.7747497558594,
+       115.63799285888672
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "english",
+    "wallx": 385.5,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "english",
+      "text": "ENGLISH PASTORAL",
+      "box": [
+       353.9942932128906,
+       125.919189453125,
+       398.7493896484375,
+       144.6592559814453
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "spectral",
+    "wallx": 386.0,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "impressionism",
+      "text": "IMPRESSIONISM",
+      "box": [
+       342.93719482421875,
+       184.42808532714844,
+       408.03094482421875,
+       194.42811584472656
+      ]
+     },
+     {
+      "id": "spectral",
+      "text": "SPECTRALISM",
+      "box": [
+       345.9840393066406,
+       115.31880950927734,
+       404.984130859375,
+       125.31880187988281
+      ]
+     },
+     {
+      "id": "soundmass",
+      "text": "SOUND MASS AND TEXTURE",
+      "box": [
+       364.1195373535156,
+       149.16465759277344,
+       422.7288513183594,
+       168.13470458984375
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "postmin",
+    "wallx": 386.5,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "concertjazz",
+      "text": "CONCERT JAZZ",
+      "box": [
+       346.3747253417969,
+       148.6770782470703,
+       408.74957275390625,
+       158.67710876464844
+      ]
+     },
+     {
+      "id": "postmin",
+      "text": "POSTMINIMALISM",
+      "box": [
+       339.7184143066406,
+       101.72022247314453,
+       415.4058837890625,
+       111.72021484375
+      ]
+     },
+     {
+      "id": "minimalism",
+      "text": "MINIMALISM",
+      "box": [
+       352.10113525390625,
+       118.60823059082031,
+       403.02288818359375,
+       128.60821533203125
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "soundmass",
+    "wallx": 385.6,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "ausorch",
+      "text": "AUSTRALIAN ORCHESTRAL VOICES",
+      "box": [
+       297.76513671875,
+       108.88169860839844,
+       386.1713562011719,
+       127.62166595458984
+      ]
+     },
+     {
+      "id": "ultramodern",
+      "text": "ULTRAMODERNISM & EXPERIMENT",
+      "box": [
+       335.23583984375,
+       179.39158630371094,
+       413.4389343261719,
+       198.13165283203125
+      ]
+     },
+     {
+      "id": "soundmass",
+      "text": "SOUND MASS AND TEXTURE",
+      "box": [
+       362.13671875,
+       156.88760375976562,
+       422.41796875,
+       175.857666015625
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   },
+   {
+    "open": "minimalism",
+    "wallx": 386.5,
+    "panel": [
+     0,
+     337.59375,
+     390,
+     754
+    ],
+    "panel_z": "6",
+    "labels_over_wall": [
+     {
+      "id": "postmin",
+      "text": "POSTMINIMALISM",
+      "box": [
+       340.8525390625,
+       103.16714477539062,
+       413.7119140625,
+       113.16712951660156
+      ]
+     },
+     {
+      "id": "minimalism",
+      "text": "MINIMALISM",
+      "box": [
+       350.85272216796875,
+       120.43453216552734,
+       403.7120056152344,
+       130.4345245361328
+      ]
+     }
+    ],
+    "wall_under_panel": true
+   }
+  ],
+  "sheet_cases": [
+   {
+    "sheet": "families",
+    "wall": [
+     1388.3,
+     -991.7,
+     1388.3,
+     1805.5
+    ],
+    "sheet_rect": [
+     64,
+     56,
+     364,
+     353
+    ],
+    "labels_over_wall": []
+   },
+   {
+    "sheet": "events",
+    "wall": [
+     1388.3,
+     -991.7,
+     1388.3,
+     1805.5
+    ],
+    "sheet_rect": [
+     64,
+     56,
+     364,
+     880
+    ],
+    "labels_over_wall": []
+   }
+  ]
+ },
+ "2": {
+  "desktop": [
+   {
+    "state": "home (Garden level)",
+    "view": {
+     "k": 0.705,
+     "tx": 9.124,
+     "ty": 56.361
+    },
+    "wall_line_screen": [
+     1313.9,
+     157.4,
+     1313.9,
+     767.6
+    ],
+    "wall_visible": true,
+    "hits": {
+     "ladder": {
+      "rect": [
+       1323.3,
+       674,
+       1422,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": -9.4
+     },
+     "pm": {
+      "rect": [
+       1332.3,
+       685,
+       1413,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": -18.4
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1243.9
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "spire zoom: orch",
+    "view": {
+     "k": 3.23,
+     "tx": -3841.1,
+     "ty": -1254.37
+    },
+    "wall_line_screen": [
+     1388.3,
+     -991.7,
+     1388.3,
+     1805.5
+    ],
+    "wall_visible": true,
+    "hits": {
+     "ladder": {
+      "rect": [
+       1323.3,
+       674,
+       1422,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": true,
+      "line_dx_from_rect": 65.0
+     },
+     "pm": {
+      "rect": [
+       1332.3,
+       685,
+       1413,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": true,
+      "line_dx_from_rect": 56.0
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1318.3
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: orch / romantic",
+    "view": {
+     "k": 4.331,
+     "tx": -5569.648,
+     "ty": -1520.496
+    },
+    "wall_line_screen": [
+     1370.7,
+     -1187.3,
+     1370.7,
+     2563.3
+    ],
+    "wall_visible": true,
+    "hits": {
+     "ladder": {
+      "rect": [
+       1323.3,
+       674,
+       1422,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": true,
+      "line_dx_from_rect": 47.4
+     },
+     "pm": {
+      "rect": [
+       1332.3,
+       685,
+       1413,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": true,
+      "line_dx_from_rect": 38.4
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1300.7
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: orch / contemporary(Now)",
+    "view": {
+     "k": 4.331,
+     "tx": -5569.648,
+     "ty": -98.139
+    },
+    "wall_line_screen": [
+     1370.7,
+     235.0,
+     1370.7,
+     3985.7
+    ],
+    "wall_visible": true,
+    "hits": {
+     "ladder": {
+      "rect": [
+       1323.3,
+       674,
+       1422,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": true,
+      "line_dx_from_rect": 47.4
+     },
+     "pm": {
+      "rect": [
+       1332.3,
+       685,
+       1413,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": true,
+      "line_dx_from_rect": 38.4
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1300.7
+     }
+    },
+    "gates_under_controls": [
+     {
+      "gate": "hindustani",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       18.8
+      ]
+     },
+     {
+      "gate": "novembersteps",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       20.7
+      ]
+     },
+     {
+      "gate": "ewe",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       20.7
+      ]
+     }
+    ]
+   },
+   {
+    "state": "spire zoom: stage",
+    "view": {
+     "k": 2.815,
+     "tx": -2880.32,
+     "ty": -112.586
+    },
+    "wall_line_screen": [
+     1703.6,
+     123.6,
+     1703.6,
+     2561.0
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       1323.3,
+       674,
+       1422,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 380.3
+     },
+     "pm": {
+      "rect": [
+       1332.3,
+       685,
+       1413,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 371.3
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1633.6
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: stage / romantic",
+    "view": {
+     "k": 3.8,
+     "tx": -4103.967,
+     "ty": -1282.343
+    },
+    "wall_line_screen": [
+     2011.2,
+     -983.1,
+     2011.2,
+     2307.7
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       1323.3,
+       674,
+       1422,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 687.9
+     },
+     "pm": {
+      "rect": [
+       1332.3,
+       685,
+       1413,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 678.9
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1941.2
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: stage / contemporary(Now)",
+    "view": {
+     "k": 3.8,
+     "tx": -4103.967,
+     "ty": -34.369
+    },
+    "wall_line_screen": [
+     2011.2,
+     264.8,
+     2011.2,
+     3555.6
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       1323.3,
+       674,
+       1422,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 687.9
+     },
+     "pm": {
+      "rect": [
+       1332.3,
+       685,
+       1413,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 678.9
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1941.2
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "spire zoom: song",
+    "view": {
+     "k": 3.23,
+     "tx": -2592.928,
+     "ty": -129.2
+    },
+    "wall_line_screen": [
+     2636.5,
+     133.5,
+     2636.5,
+     2930.7
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       1323.3,
+       674,
+       1422,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1313.2
+     },
+     "pm": {
+      "rect": [
+       1332.3,
+       685,
+       1413,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1304.2
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 2566.5
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: song / romantic",
+    "view": {
+     "k": 3.905,
+     "tx": -3263.079,
+     "ty": -1329.33
+    },
+    "wall_line_screen": [
+     3014.9,
+     -1023.4,
+     3014.9,
+     2358.1
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       1323.3,
+       674,
+       1422,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1691.6
+     },
+     "pm": {
+      "rect": [
+       1332.3,
+       685,
+       1413,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1682.6
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 2944.9
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: song / contemporary(Now)",
+    "view": {
+     "k": 3.905,
+     "tx": -3263.079,
+     "ty": -46.951
+    },
+    "wall_line_screen": [
+     3014.9,
+     259.0,
+     3014.9,
+     3640.5
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       1323.3,
+       674,
+       1422,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1691.6
+     },
+     "pm": {
+      "rect": [
+       1332.3,
+       685,
+       1413,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1682.6
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 2944.9
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "star zoom: c-tristan-murail",
+    "view": {
+     "k": 6,
+     "tx": -8610,
+     "ty": -569.14
+    },
+    "wall_line_screen": [
+     924,
+     -129.1,
+     924,
+     5066.9
+    ],
+    "wall_visible": true,
+    "hits": {
+     "ladder": {
+      "rect": [
+       903.3,
+       674,
+       1002,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": true,
+      "line_dx_from_rect": 20.7
+     },
+     "pm": {
+      "rect": [
+       912.3,
+       685,
+       993,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": true,
+      "line_dx_from_rect": 11.7
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 854
+     }
+    },
+    "gates_under_controls": [
+     {
+      "gate": "noh",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       14.8
+      ]
+     },
+     {
+      "gate": "gagaku",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       20.7
+      ]
+     },
+     {
+      "gate": "hindustani",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       20.7
+      ]
+     },
+     {
+      "gate": "novembersteps",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       20.7
+      ]
+     },
+     {
+      "gate": "ewe",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       20.7
+      ]
+     },
+     {
+      "gate": "ewe",
+      "with": "pm",
+      "intersection_px": [
+       18.4,
+       16.2
+      ]
+     }
+    ]
+   },
+   {
+    "state": "star zoom: c-kaija-saariaho",
+    "view": {
+     "k": 0.727,
+     "tx": -331.05,
+     "ty": 58.143
+    },
+    "wall_line_screen": [
+     1008.4,
+     160.7,
+     1008.4,
+     790.1
+    ],
+    "wall_visible": true,
+    "hits": {
+     "ladder": {
+      "rect": [
+       903.3,
+       674,
+       1002,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 105.1
+     },
+     "pm": {
+      "rect": [
+       912.3,
+       685,
+       993,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 96.1
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 938.4
+     }
+    },
+    "gates_under_controls": [
+     {
+      "gate": "andalus",
+      "with": "ladder",
+      "intersection_px": [
+       2.8,
+       20.7
+      ]
+     }
+    ]
+   },
+   {
+    "state": "star zoom: c-gerard-grisey",
+    "view": {
+     "k": 6,
+     "tx": -8610,
+     "ty": -569.14
+    },
+    "wall_line_screen": [
+     924,
+     -129.1,
+     924,
+     5066.9
+    ],
+    "wall_visible": true,
+    "hits": {
+     "ladder": {
+      "rect": [
+       903.3,
+       674,
+       1002,
+       884
+      ],
+      "z": "5",
+      "covers_wall_line": true,
+      "line_dx_from_rect": 20.7
+     },
+     "pm": {
+      "rect": [
+       912.3,
+       685,
+       993,
+       719
+      ],
+      "z": "auto",
+      "covers_wall_line": true,
+      "line_dx_from_rect": 11.7
+     },
+     "minimap": {
+      "rect": [
+       70,
+       804,
+       204,
+       888
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 854
+     }
+    },
+    "gates_under_controls": [
+     {
+      "gate": "noh",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       14.8
+      ]
+     },
+     {
+      "gate": "gagaku",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       20.7
+      ]
+     },
+     {
+      "gate": "hindustani",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       20.7
+      ]
+     },
+     {
+      "gate": "novembersteps",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       20.7
+      ]
+     },
+     {
+      "gate": "ewe",
+      "with": "ladder",
+      "intersection_px": [
+       18.4,
+       20.7
+      ]
+     },
+     {
+      "gate": "ewe",
+      "with": "pm",
+      "intersection_px": [
+       18.4,
+       16.2
+      ]
+     }
+    ]
+   }
+  ],
+  "phone390": [
+   {
+    "state": "home (Garden level)",
+    "view": {
+     "k": 0.275,
+     "tx": -41.197,
+     "ty": 209.458
+    },
+    "wall_line_screen": [
+     385.6,
+     277.0,
+     385.6,
+     514.9
+    ],
+    "wall_visible": true,
+    "hits": {
+     "ladder": {
+      "rect": [
+       296,
+       698,
+       382,
+       744
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 89.6
+     },
+     "pm": {
+      "rect": [
+       302,
+       704,
+       376,
+       738
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 83.6
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "spire zoom: orch",
+    "view": {
+     "k": 2.4,
+     "tx": -3345,
+     "ty": -893.6
+    },
+    "wall_line_screen": [
+     384.6,
+     -690,
+     384.6,
+     1388.4
+    ],
+    "wall_visible": true,
+    "hits": {
+     "ladder": {
+      "rect": [
+       296,
+       670,
+       382,
+       744
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 88.6
+     },
+     "pm": {
+      "rect": [
+       302,
+       704,
+       376,
+       738
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 82.6
+     },
+     "star_key": {
+      "rect": [
+       302,
+       676,
+       376,
+       702
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 82.6
+     }
+    },
+    "gates_under_controls": [
+     {
+      "gate": "mehter",
+      "with": "ladder",
+      "intersection_px": [
+       6.6,
+       6.4
+      ]
+     },
+     {
+      "gate": "mehter",
+      "with": "pm",
+      "intersection_px": [
+       0.6,
+       0.4
+      ]
+     }
+    ]
+   },
+   {
+    "state": "storey zoom: orch / romantic",
+    "view": {
+     "k": 3.8,
+     "tx": -5410,
+     "ty": -1352.343
+    },
+    "wall_line_screen": [
+     495.2,
+     -1059.1,
+     495.2,
+     2231.7
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       296,
+       670,
+       382,
+       744
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 199.2
+     },
+     "pm": {
+      "rect": [
+       302,
+       704,
+       376,
+       738
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 193.2
+     },
+     "star_key": {
+      "rect": [
+       302,
+       676,
+       376,
+       702
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 193.2
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: orch / contemporary(Now)",
+    "view": {
+     "k": 3.8,
+     "tx": -5410,
+     "ty": -104.369
+    },
+    "wall_line_screen": [
+     495.2,
+     188.8,
+     495.2,
+     3479.6
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       296,
+       670,
+       382,
+       744
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 199.2
+     },
+     "pm": {
+      "rect": [
+       302,
+       704,
+       376,
+       738
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 193.2
+     },
+     "star_key": {
+      "rect": [
+       302,
+       676,
+       376,
+       702
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 193.2
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "spire zoom: stage",
+    "view": {
+     "k": 2.4,
+     "tx": -2785.4,
+     "ty": -96.0
+    },
+    "wall_line_screen": [
+     944.2,
+     107.6,
+     944.2,
+     2186.0
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       296,
+       670,
+       382,
+       744
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 648.2
+     },
+     "pm": {
+      "rect": [
+       302,
+       704,
+       376,
+       738
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 642.2
+     },
+     "star_key": {
+      "rect": [
+       302,
+       676,
+       376,
+       702
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 642.2
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: stage / romantic",
+    "view": {
+     "k": 3.8,
+     "tx": -4523.967,
+     "ty": -1352.343
+    },
+    "wall_line_screen": [
+     1381.2,
+     -1059.1,
+     1381.2,
+     2231.7
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       296,
+       670,
+       382,
+       744
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1085.2
+     },
+     "pm": {
+      "rect": [
+       302,
+       704,
+       376,
+       738
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1079.2
+     },
+     "star_key": {
+      "rect": [
+       302,
+       676,
+       376,
+       702
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1079.2
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: stage / contemporary(Now)",
+    "view": {
+     "k": 3.8,
+     "tx": -4523.967,
+     "ty": -104.369
+    },
+    "wall_line_screen": [
+     1381.2,
+     188.8,
+     1381.2,
+     3479.6
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       296,
+       670,
+       382,
+       744
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1085.2
+     },
+     "pm": {
+      "rect": [
+       302,
+       704,
+       376,
+       738
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1079.2
+     },
+     "star_key": {
+      "rect": [
+       302,
+       676,
+       376,
+       702
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1079.2
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "spire zoom: song",
+    "view": {
+     "k": 2.4,
+     "tx": -2188.6,
+     "ty": -96.0
+    },
+    "wall_line_screen": [
+     1541,
+     107.6,
+     1541,
+     2186.0
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       296,
+       670,
+       382,
+       744
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1245
+     },
+     "pm": {
+      "rect": [
+       302,
+       704,
+       376,
+       738
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1239
+     },
+     "star_key": {
+      "rect": [
+       302,
+       676,
+       376,
+       702
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 1239
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: song / romantic",
+    "view": {
+     "k": 3.8,
+     "tx": -3579.033,
+     "ty": -1352.343
+    },
+    "wall_line_screen": [
+     2326.2,
+     -1059.1,
+     2326.2,
+     2231.7
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       296,
+       670,
+       382,
+       744
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 2030.2
+     },
+     "pm": {
+      "rect": [
+       302,
+       704,
+       376,
+       738
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 2024.2
+     },
+     "star_key": {
+      "rect": [
+       302,
+       676,
+       376,
+       702
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 2024.2
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "storey zoom: song / contemporary(Now)",
+    "view": {
+     "k": 3.8,
+     "tx": -3579.033,
+     "ty": -104.369
+    },
+    "wall_line_screen": [
+     2326.2,
+     188.8,
+     2326.2,
+     3479.6
+    ],
+    "wall_visible": false,
+    "hits": {
+     "ladder": {
+      "rect": [
+       296,
+       670,
+       382,
+       744
+      ],
+      "z": "5",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 2030.2
+     },
+     "pm": {
+      "rect": [
+       302,
+       704,
+       376,
+       738
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 2024.2
+     },
+     "star_key": {
+      "rect": [
+       302,
+       676,
+       376,
+       702
+      ],
+      "z": "auto",
+      "covers_wall_line": false,
+      "line_dx_from_rect": 2024.2
+     }
+    },
+    "gates_under_controls": []
+   },
+   {
+    "state": "star zoom: c-tristan-murail",
+    "view": {
+     "k": 3.9,
+     "tx": -5733,
+     "ty": -500.444
+    },
+    "wall_line_screen": [
+     327.6,
+     -200.8,
+     327.6,
+     3176.6
+    ],
+    "wall_visible": true,
+    "hits": {},
+    "gates_under_controls": []
+   },
+   {
+    "state": "star zoom: c-kaija-saariaho",
+    "view": {
+     "k": 0.35,
+     "tx": -159.394,
+     "ty": 27.995
+    },
+    "wall_line_screen": [
+     384.4,
+     100.4,
+     384.4,
+     403.4
+    ],
+    "wall_visible": true,
+    "hits": {},
+    "gates_under_controls": []
+   },
+   {
+    "state": "star zoom: c-gerard-grisey",
+    "view": {
+     "k": 3.9,
+     "tx": -5733,
+     "ty": -500.444
+    },
+    "wall_line_screen": [
+     327.6,
+     -200.8,
+     327.6,
+     3176.6
+    ],
+    "wall_visible": true,
+    "hits": {},
+    "gates_under_controls": []
+   }
+  ]
+ }
+}
