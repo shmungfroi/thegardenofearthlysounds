@@ -1,0 +1,2033 @@
+{
+ "sweep": {
+  "desktop": {
+   "sheet:families": {
+    "n_items": 90,
+    "pairs": [
+     {
+      "a": [
+       "#sheet",
+       "\u00d7"
+      ],
+      "b": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       10.8,
+       8.5
+      ],
+      "gap_px": 0,
+      "boxA": [
+       334,
+       66,
+       345,
+       91
+      ],
+      "boxB": [
+       327,
+       62,
+       394,
+       75
+      ]
+     }
+    ],
+    "n_pairs": 1,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "box": [
+       327,
+       62,
+       394,
+       75
+      ],
+      "covered_by": "#sheet"
+     }
+    ],
+    "n_clipped": 1
+   },
+   "sheet:eras": {
+    "n_items": 98,
+    "pairs": [
+     {
+      "a": [
+       "#sheet",
+       "\u00d7"
+      ],
+      "b": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       10.8,
+       8.5
+      ],
+      "gap_px": 0,
+      "boxA": [
+       334,
+       66,
+       345,
+       91
+      ],
+      "boxB": [
+       327,
+       62,
+       394,
+       75
+      ]
+     }
+    ],
+    "n_pairs": 1,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "box": [
+       327,
+       62,
+       394,
+       75
+      ],
+      "covered_by": "#sheet"
+     }
+    ],
+    "n_clipped": 1
+   },
+   "sheet:voices": {
+    "n_items": 136,
+    "pairs": [
+     {
+      "a": [
+       "#sheet",
+       "\u00d7"
+      ],
+      "b": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       10.8,
+       8.5
+      ],
+      "gap_px": 0,
+      "boxA": [
+       334,
+       66,
+       345,
+       91
+      ],
+      "boxB": [
+       327,
+       62,
+       394,
+       75
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "2 lanterns"
+      ],
+      "b": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       17.7,
+       1.4
+      ],
+      "gap_px": 0,
+      "boxA": [
+       197,
+       852,
+       248,
+       867
+      ],
+      "boxB": [
+       230,
+       866,
+       586,
+       880
+      ]
+     }
+    ],
+    "n_pairs": 2,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "box": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "box": [
+       327,
+       62,
+       394,
+       75
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "box": [
+       230,
+       866,
+       586,
+       880
+      ],
+      "covered_by": "#sheet"
+     }
+    ],
+    "n_clipped": 3
+   },
+   "sheet:events": {
+    "n_items": 130,
+    "pairs": [
+     {
+      "a": [
+       "#sheet",
+       "\u00d7"
+      ],
+      "b": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       10.8,
+       8.5
+      ],
+      "gap_px": 0,
+      "boxA": [
+       334,
+       66,
+       345,
+       91
+      ],
+      "boxB": [
+       327,
+       62,
+       394,
+       75
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "The Garden is a map of Weste"
+      ],
+      "b": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 1.9,
+      "boxA": [
+       90,
+       846,
+       328,
+       864
+      ],
+      "boxB": [
+       230,
+       866,
+       586,
+       880
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "The Garden is a map of Weste"
+      ],
+      "b": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       49.3,
+       13
+      ],
+      "gap_px": 0,
+      "boxA": [
+       90,
+       867,
+       279,
+       885
+      ],
+      "boxB": [
+       230,
+       866,
+       586,
+       880
+      ]
+     }
+    ],
+    "n_pairs": 3,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "box": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "box": [
+       327,
+       62,
+       394,
+       75
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "box": [
+       230,
+       866,
+       586,
+       880
+      ],
+      "covered_by": "#sheet"
+     }
+    ],
+    "n_clipped": 3
+   },
+   "sheet:lenses": {
+    "n_items": 128,
+    "pairs": [
+     {
+      "a": [
+       "#sheet",
+       "\u00d7"
+      ],
+      "b": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       10.8,
+       8.5
+      ],
+      "gap_px": 0,
+      "boxA": [
+       334,
+       66,
+       345,
+       91
+      ],
+      "boxB": [
+       327,
+       62,
+       394,
+       75
+      ]
+     }
+    ],
+    "n_pairs": 1,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "box": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "box": [
+       327,
+       62,
+       394,
+       75
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "box": [
+       230,
+       866,
+       586,
+       880
+      ],
+      "covered_by": "#sheet"
+     }
+    ],
+    "n_clipped": 3
+   },
+   "sheet:styles": {
+    "n_items": 133,
+    "pairs": [
+     {
+      "a": [
+       "#sheet",
+       "\u00d7"
+      ],
+      "b": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       10.8,
+       8.5
+      ],
+      "gap_px": 0,
+      "boxA": [
+       334,
+       66,
+       345,
+       91
+      ],
+      "boxB": [
+       327,
+       62,
+       394,
+       75
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "\u263c Les Six & the anti-Romanti"
+      ],
+      "b": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       41.1,
+       4.4
+      ],
+      "gap_px": 0,
+      "boxA": [
+       84,
+       852,
+       271,
+       870
+      ],
+      "boxB": [
+       230,
+       866,
+       586,
+       880
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "1920 \u00b7 5 places"
+      ],
+      "b": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       72.5,
+       3.4
+      ],
+      "gap_px": 0,
+      "boxA": [
+       277,
+       854,
+       350,
+       869
+      ],
+      "boxB": [
+       230,
+       866,
+       586,
+       880
+      ]
+     }
+    ],
+    "n_pairs": 3,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "box": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "box": [
+       327,
+       62,
+       394,
+       75
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "box": [
+       230,
+       866,
+       586,
+       880
+      ],
+      "covered_by": "#sheet"
+     }
+    ],
+    "n_clipped": 3
+   },
+   "sheet:dances": {
+    "n_items": 158,
+    "pairs": [
+     {
+      "a": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "b": [
+       "#sheet",
+       "brisk"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 5.8,
+      "boxA": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "boxB": [
+       318,
+       602,
+       343,
+       617
+      ]
+     },
+     {
+      "a": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "b": [
+       "#sheet",
+       "fast"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 5.8,
+      "boxA": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "boxB": [
+       323,
+       647,
+       343,
+       662
+      ]
+     },
+     {
+      "a": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "b": [
+       "#sheet",
+       "slow"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 5.8,
+      "boxA": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "boxB": [
+       321,
+       686,
+       343,
+       701
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "\u00d7"
+      ],
+      "b": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       10.8,
+       8.5
+      ],
+      "gap_px": 0,
+      "boxA": [
+       334,
+       66,
+       345,
+       91
+      ],
+      "boxB": [
+       327,
+       62,
+       394,
+       75
+      ]
+     }
+    ],
+    "n_pairs": 4,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "box": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "box": [
+       327,
+       62,
+       394,
+       75
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "box": [
+       230,
+       866,
+       586,
+       880
+      ],
+      "covered_by": "#sheet"
+     }
+    ],
+    "n_clipped": 3
+   },
+   "sheet:journeys": {
+    "n_items": 118,
+    "pairs": [
+     {
+      "a": [
+       "#sheet",
+       "\u00d7"
+      ],
+      "b": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       10.8,
+       8.5
+      ],
+      "gap_px": 0,
+      "boxA": [
+       334,
+       66,
+       345,
+       91
+      ],
+      "boxB": [
+       327,
+       62,
+       394,
+       75
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "written and fact-checked"
+      ],
+      "b": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       60.9,
+       14
+      ],
+      "gap_px": 0,
+      "boxA": [
+       155,
+       865,
+       291,
+       880
+      ],
+      "boxB": [
+       230,
+       866,
+       586,
+       880
+      ]
+     }
+    ],
+    "n_pairs": 2,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "box": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "box": [
+       327,
+       62,
+       394,
+       75
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "box": [
+       230,
+       866,
+       586,
+       880
+      ],
+      "covered_by": "#sheet"
+     }
+    ],
+    "n_clipped": 3
+   },
+   "sheet:glossary": {
+    "n_items": 94,
+    "pairs": [],
+    "n_pairs": 0,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "sheet:az": {
+    "n_items": 135,
+    "pairs": [
+     {
+      "a": [
+       "#sheet",
+       "\u00d7"
+      ],
+      "b": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       10.8,
+       8.5
+      ],
+      "gap_px": 0,
+      "boxA": [
+       334,
+       66,
+       345,
+       91
+      ],
+      "boxB": [
+       327,
+       62,
+       394,
+       75
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "Cecilian a cappella revival"
+      ],
+      "b": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       14.1,
+       2.4
+      ],
+      "gap_px": 0,
+      "boxA": [
+       84,
+       850,
+       244,
+       868
+      ],
+      "boxB": [
+       230,
+       866,
+       586,
+       880
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "1868"
+      ],
+      "b": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       23.5,
+       1.4
+      ],
+      "gap_px": 0,
+      "boxA": [
+       250,
+       852,
+       274,
+       867
+      ],
+      "boxB": [
+       230,
+       866,
+       586,
+       880
+      ]
+     }
+    ],
+    "n_pairs": 3,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "box": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "box": [
+       327,
+       62,
+       394,
+       75
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "box": [
+       230,
+       866,
+       586,
+       880
+      ],
+      "covered_by": "#sheet"
+     }
+    ],
+    "n_clipped": 3
+   },
+   "sheet:guide": {
+    "n_items": 122,
+    "pairs": [
+     {
+      "a": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "b": [
+       "#sheet",
+       "Folk song, dance and work so"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 4.5,
+      "boxA": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "boxB": [
+       82,
+       669,
+       344,
+       687
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "\u00d7"
+      ],
+      "b": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       10.8,
+       8.5
+      ],
+      "gap_px": 0,
+      "boxA": [
+       334,
+       66,
+       345,
+       91
+      ],
+      "boxB": [
+       327,
+       62,
+       394,
+       75
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "A small gold point with its "
+      ],
+      "b": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       89.5,
+       1.2
+      ],
+      "gap_px": 0,
+      "boxA": [
+       82,
+       849,
+       319,
+       867
+      ],
+      "boxB": [
+       230,
+       866,
+       586,
+       880
+      ]
+     },
+     {
+      "a": [
+       "#sheet",
+       "A small gold point with its "
+      ],
+      "b": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       106.8,
+       9.9
+      ],
+      "gap_px": 0,
+      "boxA": [
+       82,
+       870,
+       337,
+       888
+      ],
+      "boxB": [
+       230,
+       866,
+       586,
+       880
+      ]
+     }
+    ],
+    "n_pairs": 4,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#map",
+       "KEYBOARD"
+      ],
+      "box": [
+       349,
+       604,
+       372,
+       718
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#fams",
+       "KEYBOARD"
+      ],
+      "box": [
+       327,
+       62,
+       394,
+       75
+      ],
+      "covered_by": "#sheet"
+     },
+     {
+      "el": [
+       "#foot",
+       "This is a living document in"
+      ],
+      "box": [
+       230,
+       866,
+       586,
+       880
+      ],
+      "covered_by": "#sheet"
+     }
+    ],
+    "n_clipped": 3
+   },
+   "card:nationalorch": {
+    "n_items": 145,
+    "pairs": [
+     {
+      "a": [
+       "#map",
+       "NATIONALIST"
+      ],
+      "b": [
+       "#panel",
+       "meant writing music that sou"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 5.9,
+      "boxA": [
+       983,
+       426,
+       1041,
+       436
+      ],
+      "boxB": [
+       1047,
+       412,
+       1379,
+       431
+      ]
+     },
+     {
+      "a": [
+       "#map",
+       "NATIONALIST"
+      ],
+      "b": [
+       "#panel",
+       "meant writing music that sou"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 5.9,
+      "boxA": [
+       983,
+       426,
+       1041,
+       436
+      ],
+      "boxB": [
+       1047,
+       435,
+       1356,
+       454
+      ]
+     },
+     {
+      "a": [
+       "#map",
+       "ORCHESTRAL MUSIC"
+      ],
+      "b": [
+       "#panel",
+       "meant writing music that sou"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 3.5,
+      "boxA": [
+       969,
+       435,
+       1055,
+       445
+      ],
+      "boxB": [
+       1047,
+       412,
+       1379,
+       431
+      ]
+     },
+     {
+      "a": [
+       "#map",
+       "ORCHESTRAL MUSIC"
+      ],
+      "b": [
+       "#panel",
+       "meant writing music that sou"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       8.2,
+       9.6
+      ],
+      "gap_px": 0,
+      "boxA": [
+       969,
+       435,
+       1055,
+       445
+      ],
+      "boxB": [
+       1047,
+       435,
+       1356,
+       454
+      ]
+     }
+    ],
+    "n_pairs": 4,
+    "clipped_by_panel": [
+     {
+      "el": [
+       "#map",
+       "NATIONALIST"
+      ],
+      "box": [
+       983,
+       426,
+       1041,
+       436
+      ],
+      "covered_by": "#panel"
+     },
+     {
+      "el": [
+       "#map",
+       "ORCHESTRAL MUSIC"
+      ],
+      "box": [
+       969,
+       435,
+       1055,
+       445
+      ],
+      "covered_by": "#panel"
+     }
+    ],
+    "n_clipped": 2
+   }
+  },
+  "phone390": {
+   "sheet:families": {
+    "n_items": 62,
+    "pairs": [],
+    "n_pairs": 0,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "sheet:eras": {
+    "n_items": 70,
+    "pairs": [],
+    "n_pairs": 0,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "sheet:voices": {
+    "n_items": 101,
+    "pairs": [
+     {
+      "a": [
+       ".rail",
+       "\u2315"
+      ],
+      "b": [
+       "#sheet",
+       "Antonio de Cabez\u00f3n"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       8.4,
+       1.8
+      ],
+      "gap_px": 0,
+      "boxA": [
+       30,
+       760,
+       38,
+       779
+      ],
+      "boxB": [
+       21,
+       743,
+       146,
+       761
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u25a5"
+      ],
+      "b": [
+       "#sheet",
+       "Antonio de Cabez\u00f3n"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       14.2,
+       1.8
+      ],
+      "gap_px": 0,
+      "boxA": [
+       91,
+       760,
+       106,
+       779
+      ],
+      "boxB": [
+       21,
+       743,
+       146,
+       761
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u2630"
+      ],
+      "b": [
+       "#sheet",
+       "2 lanterns"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       13.5,
+       0.8
+      ],
+      "gap_px": 0,
+      "boxA": [
+       156,
+       760,
+       170,
+       779
+      ],
+      "boxB": [
+       152,
+       745,
+       203,
+       760
+      ]
+     }
+    ],
+    "n_pairs": 3,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "sheet:events": {
+    "n_items": 95,
+    "pairs": [
+     {
+      "a": [
+       ".rail",
+       "\u2315"
+      ],
+      "b": [
+       "#sheet",
+       "The Garden is a map of Weste"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 3.5,
+      "boxA": [
+       30,
+       760,
+       38,
+       779
+      ],
+      "boxB": [
+       27,
+       738,
+       358,
+       756
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u25a5"
+      ],
+      "b": [
+       "#sheet",
+       "The Garden is a map of Weste"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 3.5,
+      "boxA": [
+       91,
+       760,
+       106,
+       779
+      ],
+      "boxB": [
+       27,
+       738,
+       358,
+       756
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u2630"
+      ],
+      "b": [
+       "#sheet",
+       "The Garden is a map of Weste"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 3.5,
+      "boxA": [
+       156,
+       760,
+       170,
+       779
+      ],
+      "boxB": [
+       27,
+       738,
+       358,
+       756
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u266a"
+      ],
+      "b": [
+       "#sheet",
+       "The Garden is a map of Weste"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 3.5,
+      "boxA": [
+       223,
+       760,
+       231,
+       779
+      ],
+      "boxB": [
+       27,
+       738,
+       358,
+       756
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u25c6"
+      ],
+      "b": [
+       "#sheet",
+       "The Garden is a map of Weste"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 3.5,
+      "boxA": [
+       284,
+       760,
+       299,
+       779
+      ],
+      "boxB": [
+       27,
+       738,
+       358,
+       756
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u25ce"
+      ],
+      "b": [
+       "#sheet",
+       "The Garden is a map of Weste"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 3.5,
+      "boxA": [
+       349,
+       760,
+       362,
+       779
+      ],
+      "boxB": [
+       27,
+       738,
+       358,
+       756
+      ]
+     }
+    ],
+    "n_pairs": 6,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "sheet:lenses": {
+    "n_items": 92,
+    "pairs": [
+     {
+      "a": [
+       ".rail",
+       "\u2315"
+      ],
+      "b": [
+       "#sheet",
+       ". A card that someone object"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       8.4,
+       2.2
+      ],
+      "gap_px": 0,
+      "boxA": [
+       30,
+       760,
+       38,
+       779
+      ],
+      "boxB": [
+       27,
+       744,
+       354,
+       762
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u25a5"
+      ],
+      "b": [
+       "#sheet",
+       ". A card that someone object"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       14.2,
+       2.2
+      ],
+      "gap_px": 0,
+      "boxA": [
+       91,
+       760,
+       106,
+       779
+      ],
+      "boxB": [
+       27,
+       744,
+       354,
+       762
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u2630"
+      ],
+      "b": [
+       "#sheet",
+       ". A card that someone object"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       13.5,
+       2.2
+      ],
+      "gap_px": 0,
+      "boxA": [
+       156,
+       760,
+       170,
+       779
+      ],
+      "boxB": [
+       27,
+       744,
+       354,
+       762
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u266a"
+      ],
+      "b": [
+       "#sheet",
+       ". A card that someone object"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       7.5,
+       2.2
+      ],
+      "gap_px": 0,
+      "boxA": [
+       223,
+       760,
+       231,
+       779
+      ],
+      "boxB": [
+       27,
+       744,
+       354,
+       762
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u25c6"
+      ],
+      "b": [
+       "#sheet",
+       ". A card that someone object"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       15.8,
+       2.2
+      ],
+      "gap_px": 0,
+      "boxA": [
+       284,
+       760,
+       299,
+       779
+      ],
+      "boxB": [
+       27,
+       744,
+       354,
+       762
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u25ce"
+      ],
+      "b": [
+       "#sheet",
+       ". A card that someone object"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       4.8,
+       2.2
+      ],
+      "gap_px": 0,
+      "boxA": [
+       349,
+       760,
+       362,
+       779
+      ],
+      "boxB": [
+       27,
+       744,
+       354,
+       762
+      ]
+     }
+    ],
+    "n_pairs": 6,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "sheet:styles": {
+    "n_items": 97,
+    "pairs": [],
+    "n_pairs": 0,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "sheet:dances": {
+    "n_items": 113,
+    "pairs": [],
+    "n_pairs": 0,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "sheet:journeys": {
+    "n_items": 83,
+    "pairs": [],
+    "n_pairs": 0,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "sheet:glossary": {
+    "n_items": 66,
+    "pairs": [],
+    "n_pairs": 0,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "sheet:guide": {
+    "n_items": 88,
+    "pairs": [],
+    "n_pairs": 0,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   },
+   "card:nationalorch": {
+    "n_items": 87,
+    "pairs": [
+     {
+      "a": [
+       "#map",
+       "POST-ROMANTIC"
+      ],
+      "b": [
+       "#encwall",
+       "[gate 3]"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       6.3,
+       5.7
+      ],
+      "gap_px": 0,
+      "boxA": [
+       306,
+       124,
+       377,
+       134
+      ],
+      "boxB": [
+       371,
+       129,
+       378,
+       135
+      ]
+     },
+     {
+      "a": [
+       "#map",
+       "SYMPHONY"
+      ],
+      "b": [
+       "#encwall",
+       "[gate 3]"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 5.5,
+      "boxA": [
+       318,
+       133,
+       366,
+       143
+      ],
+      "boxB": [
+       371,
+       129,
+       378,
+       135
+      ]
+     },
+     {
+      "a": [
+       "#map",
+       "AUSTRALIAN"
+      ],
+      "b": [
+       "#fams",
+       "STAGE"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 1.8,
+      "boxA": [
+       316,
+       66,
+       368,
+       76
+      ],
+      "boxB": [
+       274,
+       56,
+       314,
+       69
+      ]
+     },
+     {
+      "a": [
+       "#map",
+       "AUSTRALIAN"
+      ],
+      "b": [
+       "#fams",
+       "ORCHESTRA"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       42.3,
+       1.3
+      ],
+      "gap_px": 0,
+      "boxA": [
+       316,
+       66,
+       368,
+       76
+      ],
+      "boxB": [
+       326,
+       57,
+       382,
+       68
+      ]
+     },
+     {
+      "a": [
+       "#map",
+       "NATIONALIST"
+      ],
+      "b": [
+       "#encwall",
+       "[gate 2]"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       6.5,
+       6.7
+      ],
+      "gap_px": 0,
+      "boxA": [
+       362,
+       147,
+       420,
+       157
+      ],
+      "boxB": [
+       371,
+       150,
+       378,
+       157
+      ]
+     },
+     {
+      "a": [
+       "#map",
+       "ORCHESTRAL MUSIC"
+      ],
+      "b": [
+       "#encwall",
+       "[gate 2]"
+      ],
+      "kind": "intersect",
+      "overlap_px": [
+       6.5,
+       0.6
+      ],
+      "gap_px": 0,
+      "boxA": [
+       348,
+       156,
+       435,
+       166
+      ],
+      "boxB": [
+       371,
+       150,
+       378,
+       157
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u2315"
+      ],
+      "b": [
+       "#panel",
+       "meant writing music that sou"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 2.8,
+      "boxA": [
+       30,
+       760,
+       38,
+       779
+      ],
+      "boxB": [
+       18,
+       738,
+       347,
+       757
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u25a5"
+      ],
+      "b": [
+       "#panel",
+       "meant writing music that sou"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 2.8,
+      "boxA": [
+       91,
+       760,
+       106,
+       779
+      ],
+      "boxB": [
+       18,
+       738,
+       347,
+       757
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u2630"
+      ],
+      "b": [
+       "#panel",
+       "meant writing music that sou"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 2.8,
+      "boxA": [
+       156,
+       760,
+       170,
+       779
+      ],
+      "boxB": [
+       18,
+       738,
+       347,
+       757
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u266a"
+      ],
+      "b": [
+       "#panel",
+       "meant writing music that sou"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 2.8,
+      "boxA": [
+       223,
+       760,
+       231,
+       779
+      ],
+      "boxB": [
+       18,
+       738,
+       347,
+       757
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u25c6"
+      ],
+      "b": [
+       "#panel",
+       "meant writing music that sou"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 2.8,
+      "boxA": [
+       284,
+       760,
+       299,
+       779
+      ],
+      "boxB": [
+       18,
+       738,
+       347,
+       757
+      ]
+     },
+     {
+      "a": [
+       ".rail",
+       "\u25ce"
+      ],
+      "b": [
+       "#panel",
+       "meant writing music that sou"
+      ],
+      "kind": "<6px",
+      "overlap_px": null,
+      "gap_px": 2.1,
+      "boxA": [
+       349,
+       760,
+       362,
+       779
+      ],
+      "boxB": [
+       18,
+       738,
+       347,
+       757
+      ]
+     }
+    ],
+    "n_pairs": 12,
+    "clipped_by_panel": [],
+    "n_clipped": 0
+   }
+  }
+ }
+}

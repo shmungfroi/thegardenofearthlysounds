@@ -8,17 +8,18 @@
  const blockOf=e=>{let n=e.parentElement;while(n&&getComputedStyle(n).display.startsWith('inline'))n=n.parentElement;return n};
  const W=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let t;
  while(t=W.nextNode()){const s=t.textContent.trim();if(!s)continue;const e=t.parentElement;if(!e||['SCRIPT','STYLE','TITLE'].includes(e.tagName)||e.closest('.vh,.__hl,#res:empty,defs,clipPath'))continue;if(!vis(e))continue;
-  const reg=regionOf(e);if(reg==='#map'&&e.closest('.fm')&&(e.closest('.fm').classList.contains('hid')))continue;
+  const reg=regionOf(e);if(reg==='#encwall'&&e.tagName==='text')continue;if(reg==='#map'&&e.closest('.fm')&&(e.closest('.fm').classList.contains('hid')))continue;
   if(reg==='#map'&&e.ownerSVGElement&&getComputedStyle(e).fillOpacity==='0')continue;
   const rg=document.createRange();rg.selectNodeContents(t);[...rg.getClientRects()].forEach(r=>push(e,r,s.slice(0,28),reg))}
  document.querySelectorAll('button,input,#encwall .encg').forEach(e=>{if(!vis(e))return;const r=e.getBoundingClientRect();if(e.tagName==='INPUT'||(e.closest('#encwall')&&!(e.style.display==='none'))){push(e,e.closest('#encwall')?e.querySelector('.enc-arch').getBoundingClientRect():r,e.tagName==='INPUT'?'[search input]':'[gate '+(e.textContent.trim()||e.dataset.enc)+']',regionOf(e))}});
- /* drop items hidden under an opaque panel/sheet (map and overlays beneath it); keep ones that cross its edge */
- const inClip=(it)=>{return clip.some(c=>it.box[0]>=c[0]-.5&&it.box[2]<=c[2]+.5&&it.box[1]>=c[1]-.5&&it.box[3]<=c[3]+.5)};
- const under=it=>!['#sheet','#panel'].includes(it.reg)&&inClip(it);
- /* panel contents scrolled out of the panel's visible area */
- const outside=it=>{if(!['#sheet','#panel'].includes(it.reg))return false;const c=clip.find(c=>true);return false};
- const L=items.filter(it=>!under(it));
- const pairs=[];
+ /* occlusion by elementFromPoint: opaque layers are the sheet, the card panel and the phone bar.
+   A panel item must itself be on top (else it is scrolled out or covered); any other item is dropped when both ends are under an opaque layer, and kept (as clipped) when one end is */
+ const OPQ=['#sheet','#panel','.rail'];const topReg=(x,y)=>{const h=document.elementFromPoint(Math.max(0,Math.min(innerWidth-1,x)),Math.max(0,Math.min(innerHeight-1,y)));return h?regionOf(h):'none'};
+ const L=[],clipped=[];
+ items.forEach(it=>{const [l,t,r,b]=it.box,my=(t+b)/2;const e1=topReg(l+1,my),e2=topReg(r-1,my);
+  if(OPQ.includes(it.reg)){if(e1===it.reg||e2===it.reg)L.push(it);return}
+  const c1=OPQ.includes(e1),c2=OPQ.includes(e2);if(c1&&c2)return;if(c1||c2)clipped.push({el:[it.reg,it.txt],box:it.box.map(Math.round),covered_by:c1?e1:e2});L.push(it)});
+const pairs=[];
  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];
   if(a.reg==='#map'&&b.reg==='#map')continue;
   if(a.e===b.e||a.e.contains(b.e)||b.e.contains(a.e))continue;
@@ -27,6 +28,4 @@
   const gx=-w,gy=-h;const touching=w>0&&h>0;const near=!touching&&((w>-6&&h>0)||(h>-6&&w>0)||(w>-6&&h>-6&&Math.hypot(Math.max(0,gx),Math.max(0,gy))<6));
   const sameReg=a.reg===b.reg;
   if(touching||(near&&!sameReg)){pairs.push({a:[a.reg,a.txt],b:[b.reg,b.txt],kind:touching?'intersect':'<6px',overlap_px:touching?[+w.toFixed(1),+h.toFixed(1)]:null,gap_px:touching?0:+Math.max(0,Math.min(gx>0?gx:99,gy>0?gy:99)).toFixed(1),boxA:a.box.map(Math.round),boxB:b.box.map(Math.round)})}}
- /* label crossing the edge of an open panel/sheet (partly hidden behind it) */
- const clipped=[];L.forEach(it=>{if(['#sheet','#panel'].includes(it.reg))return;clip.forEach(c=>{const w=Math.min(it.box[2],c[2])-Math.max(it.box[0],c[0]),h=Math.min(it.box[3],c[3])-Math.max(it.box[1],c[1]);if(w>0&&h>0&&!inClip(it))clipped.push({el:[it.reg,it.txt],box:it.box.map(Math.round),panel:c.map(Math.round),hidden_px:+w.toFixed(1)})})});
  return {n_items:items.length,pairs:pairs.slice(0,400),n_pairs:pairs.length,clipped_by_panel:clipped.slice(0,100),n_clipped:clipped.length}}

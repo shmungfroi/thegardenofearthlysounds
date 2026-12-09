@@ -1,6 +1,7 @@
 """Part 2 of the read-only art-pass measurements: gates (3), Return pill vs domes (4), pill overflow (5), panel-open sweep. Changes no app code.
 Run: python3 -I dev/tests/reports/spec-art-pass/measure2.py"""
-import json, asyncio, subprocess, time
+import json, asyncio, subprocess, time, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from measure import *
 import measure
 measure.PORT = '8933'; measure.URL = 'http://localhost:8933/index.html'
