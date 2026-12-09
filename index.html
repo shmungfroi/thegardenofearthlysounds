@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.09 · build 946a653"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.09 · build 3f75790"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Garden of Earthly Sounds · 2D map</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf)}
@@ -2555,7 +2555,7 @@ const BY = {}; document.querySelectorAll('#map .lk').forEach(p => { [p.dataset.a
 const famOf = id => (LAY.nodes[id] || {}).f || 'commons';
 const eraOf = id => N[id].period;
 const ERA = {}; LAY.eras.forEach(e => ERA[e.id] = e);
-const B = LAY.bounds; B[2] += 30;      /* room for the garden wall and its gates (Encounters) */     /* the sheet's edges: the view never leaves them */
+const B = LAY.bounds, WROOM = innerWidth < 760 ? Math.round(26 * (B[2] + 30 - B[0]) / innerWidth) : 0; B[2] += 30 + WROOM;      /* room for the garden wall and its gates (Encounters); on a phone, a gate's width in screen pixels (art pass, 9 Dec 2026) */     /* the sheet's edges: the view never leaves them */
 const COARSE = () => matchMedia('(pointer: coarse)').matches;
 const say = t => { const s = document.getElementById('say'); s.textContent = ''; setTimeout(() => s.textContent = t, 30); };
 function nearFm(cx, cy) { const r0 = svg.getBoundingClientRect(); let best = null, bd = 24; for (const id in LAY.nodes) { const q = LAY.nodes[id], d = Math.hypot(r0.left + view.tx + q.x * view.k - cx, r0.top + view.ty + q.y * view.k - cy); if (d < bd && NODE[id]) { bd = d; best = NODE[id]; } } return best; }
@@ -2563,11 +2563,18 @@ function nearFm(cx, cy) { const r0 = svg.getBoundingClientRect(); let best = nul
 /* ---------- camera: map units to screen ---------- */
 const view = {k: 1, tx: 0, ty: 0}; let aw = 0, ah = 0, fitK = 1, anim = null;
 function measure() { const r = svg.getBoundingClientRect(); aw = r.width; ah = r.height; fitK = Math.min(aw / (B[2] - B[0]), ah / (B[3] - B[1])); }
+/* a lantern name near the wall steps left so it never runs over the wall or a gate, however much a lit name is enlarged (art pass, 9 Dec 2026) */
+let WL = null;
+function wallLabels(s) { try { if (!WL) { WL = []; document.querySelectorAll('#map .fm').forEach(g => { const p = LAY.nodes[g.dataset.id], ts = [...g.querySelectorAll('text')]; if (!p || !ts.length || p.x < ENCX - 90) return; let r = -1e9; ts.forEach(t => { const q = t.getBBox(); r = Math.max(r, q.x + q.width); }); WL.push({g, p, ts, r}); }); }
+  const k = view.k, m = innerWidth < 760 ? Math.max(1.3, Math.min(1.5, k / .6)) : Math.max(.6, Math.min(1.15, k / .6)), room = ENCX - 7.5 * m / k - 4;
+  WL.forEach(o => { const lit = o.g.classList.contains('on') || o.g.classList.contains('me') || o.g.classList.contains('rtn') ? s : 1, over = o.p.x + (o.r - o.p.x) * lit - room; o.ts.forEach(t => { if (over > 0) t.setAttribute('transform', 'translate(' + (-over / lit).toFixed(2) + ',0)'); else t.removeAttribute('transform'); }); }); } catch (e) { /* labels stay where the map put them */ } }
 const KMAX = 14, KMIN = () => fitK * .9;
+/* when zoomed in, the right-hand edge of the map (the garden wall) can be brought clear of the zoom box (art pass, 9 Dec 2026) */
+function zoomRoom() { const z = document.getElementById('zin'), b = z && z.closest('.pm'), r = svg.getBoundingClientRect(); const q = b && (b.parentElement || b).getBoundingClientRect(); return q && q.width && q.left > r.left ? Math.max(0, Math.round(r.right - q.left + 8)) : 0; }
 function clamp(v) {
   v.k = Math.max(KMIN(), Math.min(KMAX, v.k));
   const mw = (B[2] - B[0]) * v.k, mh = (B[3] - B[1]) * v.k;
-  v.tx = mw <= aw ? (aw - mw) / 2 - B[0] * v.k : Math.min(-B[0] * v.k, Math.max(aw - B[2] * v.k, v.tx));
+  v.tx = mw <= aw ? (aw - mw) / 2 - B[0] * v.k : Math.min(-B[0] * v.k, Math.max(aw - B[2] * v.k - zoomRoom(), v.tx));
   v.ty = mh <= ah ? (ah - mh) / 2 - B[1] * v.k : Math.min(-B[1] * v.k, Math.max(ah - B[3] * v.k, v.ty));
   return v; }
 function apply() {
@@ -2576,6 +2583,7 @@ function apply() {
   // names in a lit web stay readable when the view is wide
   const s = Math.max(1, 2.3 / view.k);
   document.querySelectorAll('#map .fm.on:not(.soil),#map .fm.me:not(.soil),#map .fm.rtn:not(.soil)').forEach(g => { const p = LAY.nodes[g.dataset.id]; g.setAttribute('transform', s > 1 ? `translate(${p.x},${p.y}) scale(${s}) translate(${-p.x},${-p.y})` : ''); });
+  wallLabels(s);
   const sb = Math.max(1, 3.6 / view.k); document.querySelectorAll('#lens .rt-b,#reachspots .sunspot,#trailg .tr-b').forEach(g => { const x = +g.dataset.x, y = +g.dataset.y; g.setAttribute('transform', sb > 1 ? `translate(${x},${y}) scale(${sb}) translate(${-x},${-y})` : ''); });
   const co = Math.max(.06, Math.min(1, 1 - (view.k / fitK - 1.3) / 2.4));      // the crowns fade as you zoom in, so the lanterns beneath them come forward
   if (co !== apply._co) { apply._co = co; document.querySelectorAll('#map .crown').forEach(g => { g.style.opacity = co; g.style.pointerEvents = co < .5 ? 'none' : ''; }); }
@@ -2729,7 +2737,7 @@ svg.addEventListener('mouseleave', () => { if (!ekey) previewYear(null); });
 /* encounters (6 Dec 2026) */
 /* ---------- Encounters: gates in the garden wall, where Western art music met another tradition. Every card is written from published sources; the notice below is shown on every card, on the lens and in the Guide. ---------- */
 const ENC_NOTICE = "About these encounters. The Garden is a map of Western art music. Each encounter marks a moment when that music was shaped by one of the world’s vast musical traditions. They are here to show where Western art music’s influences came from, not to showcase those traditions, which deserve far more than a card can give. If anything here is wrong, or less respectful than it should be, please e-mail shmungfroi@gmail.com. A card that someone objects to is hidden until it has been reviewed.";
-const ENCX = B[2] - 16, ENCL = (D.encounters || []).filter(e => !e.hidden).map(e => { const key = 'enc-' + e.id;
+const ENCX = B[2] - 16 - WROOM, ENCL = (D.encounters || []).filter(e => !e.hidden).map(e => { const key = 'enc-' + e.id;
   (e.works || []).forEach(w => { if (w.l) w.i = N[w.l] ? (N[w.l].works || []).findIndex(x => x[0] === w.w) : -1; });
   const to = [...new Set((e.works || []).filter(w => w.l && w.ring !== false && w.i >= 0 && LAY.nodes[w.l]).map(w => w.l))];
   const E = {id: key, enc: true, slug: e.id, y: e.y, d: e.d, t: e.t, to, src: e, find: [e.t, e.trad, e.kind, e.find || ''].join(' ')}; EVENTS[key] = E; return E; }).sort((a, b) => a.y - b.y);
@@ -2742,7 +2750,7 @@ const gWall = document.createElementNS(SVGNS, 'g'); gWall.setAttribute('id', 'en
 const ENCC = [];      /* gates that would touch at this zoom stand as one numbered gate; come closer and they part. What is drawn depends only on the view and the open gate. */
 for (let i = 0; i < 6; i++) { const z = document.createElementNS(SVGNS, 'g'); z.setAttribute('class', 'encg encc'); z.setAttribute('tabindex', 0); z.setAttribute('role', 'button'); z.style.display = 'none'; gWall.appendChild(z); ENCC.push(z);
   z.innerHTML = '<rect class="hitc" x="-9" y="-9" width="18" height="18"/><path class="enc-arch" d="M-5.4,5.2V-.6A5.4,5.4 0 0 1 5.4,-.6V5.2"/><path class="enc-sill" d="M-7.2,5.2H7.2"/><text class="enc-n" x="0" y="3.6"></text>'; }
-function encSync() { const k = view.k, m = Math.max(.6, Math.min(1.15, k / .6)), sep = 11.5 * m / k, on = ekey && EVENTS[ekey] && EVENTS[ekey].enc ? EVENTS[ekey] : null, groups = [];
+function encSync() { const k = view.k, m = innerWidth < 760 ? Math.max(1.3, Math.min(1.5, k / .6)) : Math.max(.6, Math.min(1.15, k / .6)), sep = 11.5 * m / k, on = ekey && EVENTS[ekey] && EVENTS[ekey].enc ? EVENTS[ekey] : null, groups = [];
   ENCL.filter(E => E !== on).forEach(E => { const g = groups[groups.length - 1]; if (g && Math.abs(g[g.length - 1].wy - E.wy) < sep) g.push(E); else groups.push([E]); });
   const put = (g, y) => g.setAttribute('transform', `translate(${ENCX},${y}) scale(${m / k})`), clear = y => !on || Math.abs(y - on.wy) >= sep; let c = 0;      /* a gate that would touch the open gate steps back until it closes */
   groups.forEach(G => { const y = G.reduce((a, E) => a + E.wy, 0) / G.length; G.forEach(E => { E.g.style.display = G.length === 1 && clear(y) ? '' : 'none'; E.g.classList.remove('on'); put(E.g, E.wy); });
@@ -3382,7 +3390,13 @@ function backUI() { const pan = document.body.classList.contains('pan'), i = cur
     const at = [...panel.children].find(c => !c.classList.contains('cact') && !c.classList.contains('x')); panel.insertBefore(b, at || null); }
   if (pan) retOff = null;      /* a card opened since the pill was closed: it may come back */
   const r = $('#ret'), pc = !pan && !NZS && !walking && !jpanel ? lastCard() : null; if (!pc || pc === retOff) { r.style.display = 'none'; $('#retw').style.display = 'none'; return; }
-  r.innerHTML = ''; r.append('Return to '); el('b', '', r, placeName(pc)); r.append(' ›'); r.dataset.pl = pc; r.style.display = 'block'; $('#retw').style.display = 'flex'; }
+  r.innerHTML = ''; r.append('Return to '); el('b', '', r, placeName(pc)); r.append(' ›'); r.dataset.pl = pc; r.style.display = 'block'; $('#retw').style.display = 'flex'; placeRet(); }
+/* on a desktop the pill sits in the header between the breadcrumbs and the search box, clear of the spires and their domes (art pass, 9 Dec 2026); where there is no room it keeps its place under the header */
+function placeRet() { const w = $('#retw'); if (!w || w.style.display === 'none') return; ['left', 'right', 'top', 'maxWidth', 'transform', 'zIndex'].forEach(k => w.style[k] = '');
+  if (innerWidth < 760) return; const cr = $('#crumbs'), last = cr.lastElementChild, sr = document.querySelector('.search').getBoundingClientRect(), from = last ? last.getBoundingClientRect().right : cr.getBoundingClientRect().left, avail = sr.left - from - 40; if (avail < 150) return;
+  w.style.zIndex = 9; w.style.transform = 'none'; w.style.left = 'auto'; w.style.right = Math.round(innerWidth - sr.left + 16) + 'px'; w.style.top = '13px'; w.style.maxWidth = Math.min(avail, 420) + 'px'; }
+addEventListener('resize', () => placeRet());
+new MutationObserver(() => placeRet()).observe($('#crumbs'), {childList: true});
 function retGo() { const r = $('#ret'); if (r.style.display !== 'block' || !r.dataset.pl || NZS || walking || jpanel || document.body.classList.contains('pan')) return false; openPlace(r.dataset.pl); return true; }
 $('#ret').onclick = () => retGo();
 /* the pill's × (Justin, 7 Dec 2026): closes it without opening the card; Back and Backspace history are untouched */
