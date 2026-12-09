@@ -12,3 +12,4 @@ Specs live on the branch named in each row (`main` once Justin says "push docs")
 |---|---|---|---|---|
 | Encounters + Encounters lens | `dev/tests/reports/spec-encounters/` | `main` | Review 1 done (5 Dec); Claude's register written | **WAITING FOR JUSTIN**: approve the register → framework v3 → ChatGPT review 2 |
 | Whole Garden: function and efficacy | `dev/tests/reports/spec-garden-review/` | `main` | Review 1 done; fixes live 2026.12.06; Back live 2026.12.06.2 | **WAITING FOR JUSTIN**: six screenshots for a visual review 2 (optional); Batch C at his discretion |
+| Art pass: overlaps, name fields, overlap test | `dev/tests/reports/spec-art-pass/` | `art-pass-measure` | Framework v1 written 9 Dec; nothing built | **WAITING FOR JUSTIN**: decisions 1 to 18. Also **WAITING FOR CHATGPT**: review of `framework-v1.md` (counts as the rest of R008's overlap part) |
