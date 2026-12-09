@@ -177,7 +177,7 @@ aside .vt{font-size:11px;border-radius:10px;padding:1px 9px;border:1px solid} as
 aside .thr{padding-left:20px} aside .thr>li{margin-bottom:14px} aside .thr-h small{color:var(--muted);font-size:12px}
 aside .thr-w{margin:6px 0 0 2px;font-size:13.5px} aside .thr-w b{font-weight:500} aside .thr-w .by{display:inline;color:var(--muted);margin-left:6px;font-size:12.5px}
 .sheet .vf{width:100%;height:32px;border-radius:16px;border:1px solid #3a3222;background:#14110b;color:var(--ivory);padding:0 12px;font:13.5px Outfit,sans-serif;margin-bottom:8px;outline:none}
-.sheet .vopts{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--muted);margin:0 4px 8px} .sheet .vopts input{accent-color:#c9a24a}
+.sheet .vcount{font-size:12px;color:var(--muted);margin:0 6px 6px} .sheet .vopts{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--muted);margin:0 4px 8px} .sheet .vopts input{accent-color:#c9a24a}
 #res .vres{color:var(--goldhi);order:2} #res .eres{order:3} #res .eres{color:#e8c46a}
 #evs .evd{all:unset;position:absolute;width:7px;height:7px;transform:rotate(45deg);background:var(--gold);border:1px solid #0b0906;cursor:pointer;z-index:4;opacity:.8}
 #evs .evd:hover,#evs .evd.on{background:var(--goldhi);opacity:1;box-shadow:0 0 0 2px #f0d48a55}
@@ -1523,10 +1523,12 @@ function openSheet(kind, btn) {
   if (kind === 'voices') { el('h3', '', sheet, 'VOICES · ' + Object.keys(VOICES).length + ' COMPOSERS');
     const f = el('input', 'vf', sheet); f.placeholder = 'Filter composers…'; f.type = 'search'; const opts = el('div', 'vopts', sheet);
     const tW = el('label', '', opts); const cW = el('input', '', tW); cW.type = 'checkbox'; tW.append(' women'); const tR = el('label', '', opts); const cR = el('input', '', tR); cR.type = 'checkbox'; tR.append(' Americas & Australia');
-    const tM = el('label', '', opts); const cM = el('input', '', tM); cM.type = 'checkbox'; cM.checked = true; tM.append(' 2+ lanterns');
-    const list = el('div', 'vlist', sheet), all = Object.values(VOICES).sort((a, b) => a.name.localeCompare(b.name));
-    const draw = () => { list.innerHTML = ''; const s = fold(f.value.trim()); let n = 0;
-      all.filter(V => (!s || fold(V.name).includes(s)) && (!cW.checked || V.woman) && (!cR.checked || V.region === 'A' || V.region === 'U') && (!cM.checked || V.forms.length > 1)).forEach(V => { if (n++ > 400) return; const b = el('button', '', list, V.name); el('small', '', b, `${V.forms.length} lantern${V.forms.length === 1 ? '' : 's'}`); b.onclick = () => { closeSheet(); showThread(V.key); }; });
+    const tM = el('label', '', opts); const cM = el('input', '', tM); cM.type = 'checkbox'; tM.append(' 2+ lanterns');
+    const cnt = el('p', 'vcount', sheet), list = el('div', 'vlist', sheet), all = Object.values(VOICES).sort((a, b) => a.name.localeCompare(b.name));
+    const draw = () => { list.innerHTML = ''; const s = fold(f.value.trim());
+      const hits = all.filter(V => (!s || fold(V.name).includes(s)) && (!cW.checked || V.woman) && (!cR.checked || V.region === 'A' || V.region === 'U') && (!cM.checked || V.forms.length > 1));
+      hits.forEach(V => { const b = el('button', '', list, V.name); el('small', '', b, `${V.forms.length} lantern${V.forms.length === 1 ? '' : 's'}`); b.onclick = () => { closeSheet(); showThread(V.key); }; });
+      cnt.textContent = 'Showing ' + hits.length + ' of ' + all.length;
       if (!list.childNodes.length) el('p', '', list, 'No composer matches.'); };
     [f, cW, cR, cM].forEach(x => x.addEventListener('input', draw)); draw(); setTimeout(() => f.focus(), 30); }
   if (kind === 'events') { encSheetList(sheet); el('h3', '', sheet, 'EVENTS IN TIME · ' + EVL.length); EVL.forEach(e => { const b = el('button', '', sheet, e.t); el('small', '', b, e.d + (e.place ? ' · ' + e.place : '')); b.onclick = () => { closeSheet(); showEvent(e.id); }; }); }
