@@ -120,7 +120,8 @@ function glossarySheet(keep) { const st = keep ? sheet.scrollTop : 0; sheet.inne
   else mgQ = '';
   ul = el('ul', 'mg-list', sheet); draw();
   const kp = el('div', 'mg-keep', sheet); el('h4', '', kp, 'Keep and share');
-  const nl = el('label', 'mg-l', kp, 'Your name (optional)'), nm = quiet(el('input', 'mg-in', nl)); nm.maxLength = 40; nm.placeholder = 'A first name is enough'; nm.value = MG.by; nm.oninput = () => { MG.by = nm.value.trim().slice(0, 40); saveMG(); };
+  const nl = el('label', 'mg-l', kp, 'Your name (optional)'), nm = quiet(el('input', 'mg-in', nl)); nm.maxLength = 40; nm.placeholder = ''; nm.value = MG.by; nm.oninput = () => { MG.by = nm.value.trim().slice(0, 40); saveMG(); };
+  el('p', 'lnote mg-namenote mg-nameask', kp, "Choose a name for yourself. Please don't use your real name.");
   el('p', 'lnote mg-namenote', kp, 'Your name goes into links and sheets you share.');
   const act = el('div', 'mg-act', kp), pr = el('button', 'mg-b gold', act, '▤ Print sheet'), sh = el('button', 'mg-b', act, '⧉ Share link'), cp = el('button', 'mg-b', act, 'Copy as text');
   pr.onclick = () => glossarySheetPage(MG, false); sh.onclick = async () => shareLink(await mgLink(MG), 'Anyone who opens it can read your glossary.', true); cp.onclick = () => mgCopy(MG, false);
@@ -171,7 +172,7 @@ async function glossarySheetPage(g, ro) {
 <footer><p class="legend"><i></i>${legend}</p>Open this glossary in the Garden: <a href="${esc(link)}">${esc(link.length > 160 ? link.slice(0, 120) + '…' : link)}</a><br>The Garden of Earthly Sounds is a living document in the form of an interactive page. Please e-mail shmungfroi@gmail.com to make any suggestions, comments or corrections.</footer>
 </main></body></html>`;
   const url = URL.createObjectURL(new Blob([html], {type: 'text/html'})); let w = null; try { w = window.open(url, '_blank'); } catch (err) {}
-  if (!w) { const fn = ((g.by ? g.by + '-' : '') + 'glossary').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() + '.html';
+  if (!w) { const fn = ('glossary').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() + '.html';
     let dl = null; try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (err) { dl = null; }
     if (dl) { try { await dl.save({filename: fn, data: html}); toast('Glossary sheet saved: open it to print or save as PDF', 4000); } catch (err) { if (!err || err.code !== 'declined') toast('The glossary sheet could not be saved here; try Copy as text, or open the Garden on its own page', 5000); } }
     else { const a = document.createElement('a'); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); toast('The glossary sheet was downloaded: open it to print or save as PDF', 4000); } }

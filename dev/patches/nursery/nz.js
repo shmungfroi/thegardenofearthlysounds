@@ -195,7 +195,7 @@ function nzHot(id, on) { document.querySelectorAll(`#nzmk .nz-fr[data-w="${id}"]
 function nzSend(P, i, lv) { const S = NZJ.stops[i], box = el('section', 'nz-send', P); box.setAttribute('aria-label', 'Send it to the Garden');
   el('h4', '', box, 'Send it to the Garden');
   const line = S.send.split(NZ_ADDR); const p = el('p', 'nz-to', box); p.append(line[0]); el('span', 'nz-addr', p, NZ_ADDR); if (line[1]) p.append(line[1]);
-  const fl = el('label', 'jr-f', box); el('span', '', fl, 'Your chosen name'); const nm = quiet(el('input', 'jr-by nz-name', fl)); nm.maxLength = NZ_NAMEMAX; nm.value = NZ.name; nm.placeholder = 'First name and initial, or a pen name'; nm.autocomplete = 'off';
+  const fl = el('label', 'jr-f', box); el('span', '', fl, 'Your chosen name'); const nm = quiet(el('input', 'jr-by nz-name', fl)); nm.maxLength = NZ_NAMEMAX; nm.value = NZ.name; nm.placeholder = ''; nm.autocomplete = 'off'; el('p', 'jr-small nz-nameask', box, "Choose a name for yourself. Please don't use your real name.");
   nm.oninput = () => { NZ.name = nm.value.slice(0, NZ_NAMEMAX); nzSave(); }; nm.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); nm.blur(); } });
   const ck = el('label', 'jr-chk', box), cb = el('input', 'nz-agree', ck); cb.type = 'checkbox'; ck.append(' I agree to this name being shown with my finding');
   const b = el('button', 'jr-b gold nz-sendb', box, 'Send it to the Garden'); b.type = 'button';
