@@ -71,6 +71,7 @@ body.pan #map{width:calc(100vw - var(--rail) - var(--gut) - 420px)}
 .mm svg{width:100%;height:100%;display:block}
 .ladder{position:absolute;right:18px;bottom:16px;display:flex;flex-direction:column;gap:2px;background:#0f0d09ee;border:1px solid #3a3222;border-radius:14px;padding:8px;z-index:5}
 body.pan .ladder{right:438px}
+@media (min-width:761px){.ladder{transition:opacity .35s} .ladder:not(.on):not(:focus-within){opacity:0;pointer-events:none}}      /* ladder-rest: out of sight when still (art pass, 13 Dec 2026) */
 .ladder .pm{display:flex;gap:6px;justify-content:center;margin:2px 0 6px}
 .ladder .pm button{all:unset;width:34px;height:34px;border-radius:50%;background:var(--ivory);color:#111;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
 .ladder .pm button:hover{background:var(--goldhi)}
@@ -856,7 +857,7 @@ function wallLabels(s) { try { if (!WL) { WL = []; document.querySelectorAll('#m
   WL.forEach(o => { const lit = o.g.classList.contains('on') || o.g.classList.contains('me') || o.g.classList.contains('rtn') ? s : 1, over = o.p.x + (o.r - o.p.x) * lit - room, under = B[0] + 3 / k - (o.p.x + (o.l - o.p.x) * lit); const tr = over > 0 ? 'translate(' + (-over / lit).toFixed(2) + ',0)' : under > 0 ? 'translate(' + (under / lit).toFixed(2) + ',0)' : ''; if (o.tr === tr) return; o.tr = tr; o.ts.forEach(t => { if (tr) t.setAttribute('transform', tr); else t.removeAttribute('transform'); }); }); } catch (e) { /* labels stay where the map put them */ } }
 const KMAX = 14, KMIN = () => fitK * .9;
 /* when zoomed in, the right-hand edge of the map (the garden wall) can be brought clear of the zoom box (art pass, 9 Dec 2026) */
-function zoomRoom() { const z = document.getElementById('zin'), b = z && z.closest('.pm'), r = svg.getBoundingClientRect(); const q = b && (b.parentElement || b).getBoundingClientRect(); return q && q.width && q.left > r.left ? Math.max(0, Math.round(r.right - q.left + 8)) : 0; }
+function zoomRoom() { if (innerWidth >= 1050) return 0; const z = document.getElementById('zin'), b = z && z.closest('.pm'), r = svg.getBoundingClientRect(); const q = b && (b.parentElement || b).getBoundingClientRect(); return q && q.width && q.left > r.left ? Math.max(0, Math.round(r.right - q.left + 8)) : 0; }      /* the ladder rests out of sight, so the map keeps its whole width; under 1050 px keeps the old room (art pass, 13 Dec 2026) */
 function ladderTop() { const l = document.querySelector('.ladder'), r = svg.getBoundingClientRect(); return l && l.getClientRects().length ? l.getBoundingClientRect().top - r.top - 8 : Infinity; }
 function clamp(v) {
   v.k = Math.max(KMIN(), Math.min(KMAX, v.k));
@@ -1310,6 +1311,11 @@ function commonsNote(on) {      // a short note on what lights up when the seed 
   const r0 = $('#map').getBoundingClientRect(), p = LAY.nodes.commons, sx = r0.left + view.tx + p.x * view.k, sy = r0.top + view.ty + p.y * view.k;
   cpop.style.left = Math.max(r0.left + 10, Math.min(r0.right - 350, sx + 170)) + 'px'; cpop.style.top = Math.max(r0.top + 40, sy - 680) + 'px'; cpop.classList.add('show'); }      // set beside the seed, clear of the oldest (brightest) names
 svg.addEventListener('mouseout', e => { const g0 = e.target.closest('.fm.soil'); if (g0) commonsNote(false); const g = e.target.closest('.fm'); if (g && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.fm') === g)) hoverId = null; if (g && !sel && !spot && !tkey && !ekey && !NZS && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.fm') === g)) light(null); });
+/* the ladder rests out of sight on a laptop or iPad: it shows on any movement over the map, a click, tap, wheel or key, and fades after 2.6 s of stillness (art pass, 13 Dec 2026) */
+(() => { const L = document.querySelector('.ladder'); if (!L) return; let tm = 0; const rest = () => { if (L.matches(':hover') || L.contains(document.activeElement)) { tm = setTimeout(rest, 1200); return; } L.classList.remove('on'); };
+  const show = () => { if (innerWidth < 761) return; L.classList.add('on'); clearTimeout(tm); tm = setTimeout(rest, 2600); };
+  document.addEventListener('pointermove', e => { if (e.target.closest && e.target.closest('#map,.ladder')) show(); }, {passive: true});
+  document.addEventListener('pointerdown', show, {passive: true}); document.addEventListener('wheel', show, {passive: true}); document.addEventListener('keydown', show); })();
 $('#zin').onclick = () => goLevel(level() + 1); $('#zout').onclick = () => { if (tkey) { closePanel(); return goLevel(1); } if (sel) { closePanel(); light(null); return goLevel(2); } goLevel(level() - 1); };
 /* phone zoom (22 Nov) */ (() => { const NARROW = () => aw < 700, MIDY = {};
   const midY = f => { if (MIDY[f] == null) { const ys = Object.values(LAY.nodes).filter(n => n.f === f).map(n => n.y).sort((a, b) => a - b); MIDY[f] = ys.length ? ys[ys.length >> 1] : centre()[1]; } return MIDY[f]; };

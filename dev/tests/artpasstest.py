@@ -32,7 +32,7 @@ HDR = """(() => { const bad = [], q = document.querySelector('.search').getBound
   const el = [...document.querySelectorAll('#eras .era')].filter(e => e.style.display !== 'none' && e.getClientRects().length).map(e => [e.firstChild.textContent, e.getBoundingClientRect()]).sort((a, b) => a[1].top - b[1].top);
   el.forEach((a, i) => { if (i && a[1].top < el[i - 1][1].bottom - .5) bad.push('storey names on each other: ' + el[i - 1][0] + ' / ' + a[0]); });
   return bad.join('; '); })()"""
-HOMEGATES = """(() => { const l = document.querySelector('.ladder'); if (!l.getClientRects().length) return ''; const q = l.getBoundingClientRect(), bad = [];
+HOMEGATES = """(() => { const l = document.querySelector('.ladder'); if (!l.getClientRects().length || +getComputedStyle(l).opacity < .05) return '';      /* a ladder at rest out of sight (13 Dec 2026) covers nothing */ const q = l.getBoundingClientRect(), bad = [];
   document.querySelectorAll('#encwall .encg').forEach(g => { if (g.style.display === 'none') return; const r = g.querySelector('.hitc').getBoundingClientRect(); if (!(r.right < q.left || r.left > q.right || r.bottom < q.top || r.top > q.bottom)) bad.push(g.dataset.enc || 'cluster'); });
   return bad.length ? 'gate behind the zoom box: ' + bad.join(',') : ''; })()"""
 SHEETBOX = """(() => { const s = document.getElementById('sheet').getBoundingClientRect(), bad = [], hit = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
@@ -81,7 +81,11 @@ async def main():
                 await pg.goto(U + '#'); await pg.reload(); await pg.wait_for_timeout(1800)      # a fresh page: nothing pinned, so a drag pans
                 await pg.evaluate("location.hash = 'p=orchestra'"); await pg.wait_for_timeout(1500)
                 await pg.evaluate("__map.fitBox(1500, 380, 1700, 480, 6)"); await pg.wait_for_timeout(1800); lw = await pg.evaluate(BOX)      # the view as far right as it will go, close in
-                if lw[1] > lw[0] - 4: E(f'{W}: the wall cannot be brought clear of the zoom box (wall right {lw[1]:.0f}, box left {lw[0]:.0f})')
+                OP = "+getComputedStyle(document.querySelector('.ladder')).opacity"      # 13 Dec 2026: the ladder rests out of sight when still and shows on movement, so it takes no width
+                await pg.mouse.move(5, 5); await pg.wait_for_timeout(3400); op = await pg.evaluate(OP)
+                if op > .05: E(f'{W}: the ladder does not rest out of sight when still (opacity {op})')
+                await pg.mouse.move(W / 2, H / 2); await pg.mouse.move(W / 2 + 6, H / 2 + 6); await pg.wait_for_timeout(700); op = await pg.evaluate(OP)
+                if op < .95: E(f'{W}: the ladder does not appear when the pointer moves over the map (opacity {op})')
             for W, H, mob in SIZES:                                  # tablet, narrow desktop and phone sizes (10 Dec 2026)
                 ctx = await b.new_context(viewport={'width': W, 'height': H}, is_mobile=mob, has_touch=mob); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
                 await pg.goto(U); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(1500); T = f'{W}x{H}'

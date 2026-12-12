@@ -19,14 +19,14 @@ REPO = REPO
 # compare only what the Nursery's code changes, not later data additions (works, composers, stars). 29 Nov 2026.
 import hashlib
 _dh = hashlib.sha256(open(REPO + '/gx_data.js', 'rb').read()).hexdigest()[:12]
-_ph = hashlib.sha256(open(REPO + '/dev/patches/garden_review_1.py', 'rb').read() + open(REPO + '/dev/patches/build_2026_12_06_panels.py', 'rb').read() + open(REPO + '/dev/patches/encounters.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_phone.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_sheet.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_fit.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_names.py', 'rb').read()).hexdigest()[:8]      # rebuild the base whenever a replayed patch changes
+_ph = hashlib.sha256(open(REPO + '/dev/patches/garden_review_1.py', 'rb').read() + open(REPO + '/dev/patches/build_2026_12_06_panels.py', 'rb').read() + open(REPO + '/dev/patches/encounters.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_phone.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_sheet.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_fit.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_names.py', 'rb').read() + open(REPO + '/dev/patches/art_pass_ladder.py', 'rb').read()).hexdigest()[:8]      # rebuild the base whenever a replayed patch changes
 BASE = f'/tmp/nzbase-{_dh}-{_ph}-6'
 if not os.path.isfile(BASE + '/.built'):      # marker written only after a successful base build
     subprocess.run(f'rm -rf {BASE}', shell=True); os.makedirs(BASE, exist_ok=True)
     subprocess.run(f'git -C {REPO} archive c288402 | tar -x -C {BASE}', shell=True, check=True)
     # replay the non-Nursery patches made after c288402, so only the Nursery's own changes differ
     subprocess.run(f'cp {REPO}/gx_data.js {BASE}/gx_data.js', shell=True, check=True)
-    for patch in ('later_links.py', 'review_corrections.py', 'review_corrections_2.py', 'garden_review_1.py --base', 'build_2026_12_06_panels.py', 'encounters.py --base', 'art_pass_phone.py', 'art_pass_sheet.py', 'art_pass_fit.py', 'art_pass_names.py --base'):      # encounters.py draws the garden wall and its gates on the map at rest
+    for patch in ('later_links.py', 'review_corrections.py', 'review_corrections_2.py', 'garden_review_1.py --base', 'build_2026_12_06_panels.py', 'encounters.py --base', 'art_pass_phone.py', 'art_pass_sheet.py', 'art_pass_fit.py', 'art_pass_names.py --base', 'art_pass_ladder.py --base'):      # encounters.py draws the garden wall and its gates on the map at rest
         f = patch.split()[0]
         subprocess.run(f'mkdir -p {BASE}/dev/patches && cp {REPO}/dev/patches/{f} {BASE}/dev/patches/ && python3 {BASE}/dev/patches/{patch}', shell=True, check=True, stdout=subprocess.DEVNULL)
     subprocess.run(f'cd {BASE} && sh build.sh', shell=True, check=True, stdout=subprocess.DEVNULL)
@@ -286,7 +286,7 @@ async def controls(b):
             if await ev("document.querySelector('#crumbs').textContent") != 'Garden›Chamber›Baroque›Trio sonata & solo sonata': err('crumb at a chapter', await ev("document.querySelector('#crumbs').textContent"))
             if await ev("(document.querySelector('.rung.cur') || {}).textContent") != 'Lantern': err('ladder at a chapter')
             for sel in ('#zin', '#zout', '.rung[data-l="0"]', '.rung[data-l="1"]', '.rung[data-l="2"]', '.rung[data-l="3"]'):
-                await pg.click(sel); await keep(sel)
+                await pg.mouse.move(700, 420); await pg.mouse.move(706, 426); await pg.click(sel); await keep(sel)      # the ladder shows when the pointer moves over the map (13 Dec 2026)
             await fresh()
             for i in range(3):
                 bs = await ev("[...document.querySelectorAll('#crumbs button')].map(x => x.textContent)")
@@ -493,7 +493,7 @@ async def misc(b):
         await pg.fill('#panel .nz-name', 'Mira K.'); await ev("document.querySelector('#panel .nz-agree').checked = true"); await pg.wait_for_timeout(200); await pg.screenshot(path=s + '-09-send-active.png')
         await ev("__nz.show('learned')"); await pg.wait_for_timeout(1700); await pg.screenshot(path=s + '-10-what-i-learned.png')
         await ev("__nz.show(2)"); await pg.wait_for_timeout(1700)
-        if W > 700: await pg.click('#zin')
+        if W > 700: await pg.mouse.move(700, 420); await pg.mouse.move(706, 426); await pg.click('#zin')
         else: await ev("document.getElementById('zin').click()")
         await pg.wait_for_timeout(1500); await pg.screenshot(path=s + '-11-chapter2-after-plus.png')
         pg._errs and err('screenshots console', W, pg._errs[:3])
