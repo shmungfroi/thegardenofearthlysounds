@@ -165,7 +165,13 @@ async def opening(b):
                 x0 = float(re.match(r'M([\d.]+),', d['d']).group(1)); ok(abs(x0 - (d['X'] - 4)) < .01, tag, e['id'], 'the curves do not start at the gate', x0, d['X'])
         await ev("__map.home()"); await pg.wait_for_timeout(900)
         # a real click on a gate pins; a second click opens the card
-        g = await ev(GATES); me = next(x for x in g['gates'] if x['id'] == 'mehter'); cx, cy = (me['box'][0] + me['box'][2]) / 2, (me['box'][1] + me['box'][3]) / 2
+        g = await ev(GATES); me = next((x for x in g['gates'] if x['id'] == 'mehter'), None)
+        if not me:      # 13 Dec 2026: on a phone gates closer than 24 px gather into a numbered gate; come closer first
+            cl = next(x for x in g['gates'] if x['m'] and any('mehter' in s for s in x['m'])); ccx, ccy = (cl['box'][0] + cl['box'][2]) / 2, (cl['box'][1] + cl['box'][3]) / 2
+            if W > 700: await pg.mouse.click(ccx, ccy)
+            else: await pg.touchscreen.tap(ccx, ccy)
+            await pg.wait_for_timeout(1700); g = await ev(GATES); me = next(x for x in g['gates'] if x['id'] == 'mehter')
+        cx, cy = (me['box'][0] + me['box'][2]) / 2, (me['box'][1] + me['box'][3]) / 2
         if W > 700: await pg.mouse.click(cx, cy)
         else: await pg.touchscreen.tap(cx, cy)
         await pg.wait_for_timeout(500); s = await ev(STATE); ok(s['ek'] == 'enc-mehter' and not s['pan'] and s['links'] == 4, tag, 'a click on a gate pins it and draws its curves', s)
