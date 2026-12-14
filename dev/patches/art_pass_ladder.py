@@ -13,13 +13,13 @@ if 'ladder-rest' in t:
 ZOLD = "function zoomRoom() { const z = document.getElementById('zin'), b = z && z.closest('.pm'), r = svg.getBoundingClientRect(); const q = b && (b.parentElement || b).getBoundingClientRect(); return q && q.width && q.left > r.left ? Math.max(0, Math.round(r.right - q.left + 8)) : 0; }"
 ZNEW = "function zoomRoom() { return 0; }      /* the ladder rests out of sight, so the map keeps its whole width in every context (art pass, 13 Dec 2026) */"
 CSS_OLD = "border-radius:14px;padding:8px;z-index:5}\nbody.pan .ladder{right:438px}"
-CSS_NEW = CSS_OLD + "\n@media all{.ladder{transition:opacity .35s} .ladder:not(.on):not(:focus-within){opacity:0;pointer-events:none}}      /* ladder-rest: out of sight when still (art pass, 13 Dec 2026) */"
+CSS_NEW = CSS_OLD + "\n@media all{.ladder{transition:opacity .35s} .ladder:not(.on):not(:has(:focus-visible)){opacity:0;pointer-events:none}}      /* ladder-rest: out of sight when still (art pass, 13 Dec 2026) */"
 JS_OLD = "$('#zin').onclick = () => goLevel(level() + 1);"
 JS_NEW = ("/* the ladder rests out of sight on a laptop or iPad: it shows on any movement over the map, a click, tap, wheel or key, and fades after 2.6 s of stillness (art pass, 13 Dec 2026) */\n"
- "(() => { const L = document.querySelector('.ladder'); if (!L) return; let tm = 0; const rest = () => { if ((matchMedia('(hover:hover)').matches && L.matches(':hover')) || L.contains(document.activeElement)) { tm = setTimeout(rest, 1200); return; } L.classList.remove('on'); };\n"
+ "(() => { const L = document.querySelector('.ladder'); if (!L) return; let tm = 0; const rest = () => { if ((matchMedia('(hover:hover)').matches && L.matches(':hover')) || L.querySelector(':focus-visible')) { tm = setTimeout(rest, 1200); return; } L.classList.remove('on'); };\n"
  "  const show = () => { L.classList.add('on'); clearTimeout(tm); tm = setTimeout(rest, 2600); };\n"
  "  document.addEventListener('pointermove', e => { if (e.target.closest && e.target.closest('#map,.ladder')) show(); }, {passive: true});\n"
- "  document.addEventListener('pointerdown', show, {passive: true}); document.addEventListener('wheel', show, {passive: true}); document.addEventListener('keydown', show); })();\n" + JS_OLD)
+ "  document.addEventListener('pointerdown', show, {passive: true}); document.addEventListener('wheel', show, {passive: true}); document.addEventListener('keydown', e => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.isContentEditable) show(); }); })();\n" + JS_OLD)
 WOLD = "room = ENCX - 7.5 * m / k - 4;"
 WNEW = "room = ENCX - 7.5 * m / k - 7 / k;      /* a lit name keeps 7 screen px from a gate (art pass, 13 Dec 2026) */"
 for old, new in ((CSS_OLD, CSS_NEW), (JS_OLD, JS_NEW), (ZOLD, ZNEW), (WOLD, WNEW)):

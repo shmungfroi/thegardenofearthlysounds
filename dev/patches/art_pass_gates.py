@@ -18,7 +18,7 @@ EDITS = [
   "const put = (g, y) => { g.setAttribute('transform', `translate(${ENCX},${y}) scale(${m / k})`); encHit(g, m, ph, sep * k); }, clear"),
  ("  if (on) { on.g.style.display = ''; on.g.classList.add('on'); put(on.g, on.wy); } }\nfunction encNear(G)",
   "  if (on) { on.g.style.display = ''; on.g.classList.add('on'); put(on.g, on.wy); }\n"
-  "  const L = ph && document.querySelector('.ladder'); if (L) { const wx = ENCX * k + view.tx; L.style.right = wx > 0 && wx < aw + 30 ? Math.max(8, Math.round(innerWidth - wx + 28)) + 'px' : ''; } }      /* the + and - pair slides clear of the gate lane while the wall is on the screen (art pass, 13 Dec 2026) */\n"
+  "  const L = document.querySelector('.ladder'); if (L) { const wx = ENCX * k + view.tx; L.style.right = ph && wx > 0 && wx < aw + 30 ? Math.min(Math.max(8, Math.round(innerWidth - wx + 28)), Math.max(8, innerWidth - L.offsetWidth - 8)) + 'px' : ''; } }      /* the + and - pair slides clear of the gate lane while the wall is on the screen (art pass, 13 Dec 2026) */\n"
   "function encHit(g, m, ph, gap) { const h = g.querySelector('.hitc'); if (!h) return; const w = ph ? 44 : 24, ht = Math.min(24, Math.max(8, gap)); h.setAttribute('x', -w / 2 / m); h.setAttribute('y', -ht / 2 / m); h.setAttribute('width', w / m); h.setAttribute('height', ht / m); }      /* tap area: 44 x 24 px on a phone, 24 x 24 on a laptop, no taller than the gap to the next gate (art pass, 13 Dec 2026) */\nfunction encNear(G)"),
  (OLDC, NEWC),
  ("  .ladder{right:8px;bottom:calc(var(--bar) + 10px);padding:5px;border-radius:12px}", "  .ladder{right:8px;bottom:calc(var(--bar) + 10px);padding:5px;border-radius:12px;transition:right .25s}"),

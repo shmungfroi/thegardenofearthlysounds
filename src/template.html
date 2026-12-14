@@ -71,7 +71,7 @@ body.pan #map{width:calc(100vw - var(--rail) - var(--gut) - 420px)}
 .mm svg{width:100%;height:100%;display:block}
 .ladder{position:absolute;right:18px;bottom:16px;display:flex;flex-direction:column;gap:2px;background:#0f0d09ee;border:1px solid #3a3222;border-radius:14px;padding:8px;z-index:5}
 body.pan .ladder{right:438px}
-@media all{.ladder{transition:opacity .35s} .ladder:not(.on):not(:focus-within){opacity:0;pointer-events:none}}      /* ladder-rest: out of sight when still (art pass, 13 Dec 2026) */
+@media all{.ladder{transition:opacity .35s} .ladder:not(.on):not(:has(:focus-visible)){opacity:0;pointer-events:none}}      /* ladder-rest: out of sight when still (art pass, 13 Dec 2026) */
 .ladder .pm{display:flex;gap:6px;justify-content:center;margin:2px 0 6px}
 .ladder .pm button{all:unset;width:34px;height:34px;border-radius:50%;background:var(--ivory);color:#111;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
 .ladder .pm button:hover{background:var(--goldhi)}
@@ -1047,7 +1047,7 @@ function encSync() { const k = view.k, ph = innerWidth < 760, m = ph ? 1.15 : Ma
     if (G.length === 1 || !clear(y)) return; const z = ENCC[c++]; z._m = G; z.style.display = ''; z.lastChild.textContent = G.length; z.setAttribute('aria-label', `${G.length} encounters, ${G[0].y} to ${G[G.length - 1].y}. Come closer to open each gate.`); put(z, y); });
   for (; c < ENCC.length; c++) { const z = ENCC[c]; z.style.display = 'none'; z._m = null; z.lastChild.textContent = ''; z.removeAttribute('aria-label'); z.removeAttribute('transform'); z.querySelector('.hitc').setAttribute('x', -9); z.querySelector('.hitc').setAttribute('y', -9); z.querySelector('.hitc').setAttribute('width', 18); z.querySelector('.hitc').setAttribute('height', 18); }
   if (on) { on.g.style.display = ''; on.g.classList.add('on'); put(on.g, on.wy); }
-  const L = ph && document.querySelector('.ladder'); if (L) { const wx = ENCX * k + view.tx; L.style.right = wx > 0 && wx < aw + 30 ? Math.max(8, Math.round(innerWidth - wx + 28)) + 'px' : ''; } }      /* the + and - pair slides clear of the gate lane while the wall is on the screen (art pass, 13 Dec 2026) */
+  const L = document.querySelector('.ladder'); if (L) { const wx = ENCX * k + view.tx; L.style.right = ph && wx > 0 && wx < aw + 30 ? Math.min(Math.max(8, Math.round(innerWidth - wx + 28)), Math.max(8, innerWidth - L.offsetWidth - 8)) + 'px' : ''; } }      /* the + and - pair slides clear of the gate lane while the wall is on the screen (art pass, 13 Dec 2026) */
 function encHit(g, m, ph, gap) { const h = g.querySelector('.hitc'); if (!h) return; const w = ph ? 44 : 24, ht = Math.min(24, Math.max(8, gap)); h.setAttribute('x', -w / 2 / m); h.setAttribute('y', -ht / 2 / m); h.setAttribute('width', w / m); h.setAttribute('height', ht / m); }      /* tap area: 44 x 24 px on a phone, 24 x 24 on a laptop, no taller than the gap to the next gate (art pass, 13 Dec 2026) */
 function encNear(G) { const gap = Math.min(...G.slice(1).map((E, i) => Math.abs(E.wy - G[i].wy))), k = Math.min(KMAX, Math.max(view.k * 1.6, 15 / Math.max(.5, gap))), cy = G.reduce((a, E) => a + E.wy, 0) / G.length;
   nav = null; flyTo(k, ENCX + 16 - (aw / 2) / k, cy); }
@@ -1314,10 +1314,10 @@ function commonsNote(on) {      // a short note on what lights up when the seed 
   cpop.style.left = Math.max(r0.left + 10, Math.min(r0.right - 350, sx + 170)) + 'px'; cpop.style.top = Math.max(r0.top + 40, sy - 680) + 'px'; cpop.classList.add('show'); }      // set beside the seed, clear of the oldest (brightest) names
 svg.addEventListener('mouseout', e => { const g0 = e.target.closest('.fm.soil'); if (g0) commonsNote(false); const g = e.target.closest('.fm'); if (g && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.fm') === g)) hoverId = null; if (g && !sel && !spot && !tkey && !ekey && !NZS && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.fm') === g)) light(null); });
 /* the ladder rests out of sight on a laptop or iPad: it shows on any movement over the map, a click, tap, wheel or key, and fades after 2.6 s of stillness (art pass, 13 Dec 2026) */
-(() => { const L = document.querySelector('.ladder'); if (!L) return; let tm = 0; const rest = () => { if ((matchMedia('(hover:hover)').matches && L.matches(':hover')) || L.contains(document.activeElement)) { tm = setTimeout(rest, 1200); return; } L.classList.remove('on'); };
+(() => { const L = document.querySelector('.ladder'); if (!L) return; let tm = 0; const rest = () => { if ((matchMedia('(hover:hover)').matches && L.matches(':hover')) || L.querySelector(':focus-visible')) { tm = setTimeout(rest, 1200); return; } L.classList.remove('on'); };
   const show = () => { L.classList.add('on'); clearTimeout(tm); tm = setTimeout(rest, 2600); };
   document.addEventListener('pointermove', e => { if (e.target.closest && e.target.closest('#map,.ladder')) show(); }, {passive: true});
-  document.addEventListener('pointerdown', show, {passive: true}); document.addEventListener('wheel', show, {passive: true}); document.addEventListener('keydown', show); })();
+  document.addEventListener('pointerdown', show, {passive: true}); document.addEventListener('wheel', show, {passive: true}); document.addEventListener('keydown', e => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.isContentEditable) show(); }); })();
 $('#zin').onclick = () => goLevel(level() + 1); $('#zout').onclick = () => { if (tkey) { closePanel(); return goLevel(1); } if (sel) { closePanel(); light(null); return goLevel(2); } goLevel(level() - 1); };
 /* phone zoom (22 Nov) */ (() => { const NARROW = () => aw < 700, MIDY = {};
   const midY = f => { if (MIDY[f] == null) { const ys = Object.values(LAY.nodes).filter(n => n.f === f).map(n => n.y).sort((a, b) => a - b); MIDY[f] = ys.length ? ys[ys.length >> 1] : centre()[1]; } return MIDY[f]; };

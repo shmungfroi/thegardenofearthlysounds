@@ -86,6 +86,8 @@ async def main():
                 if op > .05: E(f'{W}: the ladder does not rest out of sight when still (opacity {op})')
                 await pg.mouse.move(W / 2, H / 2); await pg.mouse.move(W / 2 + 6, H / 2 + 6); await pg.wait_for_timeout(700); op = await pg.evaluate(OP)
                 if op < .95: E(f'{W}: the ladder does not appear when the pointer moves over the map (opacity {op})')
+                await pg.click('#zin'); await pg.mouse.move(5, 5); await pg.wait_for_timeout(3400); op = await pg.evaluate(OP)      # a mouse click must not hold it open
+                if op > .05: E(f'{W}: the ladder stays up after a click on its button (opacity {op})')
             for W, H, mob in SIZES:                                  # tablet, narrow desktop and phone sizes (10 Dec 2026)
                 ctx = await b.new_context(viewport={'width': W, 'height': H}, is_mobile=mob, has_touch=mob); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
                 await pg.goto(U); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(1500); T = f'{W}x{H}'
