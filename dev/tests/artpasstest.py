@@ -1,7 +1,8 @@
 """Art pass, 9-10 Dec 2026: nothing may overlap, clip or crowd. Lantern names keep clear of the garden wall and its gates; the Return pill
 sits in the header, clear of the spires; the zoom box leaves the wall reachable; gates are a finger's size on a phone.
 10 Dec: the same at tablet, narrow-desktop and phone sizes: header (title, crumbs, search), spire-name strip, storey names, left sheet against the
-strip, footer and minimap, the home view's wall against the zoom box, lit names against the gates and the strip, the pill's width. Prints errors []."""
+strip, footer and minimap, the home view's wall against the zoom box, lit names against the gates and the strip, the pill's width.
+18 Dec: every spire whole on screen at home, spire names over their own spires and 6 px apart, phone sheets end clear of the tool bar. Prints errors []."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, subprocess, time
 from playwright.async_api import async_playwright
@@ -32,6 +33,15 @@ HDR = """(() => { const bad = [], q = document.querySelector('.search').getBound
   const el = [...document.querySelectorAll('#eras .era')].filter(e => e.style.display !== 'none' && e.getClientRects().length).map(e => [e.firstChild.textContent, e.getBoundingClientRect()]).sort((a, b) => a[1].top - b[1].top);
   el.forEach((a, i) => { if (i && a[1].top < el[i - 1][1].bottom - .5) bad.push('storey names on each other: ' + el[i - 1][0] + ' / ' + a[0]); });
   return bad.join('; '); })()"""
+EDGES = """(() => { const bad = [], v = __map.view, ox = document.querySelector('#map').getBoundingClientRect().left;      /* 18 Dec 2026: every spire whole on screen at home; a name stays over its own spire, 6 px from the next, and is not painted over */
+  for (const F in __map.LAY.fams) { const q = __map.LAY.fams[F], a = ox + v.tx + q.x0 * v.k, b = ox + v.tx + q.x1 * v.k; if (a < -.5 || b > innerWidth + .5) bad.push('spire cut by the screen edge: ' + F + ' ' + Math.round(a) + '..' + Math.round(b)); }
+  const fl = [...document.querySelectorAll('#fams .fam')].filter(f => f.style.display !== 'none' && f.getClientRects().length).map(f => { const g = document.createRange(); g.selectNodeContents(f); return [f, g.getBoundingClientRect(), f.getBoundingClientRect()]; }).sort((a, b) => a[1].left - b[1].left);
+  fl.forEach((a, i) => { const r = a[1], band = a[2], mid = (r.left + r.right) / 2, name = a[0].textContent; if (mid < band.left - .5 || mid > band.right + .5) bad.push('spire name off its spire: ' + name);
+    if (i && r.left - fl[i - 1][1].right < 5.5) bad.push('spire names crowd: ' + fl[i - 1][0].textContent + ' / ' + name + ' ' + (r.left - fl[i - 1][1].right).toFixed(1) + 'px');
+    [r.left + 1.5, r.right - 1.5].forEach(x => { const e = document.elementFromPoint(x, (r.top + r.bottom) / 2); if (!e || e.closest('.fam') !== a[0]) bad.push('spire name painted over: ' + name); }); });
+  return bad.join('; '); })()"""
+SHEETEND = """(() => { const s = document.getElementById('sheet'); s.scrollTop = 1e6; const sr = s.getBoundingClientRect(); let low = 0; s.querySelectorAll('*').forEach(e => { if (!e.getClientRects().length || e.children.length) return; const r = e.getBoundingClientRect(); if (r.height && r.bottom > low) low = r.bottom; });
+  const gap = sr.bottom - low; s.scrollTop = 0; return gap < 20 ? 'the last line ends ' + gap.toFixed(1) + 'px above the tool bar (under 20)' : ''; })()"""
 HOMEGATES = """(() => { const l = document.querySelector('.ladder'); if (!l.getClientRects().length || +getComputedStyle(l).opacity < .05) return '';      /* a ladder at rest out of sight (13 Dec 2026) covers nothing */ const q = l.getBoundingClientRect(), bad = [];
   document.querySelectorAll('#encwall .encg').forEach(g => { if (g.style.display === 'none') return; const r = g.querySelector('.hitc').getBoundingClientRect(); if (!(r.right < q.left || r.left > q.right || r.bottom < q.top || r.top > q.bottom)) bad.push(g.dataset.enc || 'cluster'); });
   return bad.length ? 'gate behind the zoom box: ' + bad.join(',') : ''; })()"""
@@ -92,7 +102,7 @@ async def main():
                 ctx = await b.new_context(viewport={'width': W, 'height': H}, is_mobile=mob, has_touch=mob); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
                 await pg.goto(U); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(1500); T = f'{W}x{H}'
                 await pg.evaluate('__map.home()'); await pg.wait_for_timeout(900)
-                for tag, js in [('header', HDR), ('home view', HOMEGATES)]:
+                for tag, js in [('header', HDR), ('home view', HOMEGATES), ('edges', EDGES)]:
                     c = await pg.evaluate(js)
                     if c: E(f'{T}: {tag}: {c}')
                 for kind in ('families', 'events', 'voices'):
@@ -114,6 +124,12 @@ async def main():
                 if c not in ('', 'no pill'): E(f'{T}: Return pill with the longest name: {c}')
                 c = await pg.evaluate(HINT)
                 if c: E(f'{T}: pinned-lantern bar: {c}')
+                if W < 760:                                          # 18 Dec 2026 (S5): a phone sheet scrolled to its end leaves room above the tool bar
+                    for kind in ('families', 'eras', 'voices', 'events', 'lenses', 'styles', 'dances', 'journeys', 'glossary', 'az', 'guide'):
+                        await pg.evaluate(f"document.querySelector('.rail button[data-sheet={kind}]').click()"); await pg.wait_for_timeout(500)
+                        c = await pg.evaluate(SHEETEND)
+                        if c: E(f'{T}: {kind} sheet: {c}')
+                        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
                 await ctx.close()
             for W, H, mob in [(1440, 900, False), (390, 844, True)]:      # a spread of lantern cards: names clear of the gates, the strip and the card edge
                 ctx = await b.new_context(viewport={'width': W, 'height': H}, is_mobile=mob, has_touch=mob); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))

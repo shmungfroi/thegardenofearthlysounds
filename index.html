@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.14 · build 1751b28"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="garden-version" content="2026.12.14 · build 3934c55"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Garden of Earthly Sounds · 2D map</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf)}
@@ -66,7 +66,7 @@ body.pan #map{width:calc(100vw - var(--rail) - var(--gut) - 420px)}
 .era:hover b,.era.cur b{color:var(--goldhi)} .era.cur b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#5d5546}
 .tick{position:absolute;left:calc(var(--rail) + var(--gut) - 10px);width:10px;border-top:1px solid #4a4030;z-index:4}
 .fam{position:absolute;top:var(--top);height:26px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:2.4px;border-bottom:2px solid;background:#0d0b07e8;z-index:4;white-space:nowrap;cursor:pointer;overflow:visible}
-.fam.n{font-size:9.5px;letter-spacing:.8px} .fam:hover,.fam.cur{background:#1a160e}
+.fam.n{font-size:9.5px;letter-spacing:.8px} #fams{position:absolute;left:0;top:0;width:0;height:0;z-index:4} #fams .fam{z-index:auto} .fam>span{position:relative;z-index:1}      /* a name that slides past its band is drawn over the next band, not under it */ .fam:hover,.fam.cur{background:#1a160e}
 .mm{position:absolute;left:calc(var(--rail) + 6px);bottom:12px;width:calc(var(--gut) - 12px);height:84px;border:1px solid #3a3222;border-radius:9px;background:#0d0b07ee;z-index:5;overflow:hidden;cursor:pointer}
 .mm svg{width:100%;height:100%;display:block}
 .ladder{position:absolute;right:18px;bottom:16px;display:flex;flex-direction:column;gap:2px;background:#0f0d09ee;border:1px solid #3a3222;border-radius:14px;padding:8px;z-index:5}
@@ -371,7 +371,7 @@ aside .share{all:unset;position:absolute;right:56px;top:14px;height:30px;padding
   aside{top:40dvh;bottom:var(--bar);width:100%;border-left:0;border-top:1px solid var(--gold);border-radius:16px 16px 0 0;padding:18px 18px 30px}
   .gut,#eras,#evs,#tmark,.mm,.tick{display:none!important}
   .ladder{right:8px;bottom:calc(var(--bar) + 10px);padding:5px;border-radius:12px;transition:right .25s} .ladder .rung{display:none} .ladder .pm{margin:0} body.pan .ladder{display:none}
-  .sheet{left:0;right:0;top:auto;bottom:var(--bar);width:auto;max-height:72dvh;border-radius:16px 16px 0 0;border:1px solid #3a3222;border-bottom:0}
+  .sheet{left:0;right:0;top:auto;bottom:var(--bar);width:auto;max-height:72dvh;border-radius:16px 16px 0 0;border:1px solid #3a3222;border-bottom:0;padding-bottom:24px}
   #hint{bottom:calc(var(--bar) + 12px);left:calc(50% - 26px);white-space:normal;text-align:center;max-width:calc(100vw - 80px);font-size:13px;padding:7px 12px}
   #hint .esc{display:block;border:0;margin:3px 0 0;padding:0}
   #retw{top:calc(var(--top) + 34px)} #retx{padding:0 14px 0 9px;font-size:17px}      /* a bigger target for a finger */
@@ -2561,7 +2561,7 @@ const BY = {}; document.querySelectorAll('#map .lk').forEach(p => { [p.dataset.a
 const famOf = id => (LAY.nodes[id] || {}).f || 'commons';
 const eraOf = id => N[id].period;
 const ERA = {}; LAY.eras.forEach(e => ERA[e.id] = e);
-const B = LAY.bounds, WROOM = innerWidth < 760 ? Math.round(26 * (B[2] + 30 - B[0]) / innerWidth) : 0; B[2] += 30 + WROOM;      /* room for the garden wall and its gates (Encounters); on a phone, a gate's width in screen pixels (art pass, 9 Dec 2026) */     /* the sheet's edges: the view never leaves them */
+const B = LAY.bounds, WROOM = innerWidth < 760 ? Math.round(26 * (B[2] + 30 - B[0]) / innerWidth) : 0; B[2] += 30 + WROOM; const BL0 = B[0]; if (innerWidth < 760) B[0] -= Math.max(0, B[0] - Math.min(...Object.values(LAY.fams).map(q => q.x0))) + Math.round(4 * (B[2] - B[0]) / innerWidth);      /* art pass, 18 Dec 2026: on a phone the leftmost spire stands whole on screen */      /* room for the garden wall and its gates (Encounters); on a phone, a gate's width in screen pixels (art pass, 9 Dec 2026) */     /* the sheet's edges: the view never leaves them */
 const COARSE = () => matchMedia('(pointer: coarse)').matches;
 const say = t => { const s = document.getElementById('say'); s.textContent = ''; setTimeout(() => s.textContent = t, 30); };
 function nearFm(cx, cy) { const r0 = svg.getBoundingClientRect(); let best = null, bd = 24; for (const id in LAY.nodes) { const q = LAY.nodes[id], d = Math.hypot(r0.left + view.tx + q.x * view.k - cx, r0.top + view.ty + q.y * view.k - cy); if (d < bd && NODE[id]) { bd = d; best = NODE[id]; } } return best; }
@@ -2572,9 +2572,9 @@ function measure() { const r = svg.getBoundingClientRect(); aw = r.width; ah = r
   const zr = innerWidth < 760 ? 0 : zoomRoom(); if (zr && (aw + W * fitK) / 2 > aw - zr && (ah - H * fitK) / 2 - B[1] * fitK + LAY.ground * fitK > ladderTop()) fitK = Math.min(fitK, (aw - zr) / W); }      /* the wall's foot would stand behind the zoom box: the garden fits to the left of it (art pass, 10 Dec 2026) */
 /* a lantern name near the wall steps left so it never runs over the wall or a gate, however much a lit name is enlarged (art pass, 9 Dec 2026) */
 let WL = null;
-function wallLabels(s) { try { if (!WL) { WL = []; document.querySelectorAll('#map .fm').forEach(g => { const p = LAY.nodes[g.dataset.id], ts = [...g.querySelectorAll('text')]; if (!p || !ts.length || (p.x < ENCX - 300 && p.x > B[0] + 300)) return; let r = -1e9, l = 1e9; ts.forEach(t => { const q = t.getBBox(); r = Math.max(r, q.x + q.width); l = Math.min(l, q.x); }); WL.push({g, p, ts, r, l}); }); }
+function wallLabels(s) { try { if (!WL) { WL = []; document.querySelectorAll('#map .fm').forEach(g => { const p = LAY.nodes[g.dataset.id], ts = [...g.querySelectorAll('text')]; if (!p || !ts.length || (p.x < ENCX - 300 && p.x > BL0 + 300)) return; let r = -1e9, l = 1e9; ts.forEach(t => { const q = t.getBBox(); r = Math.max(r, q.x + q.width); l = Math.min(l, q.x); }); WL.push({g, p, ts, r, l}); }); }
   const k = view.k, m = innerWidth < 760 ? Math.max(1.3, Math.min(1.5, k / .6)) : Math.max(.6, Math.min(1.15, k / .6)), room = ENCX - 7.5 * m / k - 7 / k;      /* a lit name keeps 7 screen px from a gate (art pass, 13 Dec 2026) */
-  WL.forEach(o => { const lit = o.g.classList.contains('on') || o.g.classList.contains('me') || o.g.classList.contains('rtn') ? s : 1, over = o.p.x + (o.r - o.p.x) * lit - room, under = B[0] + 3 / k - (o.p.x + (o.l - o.p.x) * lit); const tr = over > 0 ? 'translate(' + (-over / lit).toFixed(2) + ',0)' : under > 0 ? 'translate(' + (under / lit).toFixed(2) + ',0)' : ''; if (o.tr === tr) return; o.tr = tr; o.ts.forEach(t => { if (tr) t.setAttribute('transform', tr); else t.removeAttribute('transform'); }); }); } catch (e) { /* labels stay where the map put them */ } }
+  WL.forEach(o => { const lit = o.g.classList.contains('on') || o.g.classList.contains('me') || o.g.classList.contains('rtn') ? s : 1, over = o.p.x + (o.r - o.p.x) * lit - room, under = BL0 + 3 / k - (o.p.x + (o.l - o.p.x) * lit); const tr = over > 0 ? 'translate(' + (-over / lit).toFixed(2) + ',0)' : under > 0 ? 'translate(' + (under / lit).toFixed(2) + ',0)' : ''; if (o.tr === tr) return; o.tr = tr; o.ts.forEach(t => { if (tr) t.setAttribute('transform', tr); else t.removeAttribute('transform'); }); }); } catch (e) { /* labels stay where the map put them */ } }
 const KMAX = 14, KMIN = () => fitK * .9;
 /* when zoomed in, the right-hand edge of the map (the garden wall) can be brought clear of the zoom box (art pass, 9 Dec 2026) */
 function zoomRoom() { return 0; }      /* the ladder rests out of sight, so the map keeps its whole width in every context (art pass, 13 Dec 2026) */
@@ -2961,7 +2961,7 @@ let lensSheetCourse = () => {};
 const ERAEL = {}, FAMEL = {};
 LAY.eras.forEach(e => { const d = el('div', 'era', $('#eras')); el('b', 'disp', d, e.name.toUpperCase()); el('span', '', d, e.id === 'contemporary' ? '1980–today' : `${e.start}–${e.end}`); d.onclick = () => goEra(null, e.id);
   if (e.id === 'contemporary') starKey(d); const t = el('div', 'tick', $('#eras')); ERAEL[e.id] = [d, t]; });
-FAMS.forEach(f => { const d = el('div', 'fam disp', $('#fams'), FN(f)); d.style.color = FC(f); d.style.borderColor = FC(f); d.onclick = () => { closePanel(); clearSpot(); goFamily(f); }; FAMEL[f] = d; });
+FAMS.forEach(f => { const d = el('div', 'fam disp', $('#fams')); el('span', '', d, FN(f)); d.style.color = FC(f); d.style.borderColor = FC(f); d.onclick = () => { closePanel(); clearSpot(); goFamily(f); }; FAMEL[f] = d; });
 const mmw = 106, mmh = 84, ms = Math.min(mmw / (B[2] - B[0]), mmh / (B[3] - B[1])), mox = (mmw - (B[2] - B[0]) * ms) / 2, moy = (mmh - (B[3] - B[1]) * ms) / 2;
 const mx = x => mox + (x - B[0]) * ms, my = y => moy + (y - B[1]) * ms;
 { let s = `<svg viewBox="0 0 ${mmw} ${mmh}" aria-hidden="true">`;
@@ -2987,11 +2987,15 @@ function chrome() {
   const taken = []; LAY.eras.filter(E => ERAEL[E.id][0].style.display !== 'none').sort((p, q) => (q.id === e) - (p.id === e)).forEach(E => { const d = ERAEL[E.id][0], t0 = parseFloat(d.style.top), h = d.offsetHeight || 34;      /* art pass, 10 Dec 2026: no two names on top of each other */
     if (taken.some(r => t0 < r[1] + 3 && t0 + h > r[0] - 3)) d.style.display = 'none'; else taken.push([t0, t0 + h]); });
   const right = ox + aw;
-  let lastR = -1e9; FAMS.forEach(F => { const d = FAMEL[F], a = Math.max(ox, ox + sx(LAY.fams[F].x0)), b = Math.min(right, ox + sx(LAY.fams[F].x1)); if (b - a < 24) { d.style.display = 'none'; return; }
-    d.style.display = ''; d.style.left = a + 'px'; d.style.width = (b - a) + 'px'; d.classList.toggle('cur', F === f);
-    const mid = (a + b) / 2, fit = n => { const w = famW(F, n); return mid - w / 2 >= ox + 2 && mid + w / 2 <= right - 2 && mid - w / 2 >= lastR + 5 ? mid + w / 2 : null; };      /* art pass, 10 Dec 2026 */
-    let n = b - a < 9.5 * FN(F).length, r = fit(n); if (r == null && !n) { n = true; r = fit(true); }
-    d.classList.toggle('n', n); if (r == null) { d.style.display = 'none'; return; } lastR = r; });
+  const fb = {}; FAMS.forEach(F => { const d = FAMEL[F], a = Math.max(ox, ox + sx(LAY.fams[F].x0)), b = Math.min(right, ox + sx(LAY.fams[F].x1)); if (b - a < 24) { d.style.display = 'none'; return; }
+    d.style.display = ''; d.style.left = a + 'px'; d.style.width = (b - a) + 'px'; d.classList.toggle('cur', F === f); fb[F] = [a, b]; });
+  /* art pass, 10 and 18 Dec 2026: no name touches its neighbour or the screen edge. A name may slide sideways to stay on screen while its middle stays over its own spire;
+     the sliding lay-out is used only when it loses no name the centred one shows */
+  const strip = slide => { let lastR = -1e9; const out = {}; FAMS.forEach(F => { if (!fb[F]) return; const a = fb[F][0], b = fb[F][1], mid = (a + b) / 2, lo = Math.max(ox + 2, lastR + 6);
+    const fit = n => { const w = famW(F, n), c = mid - w / 2, l = slide ? Math.max(lo, Math.min(right - 2 - w, c)) : c; return l >= lo && l + w <= right - 2 && l + w / 2 >= a && l + w / 2 <= b ? [n, l, w, l - c] : null; };
+    const n = b - a < 9.5 * FN(F).length, r = fit(n) || (n ? null : fit(true)); if (r) { out[F] = r; lastR = r[1] + r[2]; } }); return out; };
+  const S0 = strip(false), S1 = strip(true), SS = Object.keys(S0).every(F => S1[F]) ? S1 : S0;
+  FAMS.forEach(F => { if (!fb[F]) return; const d = FAMEL[F], r = SS[F]; if (!r) { d.classList.add('n'); d.style.display = 'none'; return; } d.classList.toggle('n', r[0]); d.firstChild.style.left = r[3] + 'px'; });
   const v = mmv(); if (v) { const x0 = Math.max(B[0], -view.tx / view.k), y0 = Math.max(B[1], -view.ty / view.k), x1 = Math.min(B[2], (aw - view.tx) / view.k), y1 = Math.min(B[3], (ah - view.ty) / view.k);
     v.setAttribute('x', mx(x0)); v.setAttribute('y', my(y0)); v.setAttribute('width', Math.max(2, (x1 - x0) * ms)); v.setAttribute('height', Math.max(2, (y1 - y0) * ms)); }
   document.querySelectorAll('.rung').forEach(r => r.classList.toggle('cur', +r.dataset.l === lv));
