@@ -1,16 +1,20 @@
-"""Art pass, 18 Dec 2026 (framework items S6 and S5; Justin, 12 Dec: 'go with recommends and show me previews individually for approval').
-S6: on a phone the map's left bound cut the keyboard spire (its left 7 px at 390 px wide could not be brought on screen); the bound now takes
-in the leftmost spire with 4 screen px to spare. Spire names in the strip are held on screen: a name that would run off the edge or into its
-neighbour slides sideways, as long as its middle stays over its own spire and no name that showed before is lost; otherwise it is hidden as before.
+"""Art pass, 18 Dec 2026 (framework items S6, S5 and 15a; Justin, 12 Dec: 'go with recommends and show me previews individually for approval';
+18 Dec: '1 push. 2 hide the footer. 3 yes').
+S6: the map's left bound (150) cut the keyboard spire, which starts at 123. On a phone its left 7 px were off screen at home; on an upright iPad 12 px;
+and at every size the spire's left edge could not be brought into view once zoomed in. The bound now takes in the leftmost spire with 4 screen px to spare.
+Spire names in the strip are held on screen: a name that would run off the edge or into its neighbour slides sideways, as long as its middle stays
+over its own spire and no name that showed before is lost; otherwise it is hidden as before. Names are 6 px apart and drawn over the next band.
+Lit lantern names keep the left limit they had.
 S5: on a phone a sheet ends with 24 px of room, so its last line stands clear of the tool bar when scrolled to the end.
-Lit lantern names keep the left limit they had. Edits src/template.html. Idempotent. The nurserytest replays it with --base (each group of edits all or nothing)."""
+15a: the footer rests (fades out) while a sheet is open; the sheet's height is then set by the minimap alone.
+Edits src/template.html. Idempotent. The nurserytest replays it with --base (each group of edits all or nothing)."""
 import sys, pathlib
 P = pathlib.Path(__file__).resolve().parents[2] / 'src/template.html'
 BASE = '--base' in sys.argv
 EDITS = [
  # the phone's left bound
  ("B[2] += 30 + WROOM;      /* room for the garden wall",
-  "B[2] += 30 + WROOM; const BL0 = B[0]; if (innerWidth < 760) B[0] -= Math.max(0, B[0] - Math.min(...Object.values(LAY.fams).map(q => q.x0))) + Math.round(4 * (B[2] - B[0]) / innerWidth);      /* art pass, 18 Dec 2026: on a phone the leftmost spire stands whole on screen */      /* room for the garden wall"),
+  "B[2] += 30 + WROOM; const BL0 = B[0]; B[0] -= Math.max(0, B[0] - Math.min(...Object.values(LAY.fams).map(q => q.x0))) + Math.round(4 * (B[2] - B[0]) / innerWidth);      /* art pass, 18 Dec 2026: the leftmost spire stands whole on screen and can be reached when zoomed in */      /* room for the garden wall"),
  # lit names keep the left limit they had (the widened phone bound is for the spire, not for names)
  ("(p.x < ENCX - 300 && p.x > B[0] + 300)", "(p.x < ENCX - 300 && p.x > BL0 + 300)"),
  ("under = B[0] + 3 / k - (o.p.x", "under = BL0 + 3 / k - (o.p.x"),
@@ -39,6 +43,11 @@ EDITS = [
  # the phone sheet's last line
  ("  .sheet{left:0;right:0;top:auto;bottom:var(--bar);width:auto;max-height:72dvh;border-radius:16px 16px 0 0;border:1px solid #3a3222;border-bottom:0}",
   "  .sheet{left:0;right:0;top:auto;bottom:var(--bar);width:auto;max-height:72dvh;border-radius:16px 16px 0 0;border:1px solid #3a3222;border-bottom:0;padding-bottom:24px}"),
+ # 15a (Justin, 18 Dec: "hide the footer"): the footer rests while a sheet is open
+ (" body.pinned #foot{opacity:0;pointer-events:none}", " body.pinned #foot,body.sheeton #foot{opacity:0;pointer-events:none}"),
+ ("function fitSheet() { if (!sheet.classList.contains('open')) return;", "function fitSheet() { document.body.classList.toggle('sheeton', sheet.classList.contains('open')); if (!sheet.classList.contains('open')) return;"),
+ ("let low = 20; ['#foot', '.mm'].forEach(q =>", "let low = 20; ['.mm'].forEach(q =>"),
+ ("function closeSheet() { sheet.classList.remove('open');", "function closeSheet() { sheet.classList.remove('open'); document.body.classList.remove('sheeton');"),
 ]
 t = open(P, encoding='utf-8').read(); done = 0
 if BASE and 'function famW(' not in t:      # the nurserytest base still has the strip as it was before 10 Dec: bring it to the 10 Dec form first, so the base and the build lay the strip out alike
@@ -48,7 +57,7 @@ if BASE and 'function famW(' not in t:      # the nurserytest base still has the
 """
     if t.count(OLDSTRIP) == 1 and t.count('\nfunction chrome() {\n') == 1:
         t = t.replace(OLDSTRIP, EDITS[5][0]).replace('\nfunction chrome() {\n', '\n' + FAMW + 'function chrome() {\n')
-for name, group in (('the phone bound', EDITS[:3]), ('the strip', EDITS[3:6]), ('the phone sheet', EDITS[6:])):      # each group is all or nothing: its edits lean on each other
+for name, group in (('the left bound', EDITS[:3]), ('the strip', EDITS[3:6]), ('the phone sheet', EDITS[6:7]), ('the footer', EDITS[7:])):      # each group is all or nothing: its edits lean on each other
     if BASE and any(new not in t and t.count(old) != 1 for old, new in group):
         print('art_pass_edges: %s: an anchor is not in the base, group skipped' % name); continue      # the base keeps its older strip code; the map itself is what the nurserytest compares
     for old, new in group:

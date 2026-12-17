@@ -2,7 +2,8 @@
 sits in the header, clear of the spires; the zoom box leaves the wall reachable; gates are a finger's size on a phone.
 10 Dec: the same at tablet, narrow-desktop and phone sizes: header (title, crumbs, search), spire-name strip, storey names, left sheet against the
 strip, footer and minimap, the home view's wall against the zoom box, lit names against the gates and the strip, the pill's width.
-18 Dec: every spire whole on screen at home, spire names over their own spires and 6 px apart, phone sheets end clear of the tool bar. Prints errors []."""
+18 Dec: every spire whole on screen at home, spire names over their own spires and 6 px apart, phone sheets end clear of the tool bar,
+the footer rests under an open sheet, the keyboard spire's left edge can be reached when zoomed in. Prints errors []."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _env import REPO, SERVE, SHOTS, CHROME
 import asyncio, subprocess, time
 from playwright.async_api import async_playwright
@@ -40,6 +41,10 @@ EDGES = """(() => { const bad = [], v = __map.view, ox = document.querySelector(
     if (i && r.left - fl[i - 1][1].right < 5.5) bad.push('spire names crowd: ' + fl[i - 1][0].textContent + ' / ' + name + ' ' + (r.left - fl[i - 1][1].right).toFixed(1) + 'px');
     [r.left + 1.5, r.right - 1.5].forEach(x => { const e = document.elementFromPoint(x, (r.top + r.bottom) / 2); if (!e || e.closest('.fam') !== a[0]) bad.push('spire name painted over: ' + name); }); });
   return bad.join('; '); })()"""
+FOOTREST = """(() => { const f = document.getElementById('foot'), cs = getComputedStyle(f), open = document.getElementById('sheet').classList.contains('open');      /* 18 Dec 2026 (15a): the footer rests while a sheet is open */
+  const seen = f.getClientRects().length && cs.display !== 'none' && +cs.opacity > .05; return !open ? 'the sheet is not open' : seen ? 'the footer shows beside an open sheet' : !document.body.classList.contains('sheeton') ? 'body.sheeton missing' : ''; })()"""
+REACH = """(() => { const v = __map.view, q = __map.LAY.fams.keyboard, r = document.querySelector('#map').getBoundingClientRect(), x = r.left + v.tx + q.x0 * v.k;      /* 18 Dec 2026: zoomed in and dragged fully right, the keyboard spire's left edge is in view */
+  return v.k < 3 ? 'did not zoom in (k ' + v.k.toFixed(2) + ')' : x < r.left - .5 ? 'the keyboard spire\'s left edge is ' + Math.round(r.left - x) + 'px out of reach' : ''; })()"""
 SHEETEND = """(() => { const s = document.getElementById('sheet'); s.scrollTop = 1e6; const sr = s.getBoundingClientRect(); let low = 0; s.querySelectorAll('*').forEach(e => { if (!e.getClientRects().length || e.children.length) return; const r = e.getBoundingClientRect(); if (r.height && r.bottom > low) low = r.bottom; });
   const gap = sr.bottom - low; s.scrollTop = 0; return gap < 20 ? 'the last line ends ' + gap.toFixed(1) + 'px above the tool bar (under 20)' : ''; })()"""
 HOMEGATES = """(() => { const l = document.querySelector('.ladder'); if (!l.getClientRects().length || +getComputedStyle(l).opacity < .05) return '';      /* a ladder at rest out of sight (13 Dec 2026) covers nothing */ const q = l.getBoundingClientRect(), bad = [];
@@ -88,6 +93,14 @@ async def main():
                 await pg.evaluate("document.querySelector('#panel .x').click()"); await pg.wait_for_timeout(700)
                 c = await pg.evaluate(PILL)
                 if c: E(f'{W}: Return pill: {c}')
+                await pg.evaluate("location.hash = ''"); await pg.evaluate("__map.home()"); await pg.wait_for_timeout(900)      # 18 Dec 2026: the left edge can be reached
+                r = await pg.evaluate("(() => { const r = document.querySelector('#map').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })()"); cy = r[1] + r[3] * .5
+                await pg.mouse.move(r[0] + r[2] * .3, cy)
+                for _ in range(6): await pg.mouse.wheel(0, -300); await pg.wait_for_timeout(120)
+                for _ in range(8):
+                    await pg.mouse.move(r[0] + 40, cy); await pg.mouse.down(); await pg.mouse.move(r[0] + r[2] - 40, cy, steps=6); await pg.mouse.up(); await pg.wait_for_timeout(120)
+                await pg.wait_for_timeout(500); c = await pg.evaluate(REACH)
+                if c: E(f'{W}: left edge: {c}')
                 await pg.goto(U + '#'); await pg.reload(); await pg.wait_for_timeout(1800)      # a fresh page: nothing pinned, so a drag pans
                 await pg.evaluate("location.hash = 'p=orchestra'"); await pg.wait_for_timeout(1500)
                 await pg.evaluate("__map.fitBox(1500, 380, 1700, 480, 6)"); await pg.wait_for_timeout(1800); lw = await pg.evaluate(BOX)      # the view as far right as it will go, close in
@@ -108,6 +121,8 @@ async def main():
                 for kind in ('families', 'events', 'voices'):
                     await pg.click(f'.rail button[data-sheet={kind}]'); await pg.wait_for_timeout(700)
                     c = await pg.evaluate(SHEETBOX)
+                    if c: E(f'{T}: {kind} sheet: {c}')
+                    c = await pg.evaluate(FOOTREST)
                     if c: E(f'{T}: {kind} sheet: {c}')
                     c = await pg.evaluate(HDR)
                     if c: E(f'{T}: header with the {kind} sheet open: {c}')
