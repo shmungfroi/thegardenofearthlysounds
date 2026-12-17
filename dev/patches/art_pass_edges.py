@@ -41,6 +41,13 @@ EDITS = [
   "  .sheet{left:0;right:0;top:auto;bottom:var(--bar);width:auto;max-height:72dvh;border-radius:16px 16px 0 0;border:1px solid #3a3222;border-bottom:0;padding-bottom:24px}"),
 ]
 t = open(P, encoding='utf-8').read(); done = 0
+if BASE and 'function famW(' not in t:      # the nurserytest base still has the strip as it was before 10 Dec: bring it to the 10 Dec form first, so the base and the build lay the strip out alike
+    FAMW = "const FW = {}; function famW(F, n) { const k = F + (n ? 1 : 0); if (FW[k] == null) { const d = FAMEL[F], was = d.classList.contains('n'); d.classList.toggle('n', n); const g = document.createRange(); g.selectNodeContents(d); FW[k] = g.getBoundingClientRect().width; d.classList.toggle('n', was); } return FW[k]; }\nif (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const k in FW) delete FW[k]; chrome(); });\n"
+    OLDSTRIP = """  FAMS.forEach(F => { const d = FAMEL[F], a = Math.max(ox, ox + sx(LAY.fams[F].x0)), b = Math.min(right, ox + sx(LAY.fams[F].x1)); if (b - a < 24) { d.style.display = 'none'; return; }
+    d.style.display = ''; d.style.left = a + 'px'; d.style.width = (b - a) + 'px'; d.classList.toggle('n', b - a < 9.5 * FN(F).length); d.classList.toggle('cur', F === f); });
+"""
+    if t.count(OLDSTRIP) == 1 and t.count('\nfunction chrome() {\n') == 1:
+        t = t.replace(OLDSTRIP, EDITS[5][0]).replace('\nfunction chrome() {\n', '\n' + FAMW + 'function chrome() {\n')
 for name, group in (('the phone bound', EDITS[:3]), ('the strip', EDITS[3:6]), ('the phone sheet', EDITS[6:])):      # each group is all or nothing: its edits lean on each other
     if BASE and any(new not in t and t.count(old) != 1 for old, new in group):
         print('art_pass_edges: %s: an anchor is not in the base, group skipped' % name); continue      # the base keeps its older strip code; the map itself is what the nurserytest compares
