@@ -4,7 +4,7 @@ S6: the map's left bound (150) cut the keyboard spire, which starts at 123. On a
 and at every size the spire's left edge could not be brought into view once zoomed in. The bound now takes in the leftmost spire with 4 screen px to spare.
 Spire names in the strip are held on screen: a name that would run off the edge or into its neighbour slides sideways, as long as its middle stays
 over its own spire and no name that showed before is lost; otherwise it is hidden as before. Names are 6 px apart and drawn over the next band.
-Lit lantern names keep the left limit they had.
+Lit lantern names and event views (time line, event line, links, frame) keep the left limit they had.
 S5: on a phone a sheet ends with 24 px of room, so its last line stands clear of the tool bar when scrolled to the end.
 15a: the footer rests (fades out) while a sheet is open; the sheet's height is then set by the minimap alone.
 Edits src/template.html. Idempotent. The nurserytest replays it with --base (each group of edits all or nothing)."""
@@ -64,5 +64,11 @@ for name, group in (('the left bound', EDITS[:3]), ('the strip', EDITS[3:6]), ('
         if new in t: continue
         if t.count(old) != 1: raise SystemExit('art_pass_edges: anchor found %d times: %s' % (t.count(old), old[:60]))
         t = t.replace(old, new); done += 1
+# event views keep the left limit they had (independent check S2, 18 Dec): the time line, an event's line and links, and its frame
+if 'const BL0 = B[0];' in t:
+    L = t.split('\n'); starts = ("const gTime = document.createElementNS(SVGNS, 'line');", "  mk('line', {x1: B", "  to.forEach(i => { const p = LAY.nodes[i], mx = (B", "  const xs = to.map(i => LAY.nodes[i].x).concat([B")
+    for i, l in enumerate(L):
+        if l.startswith(starts) and 'B[0]' in l: L[i] = l.replace('B[0]', 'BL0'); done += 1
+    t = '\n'.join(L)
 open(P, 'w', encoding='utf-8').write(t)
 print('art_pass_edges: %d edit(s) applied' % done if done else 'art_pass_edges: already applied')

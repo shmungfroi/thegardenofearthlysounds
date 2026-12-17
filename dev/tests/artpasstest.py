@@ -35,16 +35,16 @@ HDR = """(() => { const bad = [], q = document.querySelector('.search').getBound
   el.forEach((a, i) => { if (i && a[1].top < el[i - 1][1].bottom - .5) bad.push('storey names on each other: ' + el[i - 1][0] + ' / ' + a[0]); });
   return bad.join('; '); })()"""
 EDGES = """(() => { const bad = [], v = __map.view, ox = document.querySelector('#map').getBoundingClientRect().left;      /* 18 Dec 2026: every spire whole on screen at home; a name stays over its own spire, 6 px from the next, and is not painted over */
-  for (const F in __map.LAY.fams) { const q = __map.LAY.fams[F], a = ox + v.tx + q.x0 * v.k, b = ox + v.tx + q.x1 * v.k; if (a < -.5 || b > innerWidth + .5) bad.push('spire cut by the screen edge: ' + F + ' ' + Math.round(a) + '..' + Math.round(b)); }
+  for (const F in __map.LAY.fams) { const q = __map.LAY.fams[F], a = ox + v.tx + q.x0 * v.k, b = ox + v.tx + q.x1 * v.k; if (a < ox - .5 || b > innerWidth + .5) bad.push('spire cut by the map or screen edge: ' + F + ' ' + Math.round(a) + '..' + Math.round(b)); }
   const fl = [...document.querySelectorAll('#fams .fam')].filter(f => f.style.display !== 'none' && f.getClientRects().length).map(f => { const g = document.createRange(); g.selectNodeContents(f); return [f, g.getBoundingClientRect(), f.getBoundingClientRect()]; }).sort((a, b) => a[1].left - b[1].left);
-  fl.forEach((a, i) => { const r = a[1], band = a[2], mid = (r.left + r.right) / 2, name = a[0].textContent; if (mid < band.left - .5 || mid > band.right + .5) bad.push('spire name off its spire: ' + name);
+  fl.forEach((a, i) => { const r = a[1], band = a[2], mid = (r.left + r.right) / 2, name = a[0].textContent; if (mid < band.left - .5 || mid > band.right + .5) bad.push('spire name off its spire: ' + name); if (r.left < ox + 1.5 || r.right > innerWidth - 1.5) bad.push('spire name at the edge: ' + name + ' ' + r.left.toFixed(1) + '..' + r.right.toFixed(1));
     if (i && r.left - fl[i - 1][1].right < 5.5) bad.push('spire names crowd: ' + fl[i - 1][0].textContent + ' / ' + name + ' ' + (r.left - fl[i - 1][1].right).toFixed(1) + 'px');
     [r.left + 1.5, r.right - 1.5].forEach(x => { const e = document.elementFromPoint(x, (r.top + r.bottom) / 2); if (!e || e.closest('.fam') !== a[0]) bad.push('spire name painted over: ' + name); }); });
   return bad.join('; '); })()"""
 FOOTREST = """(() => { const f = document.getElementById('foot'), cs = getComputedStyle(f), open = document.getElementById('sheet').classList.contains('open');      /* 18 Dec 2026 (15a): the footer rests while a sheet is open */
-  const seen = f.getClientRects().length && cs.display !== 'none' && +cs.opacity > .05; return !open ? 'the sheet is not open' : seen ? 'the footer shows beside an open sheet' : !document.body.classList.contains('sheeton') ? 'body.sheeton missing' : ''; })()"""
+  const seen = f.getClientRects().length && cs.display !== 'none' && +cs.opacity > .05; return !open ? 'the sheet is not open' : seen ? 'the footer shows beside an open sheet' : cs.display !== 'none' && cs.pointerEvents !== 'none' ? 'the resting footer can still be clicked' : !document.body.classList.contains('sheeton') ? 'body.sheeton missing' : ''; })()"""
 REACH = """(() => { const v = __map.view, q = __map.LAY.fams.keyboard, r = document.querySelector('#map').getBoundingClientRect(), x = r.left + v.tx + q.x0 * v.k;      /* 18 Dec 2026: zoomed in and dragged fully right, the keyboard spire's left edge is in view */
-  return v.k < 3 ? 'did not zoom in (k ' + v.k.toFixed(2) + ')' : x < r.left - .5 ? 'the keyboard spire\'s left edge is ' + Math.round(r.left - x) + 'px out of reach' : ''; })()"""
+  return v.k < 3 ? 'did not zoom in (k ' + v.k.toFixed(2) + ')' : x < r.left - .5 ? 'the left edge of the keyboard spire is ' + Math.round(r.left - x) + 'px out of reach' : ''; })()"""
 SHEETEND = """(() => { const s = document.getElementById('sheet'); s.scrollTop = 1e6; const sr = s.getBoundingClientRect(); let low = 0; s.querySelectorAll('*').forEach(e => { if (!e.getClientRects().length || e.children.length) return; const r = e.getBoundingClientRect(); if (r.height && r.bottom > low) low = r.bottom; });
   const gap = sr.bottom - low; s.scrollTop = 0; return gap < 20 ? 'the last line ends ' + gap.toFixed(1) + 'px above the tool bar (under 20)' : ''; })()"""
 HOMEGATES = """(() => { const l = document.querySelector('.ladder'); if (!l.getClientRects().length || +getComputedStyle(l).opacity < .05) return '';      /* a ladder at rest out of sight (13 Dec 2026) covers nothing */ const q = l.getBoundingClientRect(), bad = [];
@@ -127,6 +127,8 @@ async def main():
                     c = await pg.evaluate(HDR)
                     if c: E(f'{T}: header with the {kind} sheet open: {c}')
                     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(250)
+                    c = await pg.evaluate("(() => { const open = document.getElementById('sheet').classList.contains('open'), on = document.body.classList.contains('sheeton'), f = document.getElementById('foot'), cs = getComputedStyle(f); return open !== on ? 'body.sheeton does not follow the sheet (sheet open: ' + open + ')' : !open && cs.display !== 'none' && !document.body.classList.contains('pinned') && (+cs.opacity < .95 || cs.pointerEvents === 'none') ? 'the footer did not come back when the sheet closed' : ''; })()")
+                    if c: E(f'{T}: {kind} sheet closed: {c}')
                 await pg.evaluate("__map.choose('nationalorch', true)"); await pg.wait_for_timeout(1700)
                 for tag, js in [('header with a card open', HDR), ('lit names with a card open', LITLABELS)]:
                     c = await pg.evaluate(js)

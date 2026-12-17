@@ -1000,7 +1000,7 @@ const EVENTS = Object.assign({}, window.GardenCard.EVENTS), EVL = Object.values(
 const yOfYear = yr => { const e = LAY.eras.find(z => yr >= z.start && yr < z.end) || (yr < LAY.eras[0].start ? LAY.eras[0] : LAY.eras[LAY.eras.length - 1]); const t = Math.max(0, Math.min(1, (yr - e.start) / (e.end - e.start))); return e.bottom - 8 - t * (e.bottom - e.top - 16); };
 const yearOfY = y => { const e = LAY.eras.find(z => y >= z.top && y <= z.bottom); if (!e) return null; const t = Math.max(0, Math.min(1, (e.bottom - 8 - y) / (e.bottom - e.top - 16))); return Math.round(e.start + t * (e.end - e.start)); };
 const gEvent = document.createElementNS(SVGNS, 'g'); gEvent.setAttribute('id', 'evlayer'); cam.insertBefore(gEvent, gThread);
-const gTime = document.createElementNS(SVGNS, 'line'); gTime.setAttribute('id', 'timeline'); gTime.setAttribute('x1', B[0]); gTime.setAttribute('x2', B[2]); cam.appendChild(gTime);
+const gTime = document.createElementNS(SVGNS, 'line'); gTime.setAttribute('id', 'timeline'); gTime.setAttribute('x1', BL0); gTime.setAttribute('x2', B[2]); cam.appendChild(gTime);
 let ekey = null; const EVEL = {};
 EVL.forEach(e => { e.wy = yOfYear(e.y); const b = el('button', 'evd', $('#evs')); b.setAttribute('aria-label', `${e.t}, ${e.d}`); b.title = `${e.t} · ${e.d}`;
   b.onmouseenter = () => { if (!ekey) previewYear(e.wy, e.t + ' · ' + e.d); }; b.onmouseleave = () => { if (!ekey) previewYear(null); }; b.onclick = ev => { if (ev.shiftKey) return; if (ekey === e.id && !document.body.classList.contains('pan')) showEvent(e.id); else showEvent(e.id, true); }; EVEL[e.id] = b; });      // the gutter is part of the map: first click pins, second opens
@@ -1013,12 +1013,12 @@ function showEvent(id, quiet) { quitWalk();
   svg.classList.add('focus'); document.querySelectorAll('#map .on,#map .me').forEach(x => { x.classList.remove('on', 'me'); if (x.classList.contains('fm')) x.removeAttribute('transform'); });
   const to = (e.to || []).filter(i => LAY.nodes[i]); to.forEach(i => NODE[i] && NODE[i].classList.add('on'));
   gEvent.innerHTML = ''; gEvent.setAttribute('class', e.enc ? 'enc' : ''); const mk = (t, a) => { const z = document.createElementNS(SVGNS, t); for (const k in a) z.setAttribute(k, a[k]); gEvent.appendChild(z); return z; };
-  mk('line', {x1: B[0], x2: e.enc ? ENCX : B[2], y1: e.wy, y2: e.wy, class: 'ev-line'});
-  to.forEach(i => { const p = LAY.nodes[i], mx = (B[0] + p.x) / 2; mk('path', {d: `M${e.enc ? ENCX - 4 : B[0] + 4},${e.wy} Q${p.x},${e.wy} ${p.x},${p.y}`, class: 'ev-link'}).dataset.to = i; mk('circle', {cx: p.x, cy: p.y, r: 2.4, class: 'ev-ring'}); });
+  mk('line', {x1: BL0, x2: e.enc ? ENCX : B[2], y1: e.wy, y2: e.wy, class: 'ev-line'});
+  to.forEach(i => { const p = LAY.nodes[i], mx = (BL0 + p.x) / 2; mk('path', {d: `M${e.enc ? ENCX - 4 : BL0 + 4},${e.wy} Q${p.x},${e.wy} ${p.x},${p.y}`, class: 'ev-link'}).dataset.to = i; mk('circle', {cx: p.x, cy: p.y, r: 2.4, class: 'ev-ring'}); });
   if (quiet) { hits(); apply(); pinPill(); return; }
   (e.enc ? encCard : window.GardenCard.renderEvent)(panel, id, {go: o => { clearEvent(); choose(o, true); }, close: () => stepBack(), famName: i => FN(famAt(LAY.nodes[i].x))}); addShare();
   document.body.classList.add('pan'); measure(); clamp(view);
-  const xs = to.map(i => LAY.nodes[i].x).concat([B[0] + 20]), ys = to.map(i => LAY.nodes[i].y).concat([e.wy]); if (e.enc) { xs.pop(); xs.push(ENCX + 10, ENCX - 150); }
+  const xs = to.map(i => LAY.nodes[i].x).concat([BL0 + 20]), ys = to.map(i => LAY.nodes[i].y).concat([e.wy]); if (e.enc) { xs.pop(); xs.push(ENCX + 10, ENCX - 150); }
   const x0 = Math.min(...xs) - 40, x1 = Math.max(...xs) + 50, y0 = Math.min(...ys) - 22, y1 = Math.max(...ys) + 16;
   flyTo(Math.max(KMIN(), Math.min(6, aw / (x1 - x0), (ah - 60) / (y1 - y0))), (x0 + x1) / 2, (y0 + y1) / 2 + 6); hits(); apply(); }
 function clearEvent() { if (!ekey) return; ekey = null; gEvent.innerHTML = ''; gEvent.setAttribute('class', ''); if (nav === 3) nav = null; hits(); }
