@@ -3,7 +3,7 @@ S6: on a phone the map's left bound cut the keyboard spire (its left 7 px at 390
 in the leftmost spire with 4 screen px to spare. Spire names in the strip are held on screen: a name that would run off the edge or into its
 neighbour slides sideways, as long as its middle stays over its own spire and no name that showed before is lost; otherwise it is hidden as before.
 S5: on a phone a sheet ends with 24 px of room, so its last line stands clear of the tool bar when scrolled to the end.
-Lit lantern names keep the left limit they had. Edits src/template.html. Idempotent. The nurserytest replays it with --base (all or nothing)."""
+Lit lantern names keep the left limit they had. Edits src/template.html. Idempotent. The nurserytest replays it with --base (each group of edits all or nothing)."""
 import sys, pathlib
 P = pathlib.Path(__file__).resolve().parents[2] / 'src/template.html'
 BASE = '--base' in sys.argv
@@ -41,13 +41,12 @@ EDITS = [
   "  .sheet{left:0;right:0;top:auto;bottom:var(--bar);width:auto;max-height:72dvh;border-radius:16px 16px 0 0;border:1px solid #3a3222;border-bottom:0;padding-bottom:24px}"),
 ]
 t = open(P, encoding='utf-8').read(); done = 0
-if BASE and any(new not in t and t.count(old) != 1 for old, new in EDITS):      # all or nothing: the edits lean on each other
-    print('art_pass_edges: an anchor is not in the base, nothing applied'); sys.exit(0)
-for old, new in EDITS:
-    if new in t: continue
-    if t.count(old) != 1:
-        if BASE: print('art_pass_edges: anchor not in the base, skipped:', old[:50].strip()); continue
-        raise SystemExit('art_pass_edges: anchor found %d times: %s' % (t.count(old), old[:60]))
-    t = t.replace(old, new); done += 1
+for name, group in (('the phone bound', EDITS[:3]), ('the strip', EDITS[3:6]), ('the phone sheet', EDITS[6:])):      # each group is all or nothing: its edits lean on each other
+    if BASE and any(new not in t and t.count(old) != 1 for old, new in group):
+        print('art_pass_edges: %s: an anchor is not in the base, group skipped' % name); continue      # the base keeps its older strip code; the map itself is what the nurserytest compares
+    for old, new in group:
+        if new in t: continue
+        if t.count(old) != 1: raise SystemExit('art_pass_edges: anchor found %d times: %s' % (t.count(old), old[:60]))
+        t = t.replace(old, new); done += 1
 open(P, 'w', encoding='utf-8').write(t)
 print('art_pass_edges: %d edit(s) applied' % done if done else 'art_pass_edges: already applied')
